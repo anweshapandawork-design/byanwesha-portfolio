@@ -16,11 +16,11 @@ const CONFIG = {
   riso: false,                 // print look off: no red outline, no halftone or grain on her
   facets: false,                 // low-poly look: me.json carries patch normals (see facets.py), so each patch catches the light flat as she spins
                   // risograph print on her: grain, halftone shadows, off-register red outline              // Kim-style painted shading for the recoloured Michelle; false = the original soft-gloss look
-  model: './her_moves.glb',             // you, made in Tripo, repainted from your generated front, back and side pictures (Mixamo-style rig). Michelle is still in the original Play page
+  model: './her.glb',             // you, made in Tripo, repainted from your generated front, back and side pictures (Mixamo-style rig). Michelle is still in the original Play page
   modelHeight: 2.4,              // was 2.6: about 8% smaller so the posters share the focus (Michelle was 2.2)
   show: { cards:true, zeroGravity:true, cardPreview:true, idleClips:false },   // idleClips: the borrowed idle/nod motion, off   // switch the saved extras back on here
-  poleR: 0.055, pencilTop: 1.6, station: 1.75,                     // pencil is drawn flat; its length follows the cards
-  drift: 0,   spinIdle: .9, spinPerUnit: 2.4,   // spinPerUnit: how far she turns per unit she slides (scrubs both ways)
+  poleR: 0.036, pencilTop: 1.6, station: 1.75,                     // pencil is drawn flat; its length follows the cards
+  drift: 0,   spinIdle: .9, spinPerUnit: 2.9,   // spinPerUnit: how far she turns per unit she slides (scrubs both ways)
   idleSpin: .9, maxSpin: 9,
   ringR: 1.45,
   cyl: { radius: innerWidth < 640 ? 8.2 : 7.2, perRow: 6, rowGap: 2.35 },   // the camera sits inside this ring, like 6G
@@ -49,6 +49,7 @@ catch (e) { $('#pct').textContent = 'This browser could not start WebGL.'; throw
 const DPR = Math.min(devicePixelRatio, 1.5);   // 1.5 is sharp enough on a retina laptop and runs much cooler than 2
 renderer.setPixelRatio(DPR);
 renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = false;   // soft shadows, drawn only when the floor is in view
 
 const BG = new THREE.Color('#F3F3F3');
 const scene = new THREE.Scene();
@@ -56,13 +57,14 @@ scene.background = BG.clone();
 scene.fog = new THREE.Fog(BG, 9, 22);
 const camera = new THREE.PerspectiveCamera(38, 1, .1, 60);
 const lookAt = V(0,0,0);
-CONFIG.pencilBottom = CONFIG.pencilTop - 2.6 - CONFIG.cards*CONFIG.station - 1.2;
+CONFIG.pencilBottom = CONFIG.pencilTop - 2.6 - CONFIG.cards*CONFIG.station - 1.2 - 10;   // longer: room for the full routine
 CONFIG.slideTop = CONFIG.pencilTop - 1.05; CONFIG.slideBottom = CONFIG.pencilBottom + 1.9;
 
 { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .7; }   // soft studio light
 scene.add(new THREE.HemisphereLight('#ffffff', '#e8e4e0', .9));
 // studio lighting like 6G's photo-real figure: lights ride with the camera, so she is always lit from the front, whichever way she faces
-const key = new THREE.DirectionalLight('#fff8f0', 1.55); scene.add(key, key.target);     // soft box above-left of the lens
+const key = new THREE.DirectionalLight('#fff8f0', 1.55); scene.add(key, key.target);
+key.castShadow = false; key.shadow.mapSize.set(1024, 1024); { const c = key.shadow.camera; c.left = -3; c.right = 3; c.top = 3; c.bottom = -3; c.near = .5; c.far = 30; } key.shadow.radius = 10; key.shadow.blurSamples = 16; key.shadow.bias = -.0004;     // soft box above-left of the lens
 const fill = new THREE.DirectionalLight('#eef2ff', .9); scene.add(fill, fill.target);  // low fill from the right, keeps the blacks readable
 const rim = new THREE.DirectionalLight('#ffffff', .9); scene.add(rim, rim.target);     // back light: a bright edge that lifts her off the white
 const _lr = V(), _lu = V(), _lf = V();
@@ -114,12 +116,12 @@ function flatMat(tone = 0, ring = 0){
    The last 4 units are a straight vertical line to the floor, so the landing and wave work exactly as before.
    She is posed on a straight local pencil (the original code, untouched), then the whole rig is carried
    along the curve and turned to its tangent each frame ("rider" frame). */
-const PATH = { anchors:[], curve:null, len:1, straight:4, dirty:true };
+const PATH = { anchors:[], curve:null, len:1, straight:3, dirty:true };
 function defaultAnchors(){
-  const top = CONFIG.pencilTop, join = CONFIG.pencilBottom + PATH.straight, n = 7, A = [];
+  const top = CONFIG.pencilTop, join = CONFIG.pencilBottom + PATH.straight, n = 11, A = [];
   for (let i = 0; i < n; i++) {
     const t = i/(n - 1), taper = Math.sin(Math.PI*.5*(1 - t)) ** 1.2;          // calm near the floor, so it joins the straight end
-    A.push({ p:V(.62*Math.sin(i*1.15 + .5)*taper, top + (join - top)*t, .5*Math.cos(i*.95 + .2)*taper), h:V() });
+    A.push({ p:V(.6*Math.sin(i*1.15 + .5)*taper, top + (join - top)*t, .48*Math.cos(i*.95 + .2)*taper), h:V() });
   }
   for (let i = 0; i < n; i++) {                                                  // smooth handles (Catmull-Rom): pointing downhill
     const a = A[Math.max(0, i - 1)].p, b = A[Math.min(n - 1, i + 1)].p;
@@ -167,7 +169,7 @@ function buildPencil(){
   rebuildCurve();
   for (const m of [...pencil.children]) { pencil.remove(m); m.geometry.dispose(); }
   const r = CONFIG.poleR, crv = PATH.curve;
-  const add = (geo, pos) => { const m = new THREE.Mesh(geo, MATS.stroke); m.position.copy(pos); m.userData.kind = 'pencil'; pencil.add(m); return m; };
+  const add = (geo, pos) => { const m = new THREE.Mesh(geo, MATS.stroke); m.position.copy(pos); m.userData.kind = 'pencil'; m.layers.enable(1); pencil.add(m); return m; };
   const body = new THREE.Curve(); body.getPoint = (t, out = V()) => crv.getPointAt(t, out);
   add(new THREE.TubeGeometry(body, 520, r, 28, false), V());
   add(new THREE.SphereGeometry(r, 28, 14), crv.getPointAt(0));             // round caps
@@ -280,9 +282,9 @@ function paint(spec){
 const CARD_U = { bendH:{ value:0 }, bendV:{ value:0 }, center:{ value:5 }, bg:{ value:new THREE.Color('#ffffff') } };
 function bendMat(opts, size){
   const m = new THREE.MeshStandardMaterial({ ...opts, transparent:true });
-  m.userData.uBend = { value: 0 }; m.userData.uHover = { value: 0 }; m.userData.uFade = { value: 0 }; m.userData.uPeel = { value: 0 };
+  m.userData.uBend = { value: 0 }; m.userData.uHover = { value: 0 }; m.userData.uFade = { value: 0 }; m.userData.uPeel = { value: 0 }; m.userData.uOcc = { value: 0 };
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uPeel:m.userData.uPeel, uBend:m.userData.uBend, uHover:m.userData.uHover, uFade:m.userData.uFade, uSize:{ value:new THREE.Vector2(size.w, size.h) },
+    Object.assign(sh.uniforms, { uPeel:m.userData.uPeel, uBend:m.userData.uBend, uHover:m.userData.uHover, uFade:m.userData.uFade, uOcc:m.userData.uOcc, uSize:{ value:new THREE.Vector2(size.w, size.h) },
       uBendH:CARD_U.bendH, uBendV:CARD_U.bendV, uCenter:CARD_U.center, uBg:CARD_U.bg });
     sh.vertexShader = 'uniform float uBend, uBendH, uBendV, uCenter, uPeel; uniform vec2 uSize; varying float vBack, vCurl;\n' + sh.vertexShader.replace('#include <begin_vertex>',
       `#include <begin_vertex>
@@ -298,13 +300,13 @@ function bendMat(opts, size){
            transformed.z += rr * (1. - cos(th)) * uSize.y * .5; vCurl = th / 2.7; } }`)
       .replace('#include <project_vertex>', `#include <project_vertex>
        vBack = clamp((-mvPosition.z - uCenter) / 2.1 * .5 + .5, 0., 1.);`);
-    sh.fragmentShader = 'uniform float uHover, uFade; uniform vec3 uBg; varying float vBack, vCurl;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+    sh.fragmentShader = 'uniform float uHover, uFade, uOcc; uniform vec3 uBg; varying float vBack, vCurl;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
       `#include <dithering_fragment>
        gl_FragColor.rgb *= 1. - vCurl * .22;                                  // the rolled paper catches less light
        float back = vBack * (1. - uHover);                                   // 6G: the far side of the spiral greys and sinks into the page
        gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(dot(gl_FragColor.rgb, vec3(.299,.587,.114))), back*.15);
        gl_FragColor.rgb = mix(gl_FragColor.rgb, uBg, back*.15 + uFade);
-       gl_FragColor.a *= 1. - smoothstep(.97, 1., uFade);`);
+       gl_FragColor.a *= (1. - smoothstep(.97, 1., uFade)) * (1. - uOcc*.9);`);
   };
   return m;
 }
@@ -372,11 +374,35 @@ const CHAIR = { spine:[-.08,1,-.14], spine1:[-.08,1,-.08], spine2:[-.06,1,0], ne
 const BACKHOOK = { spine:[-.32,1,-.18], spine1:[-.36,1,-.1], spine2:[-.38,1,0], neck:[-.2,1,.1], head:[-.12,1,.05],
   lUp:[.05,-.12,.99], rUp:[-.6,-.6,-.53], lLeg:[-.1,-.62,-.78], rLeg:[-.62,-.58,-.53],
   lArm:[.22,.86,.46], lFore:[.22,.86,.46], rArm:[-.05,-.25,.97], rFore:[.1,.05,.99] };
+const STAG = { spine:[-.18,1,-.2], spine1:[-.2,1,-.12], spine2:[-.2,1,-.02], neck:[-.1,1,.1], head:[-.05,1,.1],
+  lUp:[.12,.15,.98], lLeg:[.05,-.95,.2], rUp:[-.25,-.55,-.8], rLeg:[-.25,-.5,-.83],
+  lArm:[.22,.86,.46], lFore:[.22,.86,.46], rArm:[-.05,-.25,.97], rFore:[.1,.05,.99] };   // stag: front knee up, back leg long behind
+const ATTITUDE = { spine:[-.26,1,-.16], spine1:[-.3,1,-.08], spine2:[-.3,1,.02], neck:[-.16,1,.1], head:[-.1,1,.08],
+  lUp:[.25,-.25,.93], lLeg:[.45,-.85,-.2], rUp:[-.88,-.3,.35], rLeg:[-.92,-.3,.25],
+  lArm:[.22,.86,.46], lFore:[.22,.86,.46], rArm:[-.05,-.25,.97], rFore:[.1,.05,.99] };   // one knee hooks the pole, the other leg reaches straight out
+const TUCK = { spine:[-.12,1,-.2], spine1:[-.12,1,-.12], spine2:[-.1,1,-.02], neck:[-.05,1,.12], head:[0,1,.12],
+  lUp:[-.2,.62,.76], rUp:[-.3,.58,.76], lLeg:[.02,-.9,-.42], rLeg:[-.04,-.9,-.42],
+  lArm:[.22,.86,.46], lFore:[.22,.86,.46], rArm:[-.05,-.25,.97], rFore:[.1,.05,.99] };   // tuck: knees pulled up to the chest, a tight fast spin
+const ARCH = { spine:[-.42,1,-.32], spine1:[-.46,1,-.2], spine2:[-.46,1,-.06], neck:[-.26,1,.06], head:[-.2,1,.02],
+  lUp:[-.12,-.86,-.5], rUp:[-.2,-.84,-.48], lLeg:[-.08,-.8,-.6], rLeg:[-.14,-.8,-.58],
+  lArm:[.22,.86,.46], lFore:[.22,.86,.46], rArm:[-.05,-.25,.97], rFore:[.1,.05,.99] };   // back arch: chest open, legs together swept behind
+const SPLIT = { spine:[-.16,1,-.12], spine1:[-.18,1,-.06], spine2:[-.18,1,.02], neck:[-.08,1,.12], head:[-.04,1,.1],
+  lUp:[.12,.3,.95], lLeg:[.12,.36,.93], rUp:[-.2,-.38,-.9], rLeg:[-.2,-.34,-.92],
+  lArm:[.22,.86,.46], lFore:[.22,.86,.46], rArm:[-.05,-.25,.97], rFore:[.1,.05,.99] };   // split: front leg straight ahead, back leg straight behind
+const LAYBACK = { spine:[-.62,1,-.38], spine1:[-.68,1,-.24], spine2:[-.7,1,-.08], neck:[-.48,1,.02], head:[-.42,1,-.04],
+  lUp:[.36,.06,.93], lLeg:[.42,-.88,-.12], rUp:[.3,0,.95], rLeg:[.36,-.9,-.16],
+  lArm:[.22,.86,.46], lFore:[.22,.86,.46], rArm:[-.05,-.25,.97], rFore:[.1,.05,.99] };   // layback: knees hooked on the pole, body arched far back
+const ARABESQUE = { spine:[-.08,1,.16], spine1:[-.1,1,.14], spine2:[-.1,1,.12], neck:[-.04,1,.16], head:[0,1,.18],
+  lUp:[.42,.02,.91], lLeg:[.5,-.86,-.1], rUp:[-.2,.1,-.97], rLeg:[-.2,.2,-.96],
+  lArm:[.22,.86,.46], lFore:[.22,.86,.46], rArm:[-.05,-.25,.97], rFore:[.1,.05,.99] };   // ballerina arabesque: one hand on the pole, standing leg long, the other lifted high behind, free arm open
 const MOVES = [
   { name:'Fireman spin', at:0,   anchor:'grip', yaw:1.22, spin:1,    flare:1,  pose:POSE.spin, grips:[{ side:'l', dy:0 }, { side:'r', dy:-.66 }] },
-  { name:'Chair spin',   at:.3,  anchor:'grip', yaw:1.22, spin:1.15, flare:.5, pose:CHAIR,     grips:[{ side:'l', dy:0 }, { side:'r', dy:-.58 }] },
-  { name:'Back hook',    at:.62, anchor:'grip', yaw:1.22, spin:1.05, flare:.3, pose:BACKHOOK,  grips:[{ side:'l', dy:0 }, { side:'r', dy:-.62 }] },
-  { name:'Fireman spin', at:.9,  anchor:'grip', yaw:1.22, spin:.9,   flare:1,  pose:POSE.spin, grips:[{ side:'l', dy:0 }, { side:'r', dy:-.66 }] },
+  { name:'Chair spin',   at:.1,  anchor:'grip', yaw:1.22, spin:1.15, flare:.5, pose:CHAIR,     grips:[{ side:'l', dy:0 }, { side:'r', dy:-.58 }] },
+  { name:'Back hook',    at:.22, anchor:'grip', yaw:1.22, spin:1.05, flare:.3, pose:BACKHOOK,  grips:[{ side:'l', dy:0 }, { side:'r', dy:-.62 }] },
+  { name:'Back hook',    at:.45, anchor:'grip', yaw:1.22, spin:1.05, flare:.3, pose:BACKHOOK,  grips:[{ side:'l', dy:0 }, { side:'r', dy:-.62 }] },   // held: the shape that reads as pole dance
+  { name:'Tuck',         at:.6,  anchor:'grip', yaw:1.22, spin:1.35, flare:.2, pose:TUCK,      grips:[{ side:'l', dy:0 }, { side:'r', dy:-.62 }] },
+  { name:'Back arch',    at:.74, anchor:'grip', yaw:1.22, spin:1,    flare:.3, pose:ARCH,      grips:[{ side:'l', dy:0 }, { side:'r', dy:-.62 }] },
+  { name:'Fireman spin', at:.88, anchor:'grip', yaw:1.22, spin:.9,   flare:1,  pose:POSE.spin, grips:[{ side:'l', dy:0 }, { side:'r', dy:-.66 }] },
   // The wave is not on the scroll: it plays when your feet reach the floor. Left hand rests on the pencil, right hand waves in front.
   { name:'Wave', at:9, anchor:'feet', land:true, spin:0, flare:0,
     pose:{ spine:[-.05,1,-.02], spine1:[-.04,1,0], spine2:[-.02,1,.03], neck:[0,1,.06], head:[.04,1,.08],
@@ -704,13 +730,46 @@ const shadow = new THREE.Mesh(new THREE.CircleGeometry(.55, 32), new THREE.MeshB
 shadow.rotation.x = -Math.PI/2; shadow.scale.set(1, .55, 1); scene.add(shadow);
 const poleShadow = new THREE.Mesh(new THREE.CircleGeometry(.22, 32), new THREE.MeshBasicMaterial({ color:'#0a3a8a', transparent:true, opacity:0, depthWrite:false, fog:false }));
 poleShadow.rotation.x = -Math.PI/2; scene.add(poleShadow);   // where the path meets the floor: it stands on the ground too
+shadow.visible = false; poleShadow.visible = false;   // contact shadows: neutral, not tinted
+const floor = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, '#fff'); gr.addColorStop(.3, '#d0d0d0'); gr.addColorStop(.7, '#4a4a4a'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const m = new THREE.Mesh(new THREE.CircleGeometry(9, 72), new THREE.MeshBasicMaterial({ color:'#EDECEA', fog:true, opacity:.4, alphaMap:new THREE.CanvasTexture(c), transparent:true, depthWrite:false }));
+  m.rotation.x = -Math.PI/2; m.position.y = CONFIG.pencilBottom; m.receiveShadow = true; m.renderOrder = 0; scene.add(m); return m; })();   // a soft-edged floor that fades into the room
+/* Contact shadows (the 6G way): a camera under the floor looks up, draws her and the pole as darkness that fades with height,
+   blurs it twice, and lays it on the floor. Soft, grounded, right under the feet, whatever the camera does. */
+const CS = (() => {
+  const SIZE = 5.5, RES = 512, H = 2.8, rt = new THREE.WebGLRenderTarget(RES, RES), rtB = new THREE.WebGLRenderTarget(RES, RES);
+  rt.texture.generateMipmaps = rtB.texture.generateMipmaps = false;
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(SIZE, SIZE).rotateX(Math.PI/2), new THREE.MeshBasicMaterial({ map:rt.texture, transparent:true, opacity:.48, depthWrite:false, fog:false }));
+  plane.scale.y = -1; plane.renderOrder = 1; plane.visible = false; scene.add(plane);
+  const cam = new THREE.OrthographicCamera(-SIZE/2, SIZE/2, SIZE/2, -SIZE/2, 0, H); cam.rotation.x = Math.PI/2; cam.layers.set(1); scene.add(cam);
+  const depth = new THREE.MeshDepthMaterial(); depth.depthTest = depth.depthWrite = false;
+  depth.onBeforeCompile = sh => { sh.uniforms.ucolor = { value:new THREE.Color('#1e1a17') };
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 ucolor;\nvoid main() {').replace('vec4( vec3( 1.0 - fragCoordZ ), opacity );', 'vec4( ucolor, pow( 1.0 - fragCoordZ, 1.6 ) * 1.6 );'); };
+  const blurM = new THREE.ShaderMaterial({ uniforms:{ tDiffuse:{ value:null }, dir:{ value:new THREE.Vector2() } }, depthTest:false, depthWrite:false,
+    vertexShader:'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader:'uniform sampler2D tDiffuse; uniform vec2 dir; varying vec2 vUv; void main(){ float w0 = .227027, w1 = .1945946, w2 = .1216216, w3 = .054054, w4 = .016216; vec4 s = texture2D(tDiffuse, vUv)*w0; s += (texture2D(tDiffuse, vUv + dir)+texture2D(tDiffuse, vUv - dir))*w1; s += (texture2D(tDiffuse, vUv + dir*2.)+texture2D(tDiffuse, vUv - dir*2.))*w2; s += (texture2D(tDiffuse, vUv + dir*3.)+texture2D(tDiffuse, vUv - dir*3.))*w3; s += (texture2D(tDiffuse, vUv + dir*4.)+texture2D(tDiffuse, vUv - dir*4.))*w4; gl_FragColor = s; }' });
+  const qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); qs.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blurM));
+  const blur = (px) => { blurM.uniforms.tDiffuse.value = rt.texture; blurM.uniforms.dir.value.set(px/RES, 0); renderer.setRenderTarget(rtB); renderer.render(qs, qc);
+    blurM.uniforms.tDiffuse.value = rtB.texture; blurM.uniforms.dir.value.set(0, px/RES); renderer.setRenderTarget(rt); renderer.render(qs, qc); };
+  const cc = new THREE.Color(); const c = V();
+  return { plane, update(){
+    if (!avatar.ready) return; c.copy(wpos(avatar.bones.spine)).lerp(V(0, 0, 0), .35);   // centred between her and the pole, so both pools fit
+    const y = CONFIG.pencilBottom; plane.position.set(c.x, y + .004, c.z); cam.position.set(c.x, y, c.z); plane.visible = true;
+    const bg = scene.background, fog = scene.fog, prev = renderer.getRenderTarget(), ca = renderer.getClearAlpha(); renderer.getClearColor(cc);
+    plane.visible = false; scene.background = null; scene.fog = null; scene.overrideMaterial = depth;
+    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
+    scene.overrideMaterial = null; blur(2.4); blur(1.0);
+    renderer.setRenderTarget(prev); renderer.setClearColor(cc, ca); scene.background = bg; scene.fog = fog; plane.visible = true; } };
+})();
+const poleBase = new THREE.Mesh(new THREE.CylinderGeometry(.075, .095, .03, 40), MATS.stroke); poleBase.position.set(0, CONFIG.pencilBottom + .02, 0); poleBase.layers.enable(1); poleBase.userData.kind = 'pencil'; scene.add(poleBase);   // a real pole stands in a base
 /* ───────── 7. MOTION STATE ───────── */
 /* Wave twice, then bring the hand down. Plays once after landing, and again when the cursor finds her */
-function playGesture(name, reps, then){
+function playGesture(name, reps, then, tok){
   const A = avatar.acts, a = A[name], idle = A.idle, mx = avatar.mixer;
   a.reset(); a.setLoop(reps > 1 ? THREE.LoopRepeat : THREE.LoopOnce, reps); a.clampWhenFinished = true; a.enabled = true; a.setEffectiveWeight(1).play();
   idle.crossFadeTo(a, .35, false);
-  const done = e => { if (e.action !== a) return; mx.removeEventListener('finished', done);
+  const done = e => { if (e.action !== a) return; mx.removeEventListener('finished', done); if (tok !== undefined && tok !== S.danceTok) return;
     idle.enabled = true; idle.setEffectiveWeight(1).play(); a.crossFadeTo(idle, .45, false);
     if (then) { let t = 0; const wait = ev => { t += ev?.dt || 0; }; gsap.delayedCall(.45, then); } };
   mx.addEventListener('finished', done);
@@ -718,8 +777,10 @@ function playGesture(name, reps, then){
 function waveHello(delay = 0, talk = false){
   if (S.waving || S.land < .95) return;
   S.waving = true;
-  if (avatar.acts?.wave) {                                           // the real clips: wave (looped a few times), then talk if asked
-    gsap.delayedCall(delay, () => playGesture('wave', 1, () => { if (avatar.acts.dance) gsap.delayedCall(2.5, () => playGesture(['dance','swing','chicken'].filter(k => avatar.acts[k])[Math.floor(Math.random()*3) % ['dance','swing','chicken'].filter(k => avatar.acts[k]).length], 1, () => { S.waving = false; })); else S.waving = false; }));   // the recorded wave, then back to breathing
+  if (avatar.acts?.wave) {                                           // land, one wave, then the first dance starts by itself so you learn she dances
+    const tok = S.danceTok = (S.danceTok || 0) + 1;
+    gsap.delayedCall(delay, () => { if (tok !== S.danceTok || S.land < .95) { S.waving = false; return; }
+      playGesture('wave', 1, () => { if (tok !== S.danceTok) return; S.waving = false; gsap.delayedCall(.4, () => { if (tok === S.danceTok && S.land > .95) danceNext(true); }); }, tok); });
     return;
   }
   if (avatar.nod) { avatar.nod.reset().setEffectiveWeight(.8).play(); }
@@ -727,6 +788,22 @@ function waveHello(delay = 0, talk = false){
     .to(S, { waveAmt:1, duration:.3, ease:'back.out(1.8)' })           // the hand pops up: excited, not polite
     .to(S, { waveAmt:0, duration:.5, ease:'power2.inOut' }, '+=1.7');
 }
+const hintEl = (() => { const el = document.createElement('div'); el.setAttribute('aria-live', 'polite');
+  el.style.cssText = "position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:40;pointer-events:none;padding:9px 16px;border-radius:999px;background:#141414;color:#F2F2F2;font:500 11px/1 MDUI,'Helvetica Neue',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:0;transition:opacity .45s";
+  (document.querySelector('[data-playroot]') || document.body).appendChild(el); return el; })();
+function hint(t){ if (!t) { hintEl.style.opacity = 0; return; } hintEl.textContent = t; hintEl.style.opacity = 1; gsap.delayedCall(4.2, () => { if (hintEl.textContent === t) hintEl.style.opacity = 0; }); }
+const DANCES = () => ['chicken', 'dance', 'swing'].filter(k => avatar.acts?.[k]);
+function danceNext(auto){                                            // at the floor a click is always the next dance: chicken, hip hop, swing, round again
+  const A = avatar.acts, L = DANCES(); if (!A || !L.length || S.land < .95) return;
+  const tok = S.danceTok = (S.danceTok || 0) + 1; S.dancing = true; S.waving = true;
+  const name = L[S.danceI = ((S.danceI ?? -1) + 1) % L.length], a = A[name];
+  for (const k in A) if (k !== name && A[k].isRunning()) A[k].fadeOut(.35);
+  a.reset(); a.setLoop(THREE.LoopRepeat, Infinity); a.enabled = true; a.setEffectiveWeight(1); a.fadeIn(.35).play();
+  if (auto && !S.hinted) { S.hinted = true; hint('Click her for another dance'); } else hint(null);
+  gsap.delayedCall(Math.min(14, a.getClip().duration*4), () => { if (tok === S.danceTok) danceStop(); });   // after a while she settles back to breathing by herself
+}
+function danceStop(){ const A = avatar.acts; if (!A) return; S.danceTok = (S.danceTok || 0) + 1; S.dancing = false; S.waving = false;
+  const idle = A.idle; idle.enabled = true; idle.reset().setEffectiveWeight(1).fadeIn(.4).play(); for (const k in A) if (k !== 'idle' && A[k].isRunning()) A[k].fadeOut(.4); }
 const S = { spinPhase:0, flickVel:0, dt:1/60, yV:0, spinA:0, spinAcc:0, entry:0, waveAmt:0, waveStart:0, waving:false, ring0:0, ringD:Math.PI, ringA:0, face:0, gripH:2.25, walk0:0, walkA:0, walkTotal:Math.PI*2, land:0, landing:false, intro:true, orbit:0, y:CONFIG.slideTop, yT:CONFIG.slideTop, yVel:0, camY:CONFIG.slideTop + 1.2, lastDot:null, spinAngle:0, spinVel:CONFIG.idleSpin, rot:0, rotVel:.06, flare:0, free:0, zero:false,
   floatPos:V(), floatVel:V(), floatQ:new THREE.Quaternion(), floatSpin:V(), t:0 };
 const Y = V(0,1,0), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
@@ -1044,13 +1121,13 @@ function syncCards(){
     c.dim = ease(c.dim || 0, inFilter(c) ? 0 : .72, 6, S.dt);
     { // once she is standing for the hi, a card drifting between the lens and her goes see-through, so it never blocks her
       let occ = 0;
-      if ((S.land || 0) > .3 && S.focus) { const A = camera.position, Bf = S.focus, ab = _n.copy(Bf).sub(A), L2 = ab.lengthSq();
+      if (false) { const A = camera.position, Bf = S.focus, ab = _n.copy(Bf).sub(A), L2 = ab.lengthSq();
         const tt = THREE.MathUtils.clamp(_vel.copy(c.mesh.position).sub(A).dot(ab)/L2, 0, 1);
-        if (tt < .97) { const dd = c.mesh.position.distanceTo(_vel.copy(A).addScaledVector(ab, tt)); occ = 1 - THREE.MathUtils.smoothstep(dd, .55, 1.05); } }
-      c.occ = ease(c.occ || 0, occ*Math.min(1, (S.land - .3)/.4), 8, S.dt); }
-    c.fade = Math.max(c.ret >= 1 ? t*t*(3 - 2*t) : 0, c.dim, (c.occ || 0), THREE.MathUtils.smoothstep(THREE.MathUtils.clamp((S.hide || 0)*1.7 - c.delay*.7, 0, 1), 0, .75));
+        if (tt < .97) { const dd = c.mesh.position.distanceTo(_vel.copy(A).addScaledVector(ab, tt)); occ = 1 - THREE.MathUtils.smoothstep(dd, .75, 1.45); } }
+      c.occ = ease(c.occ || 0, occ, 8, S.dt); }
+    c.fade = Math.max(c.ret >= 1 ? t*t*(3 - 2*t) : 0, c.dim, THREE.MathUtils.smoothstep(THREE.MathUtils.clamp((S.hide || 0)*1.7 - c.delay*.7, 0, 1), 0, .75));
     c.peel = ease(c.peel || 0, hov, hov ? 5 : 8, S.dt);
-    for (const m of c.mats) { m.userData.uHover.value = c.hover; m.userData.uFade.value = c.fade; m.userData.uPeel.value = c.peel; }
+    for (const m of c.mats) { m.userData.uOcc.value = c.occ || 0; m.userData.uHover.value = c.hover; m.userData.uFade.value = c.fade; m.userData.uPeel.value = c.peel; }
     c.mesh.visible = c.fade < .99;
     for (const m of c.mats) m.userData.uFade.value = Math.min(c.fade, .995);
   }
@@ -1290,7 +1367,7 @@ function hover(){
   if (drag.card || drag.flick) return;
   const hit = pick(mouse.x, mouse.y), kind = hit?.object.userData.kind;
   if (kind === 'card' && page === 'works') { const i = hit.object.userData.i; setTag('card', 'view work'); if (i !== hoverCard) { hoverCard = i; sfx.hoverTick(); } }
-  else { hoverCard = -1; if (kind === 'him' && S.land > .95) { setTag('him', 'say hi'); waveHello(0, true); } else if (kind === 'him') setTag('him', 'flick to spin'); else if (kind === 'pencil') setTag('him', 'spin the pencil'); else setTag('', ''); }
+  else { hoverCard = -1; if (kind === 'him' && S.land > .95) setTag('himd', 'click to dance'); else if (kind === 'him') setTag('him', 'click or flick to spin'); else if (kind === 'pencil') setTag('him', 'spin the pencil'); else setTag('', ''); }
 }
 
 canvas.addEventListener('pointerdown', e => {
@@ -1318,11 +1395,16 @@ hxOn('pointermove', e => {
   } else if (drag.flick) {
     const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly; drag.lx = e.clientX; drag.ly = e.clientY;
     S.flickVel = THREE.MathUtils.clamp(S.flickVel + dx*.02, -CONFIG.maxSpin, CONFIG.maxSpin);
-    slideBy(dy*.012);
+    if ((S.land || 0) < .05) slideBy(dy*.012);
   } else hover();
 });
 function release(e){
   const quick = performance.now() - drag.downAt < 320 && Math.hypot(e.clientX-drag.sx, e.clientY-drag.sy) < 6;
+  if (!drag.card && drag.flick && quick) { const h = pick(e.clientX, e.clientY);
+    if (h?.object.userData.kind === 'him') { drag.flick = false;
+      if (S.land > .95) danceNext(false);
+      else if ((S.land || 0) < .05) { const dir = Math.sign(S.flickVel) || 1; S.flickVel = THREE.MathUtils.clamp(S.flickVel + dir*5.5, -CONFIG.maxSpin, CONFIG.maxSpin); sfx.whoosh(); }
+      hover(); return; } }
   if (drag.card) {
     world.removeConstraint(drag.constraint); drag.constraint = null;
     const c = drag.card; c.ret = 0; drag.card = null;
@@ -1365,7 +1447,7 @@ function scrambleText(){
     };
     tick();
   };
-  const targets = [['.six-links a', el => el], ['#snd', el => el.querySelector('.six-sound-label')], ['#zero', el => el.querySelector('.six-scr')]];
+  const targets = [['.six-links a', el => el], ['.six-filters button', el => el], ['#snd', el => el.querySelector('.six-sound-label')], ['#zero', el => el.querySelector('.six-scr')]];
   for (const [sel, pick] of targets) document.querySelectorAll(sel).forEach(host => {
     host.addEventListener('pointerenter', () => { const el = pick(host); if (el) { el._word = el.textContent; run(el); } });
   });
@@ -1570,7 +1652,7 @@ function frame(now){
     let delta = ((end - S.ring0) % (Math.PI*2) + Math.PI*2) % (Math.PI*2); if (delta < Math.PI*.3) delta += Math.PI*2;
     S.ringD = delta;
  gsap.to(S, { land:1, duration:2.9, ease:'none', overwrite:true, onComplete:() => waveHello(.15) }); }
-  if (S.landing && S.yT > CONFIG.slideBottom + .12) { S.landing = false; gsap.killTweensOf(S, 'waveAmt'); S.waveAmt = 0; S.waving = false;
+  if (S.landing && S.yT > CONFIG.slideBottom + .12) { S.landing = false; gsap.killTweensOf(S, 'waveAmt'); S.waveAmt = 0; S.waving = false; S.danceTok = (S.danceTok || 0) + 1; S.dancing = false; hint(null);
     S.ring0 = S.ringA; S.ringD = 0;                                   // going back up: turn to the pencil from where she stands, no rewinding round it
     { const dA = (((S.ringA - S.spinAngle + Math.PI) % (Math.PI*2)) + Math.PI*2) % (Math.PI*2) - Math.PI;   // and the grip is taken on her side of it,
       S.spinPhase += dA; S.spinAngle += dA; }                         // not wherever the spin had left it (no arm thrown across)
@@ -1590,7 +1672,7 @@ function frame(now){
   if (S.land > .001) S.spinPhase = S.spinAngle - CONFIG.spinPerUnit*(CONFIG.slideTop - S.y);   // keep in step while she's on the floor
   else if (!S.zero) {
     S.flickVel *= Math.exp(-dt*1.4);
-    S.spinPhase += (mv*CONFIG.spinIdle*.55*built + S.flickVel)*dt;
+    S.spinPhase += (Math.max(mv, .7)*CONFIG.spinIdle*.55*built + S.flickVel)*dt;
     S.spinAngle = S.spinPhase + CONFIG.spinPerUnit*(CONFIG.slideTop - S.y);
   }
   S.spinVel = THREE.MathUtils.clamp((S.spinAngle - prevAngle)/Math.max(dt, 1e-3), -CONFIG.maxSpin, CONFIG.maxSpin);
@@ -1606,7 +1688,8 @@ function frame(now){
   followBend(dt);
   S.flare += (THREE.MathUtils.clamp((Math.abs(S.spinVel) - 1.2)/5, 0, .8) - S.flare)*(1 - Math.exp(-dt*3));
   // camera keeps you centred and circles the scene as you slide, like 6G
-  S.camY = S.y - .95 - (CONFIG.modelHeight - 2.2)*1.0;               // 6G framing: the whole figure centred, hands near the top, feet near the bottom               // frame the whole body: a taller figure hangs further below her hands
+  S.camLead = ease(S.camLead || 0, THREE.MathUtils.clamp((S.yVel || 0)*.14, -.3, .45), 3, dt);
+  S.camY = S.y - .82 - (CONFIG.modelHeight - 2.2)*1.0 + S.camLead;               // 6G framing: the whole figure centred, hands near the top, feet near the bottom               // frame the whole body: a taller figure hangs further below her hands
   S.orbit = (CONFIG.slideTop - S.y)*CONFIG.orbit;
   const dist = camera.userData.dist*.86 + Math.min(.8, Math.abs(S.yVel)*.18);   // closer: she fills ~80% of the height, like 6G's figure
   if (PATH.dirty) buildPencil();
@@ -1615,24 +1698,31 @@ function frame(now){
   const editing = pen.i >= 0 || pen.hover > 0; pen.hold = editing ? 1.4 : Math.max(0, pen.hold - dt);
   // at the bottom the camera settles on ONE fixed point: the spot where she will stand (worked out once from the landing ring),
   // never on her moving bones (breathing, walking and waving made the whole view wobble)
-  const sc0 = THREE.MathUtils.smootherstep(S.land || 0, 0, .5);
+  S.standCam = ease(S.standCam || 0, S.landing ? 1 : THREE.MathUtils.smootherstep(S.land || 0, 0, .6), S.landing ? 2.2 : 4, dt);
+  const sc0 = S.standCam;
   if (S.landing) { const scl = CONFIG.modelHeight/2.2, a = S.ring0 + S.ringD;
     S.standSpot = (S.standSpot || V()).set(-(.42*scl + .62*scl)*.5, 0, 0).applyAxisAngle(Y, a).applyQuaternion(_rq).add(_rp); }   // halfway between her and the curve: both stay in the shot
   { const want = sc0 > 0 && S.standSpot ? _rc.clone().lerp(S.standSpot, sc0) : _rc, kx = editing ? 0 : (1 - Math.exp(-dt*(pen.hold > 0 ? 1.2 : sc0 > 0 ? 2.5 : 6)));   // while you edit the path the view holds still; after, it drifts back gently
     S.camFollow = S.camFollow || V(want.x, 0, want.z);
     S.camFollow.x += (want.x - S.camFollow.x)*kx; S.camFollow.z += (want.z - S.camFollow.z)*kx; }
   const cx = S.camFollow.x, cz = S.camFollow.z, dy = _rc.y - S.y;     // the curve sits a little off her straight-pole height
-  const standCam = THREE.MathUtils.smootherstep(S.land || 0, 0, .5)*(1 - THREE.MathUtils.smoothstep(S.y - CONFIG.slideBottom, .05, .7));   // and it lets go as soon as she climbs, so going up never crops her head   // the stand framing starts the moment her feet touch, so the low hanging-shot never crops her head   // once she stands: eye to eye, not looking up at her from her knees
-  const camHeight = THREE.MathUtils.lerp(S.camY + .12 + dy, CONFIG.pencilBottom + .9*CONFIG.modelHeight, standCam);
-  const dist2 = dist + 1.1*standCam;                                   // standing: step back so her feet and the end of the path are both in frame
-  camera.position.set(cx + Math.sin(S.orbit)*dist2, camHeight, cz + Math.cos(S.orbit)*dist2);
+  const standCam = S.standCam;   // and it lets go as soon as she climbs, so going up never crops her head   // the stand framing starts the moment her feet touch, so the low hanging-shot never crops her head   // once she stands: eye to eye, not looking up at her from her knees
+  if (S.frame) { const Fr = S.frame; if (!S.camT) S.camT = Fr.c.clone();
+    if (!editing) { const ky = 1 - Math.exp(-dt*14), kx = 1 - Math.exp(-dt*6), wantY = Fr.c.y + THREE.MathUtils.clamp((S.yVel || 0)*.06, -.35, .35);
+      const ax = S.land > .05 ? Fr.c.x : (Fr.c.x + _rc.x)*.5, az = S.land > .05 ? Fr.c.z : (Fr.c.z + _rc.z)*.5;
+      S.camT.y += (wantY - S.camT.y)*ky; S.camT.x += (ax - S.camT.x)*kx; S.camT.z += (az - S.camT.z)*kx; }
+    S.camH = ease(S.camH || Fr.h, Fr.h, 2.5, dt); }
+  const T = S.camT || V(cx, S.camY + dy, cz);
+  const fit = (S.camH || 2.7)/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))/.62;
+  const camHeight = T.y + .1, dist2 = Math.max(4.6, fit) + Math.min(.6, Math.abs(S.yVel || 0)*.12);                                   // standing: step back so her feet and the end of the path are both in frame
+  camera.position.set(T.x + Math.sin(S.orbit)*dist2, camHeight, T.z + Math.cos(S.orbit)*dist2);
   { // 6G: the camera leans with the mouse, eased, and keeps looking at the middle
     const px = mouse.in ? mouse.x/innerWidth*2 - 1 : 0, py = mouse.in ? -(mouse.y/innerHeight)*2 + 1 : 0;
     if (!editing) { S.camPX = ease(S.camPX || 0, px, SIX.camEase, dt); S.camPY = ease(S.camPY || 0, py, SIX.camEase, dt); }
     const k = dist/SIX.camRef;
     camera.position.x += Math.cos(S.orbit)*S.camPX*SIX.cam[0]*k; camera.position.z -= Math.sin(S.orbit)*S.camPX*SIX.cam[0]*k;
     camera.position.y += S.camPY*SIX.cam[1]*k; }
-  lookAt.set(cx, THREE.MathUtils.lerp(S.camY + dy, CONFIG.pencilBottom + .52*CONFIG.modelHeight, standCam), cz); camera.lookAt(lookAt); placeLights(lookAt);
+  lookAt.set(T.x, T.y, T.z); camera.lookAt(lookAt); placeLights(lookAt);
   tube.position.y = S.camY; tube.material.uniforms.uScroll.value = S.helixScroll || 0;
   paper.rotation.y = S.orbit; paper.position.set(-Math.sin(S.orbit)*3, S.camY, -Math.cos(S.orbit)*3);
   paper.position.x = camera.position.x; paper.position.y = camera.position.y;
@@ -1642,6 +1732,10 @@ function frame(now){
   updateAvatar(dt);
   rider.position.copy(_rp); rider.quaternion.copy(_rq); rider.updateMatrixWorld(true);     // ...then carry her onto the curve
   if (avatar.ready) S.focus = (S.focus || V()).copy(wpos(avatar.bones.spine)).add(wpos(avatar.bones.spine2)).multiplyScalar(.5);
+  if (avatar.ready) { const Bn = avatar.bones, mn = V(1e9, 1e9, 1e9), mx = V(-1e9, -1e9, -1e9);   // her box this frame: what the camera frames
+    for (const b of [Bn.headTop || Bn.head, Bn.head, Bn.lHand, Bn.rHand, Bn.lFoot, Bn.rFoot, Bn.lToeEnd, Bn.rToeEnd, Bn.spine]) if (b) { const q = wpos(b); mn.min(q); mx.max(q); }
+    if (Bn.headTop) mx.y += .04; else mx.y += .18;
+    S.frame = { c:mn.clone().add(mx).multiplyScalar(.5), h:Math.max(2.2, mx.y - mn.y + .2) }; }
   drawPenTool();
   if (DEBUG && avatar.ready && PATH.curve) {                        // #debug: how far each palm and fingertip is from the curve's surface
     const pts = PATH.dbgPts || (PATH.dbgPts = []); if (PATH.dbgN !== PATH.len) { PATH.dbgN = PATH.len; pts.length = 0; for (let i = 0; i <= 800; i++) pts.push(PATH.curve.getPointAt(i/800, V())); }
@@ -1654,6 +1748,8 @@ function frame(now){
       out.push(sd.toUpperCase() + ' palm ' + (gp*100).toFixed(1) + ' tip ' + (gap(tip)*100).toFixed(1) + ' max3s ' + (mx[sd].v*100).toFixed(1) + '@' + mx[sd].y + ' g ' + (S.hands?.[sd]?.g || 0).toFixed(2) + ' miss ' + ((avatar.dbgMiss?.[sd] || 0)*100).toFixed(1) + '/' + ((avatar.dbgAim?.[sd] || 0)*100).toFixed(1)); }
     dbgEl.textContent = out.join('   |   ') + '   y ' + S.y.toFixed(2) + '   overlap ' + ((avatar.dbgPen || 0)*100).toFixed(1);
   }
+  if (avatar.ready && !avatar.shadowed) { avatar.shadowed = true; avatar.root.traverse(o => { if (o.isMesh && o !== avatar.proxy) o.layers.enable(1); }); }
+  if (S.y - CONFIG.slideBottom < 3.2 || S.land > 0) CS.update(); else CS.plane.visible = false;
   updateCards(dt); waveTick(dt);
   S.hide = page !== 'works' ? Math.min(1, (S.hide || 0) + dt/.42) : Math.max(0, (S.hide || 0) - dt/.6);
   if (avatar.ready && B_HEAD()) { const top = wpos(B_HEAD()).y + .16, lf = wpos(avatar.bones.lToeEnd || avatar.bones.lFoot).y, rf = wpos(avatar.bones.rToeEnd || avatar.bones.rFoot).y;
@@ -1757,7 +1853,7 @@ modelReady.then(gltf => {
     avatar.planted = new Set();                                       // her clips carry the legs too: nothing held back
     for (const k of Object.keys(avatar.acts)) if (k !== 'idle') avatar.acts[k].enabled = false;
     if (avatar.acts.idle) avatar.acts.idle.play();
-    window.__hxAv = avatar;
+    window.__hxAv = avatar; window.__hxS = S; window.__hxCam = camera; window.__hxBotY = CONFIG.slideBottom;
   }
 
   if (CONFIG.show.idleClips) loadModel('gestures.json').then(g => {                              // natural motion: breathing idle and a friendly nod
@@ -1815,3 +1911,30 @@ modelReady.then(gltf => {
 }
 
 }
+
+/* Break it apart: the whole screen turns negative. White blocks in difference blend invert everything under them;
+   they arrive in the same block wave as every other move on the site, and leave the same way. */
+(() => {
+  if (window.__hxNeg) return; window.__hxNeg = 1;
+  const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147482000;mix-blend-mode:difference;display:none';
+  document.body.appendChild(cv); const g = cv.getContext('2d');
+  let B = [], W = 0, H = 0, k = 0, want = 0, raf = 0;
+  const rnd = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+  const build = () => { W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; B = []; let y = 0, id = 0;
+    while (y < H) { const h = 24 + Math.floor(rnd(id * 1.7) * 6) * 8; let x = -Math.floor(rnd(id * 2.3) * 40);
+      while (x < W) { const w = 24 + Math.floor(rnd(id * 3.9 + y) * 12) * 8; B.push({ x, y, w, h, t: (1 - (y + h / 2) / H) * .78 + rnd(id * 5.1 + 2) * .22 }); x += w; id++; }
+      y += h; } };
+  const q = (x) => (x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2);
+  const draw = () => { g.clearRect(0, 0, W, H); g.fillStyle = '#fff'; const e = q(k);
+    if (e >= 1) g.fillRect(0, 0, W, H); else for (const b of B) if (b.t <= e) g.fillRect(b.x, b.y, b.w, b.h); };
+  const step = (t0, k0) => (now) => { k = Math.min(1, Math.max(0, k0 + (want ? 1 : -1) * (now - t0) / 520));
+    draw(); if ((want && k < 1) || (!want && k > 0)) raf = requestAnimationFrame(step(t0, k0)); else if (!want) cv.style.display = 'none'; };
+  const set = (on) => { on = on ? 1 : 0; if (on === want) return; want = on; cancelAnimationFrame(raf);
+    if (on) { build(); cv.style.display = 'block'; } raf = requestAnimationFrame(step(performance.now(), k)); };
+  addEventListener('resize', () => { if (cv.style.display !== 'none') { build(); draw(); } });
+  const sync = () => set(document.body.classList.contains('zero') && !document.body.classList.contains('hx-home'));
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  // leaving Play turns it off; coming back with it still on brings it back
+  setInterval(() => { const hid = window.__hxPaused === true; if (hid && want) set(0); else if (!hid && !want && document.body.classList.contains('zero')) set(1); }, 250);
+})();
