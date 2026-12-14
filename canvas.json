@@ -1,0 +1,162 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Home.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Home",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "HomeNamePixel.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "explore",
+      "title": "Explore: the name breaks into pixels under the cursor (hover the name)",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "HomeRhinestone.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "explore",
+      "title": "Explore: rhinestone \"oh, hello\" with pearls and stars (work in progress)",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "HomeRed.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "archive",
+      "title": "Home: red gradient (from Flow E8)",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "HomeRedNav.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "archive",
+      "title": "Home, dark mode (red) \u2014 Play's frame",
+      "w": 1280,
+      "x": 0,
+      "y": 920
+    },
+    "HomeWaveB.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "archive",
+      "title": "Home, transition B: block wave only",
+      "w": 1280,
+      "x": 0,
+      "y": 1840
+    },
+    "HomeWhite.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "archive",
+      "title": "Home: white (from Flow D8)",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "HomeWhiteNav.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "archive",
+      "title": "Home, light mode (white) \u2014 Play's frame",
+      "w": 1280,
+      "x": 1360,
+      "y": 920
+    },
+    "PlayLayer.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "archive",
+      "title": "Play layer: the copy of Play that Home opens in place (rebuilt from Play, don't edit)",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "PlayBezier.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Play",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "HomeMerged.dc.html": {
+      "x": 0,
+      "y": 920,
+      "w": 1280,
+      "h": 800,
+      "is_interactive": true,
+      "page": "final",
+      "title": "Home, merged: reel controls + reel scroll into projects and case study"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-13T15:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "final",
+    "view": "canvas"
+  },
+  "notes": {
+    "head": {
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "final",
+      "text": "Home \u2192 Play",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "headArchive": {
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "archive",
+      "text": "Archive",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "HomeRed.dc.html",
+    "HomeWhite.dc.html",
+    "HomeRedNav.dc.html",
+    "HomeWhiteNav.dc.html",
+    "Home.dc.html",
+    "PlayBezier.dc.html",
+    "HomeWaveB.dc.html",
+    "HomeNamePixel.dc.html",
+    "HomeRhinestone.dc.html",
+    "PlayLayer.dc.html",
+    "HomeMerged.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "final",
+      "name": "Final"
+    },
+    {
+      "id": "explore",
+      "name": "Explorations"
+    },
+    {
+      "id": "archive",
+      "name": "Archive"
+    }
+  ],
+  "title": "Home + Play"
+}
