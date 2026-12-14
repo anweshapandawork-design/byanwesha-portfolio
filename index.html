@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>byanwesha</title>
+<script>
+(function(){var ok=false;try{var c=document.createElement('canvas');var g=c.getContext('webgl2')||c.getContext('webgl');ok=!!g;var x=g&&g.getExtension('WEBGL_lose_context');x&&x.loseContext();}catch(e){}var q=location.search;if(/lite=1/.test(q))ok=false;if(/lite=0/.test(q))ok=true;
+if(!ok){window.__hxLite=1;document.documentElement.classList.add('hx-lite');try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return 1},configurable:true});}catch(e){}}})();
+</script>
+<style>html.hx-lite *,html.hx-lite *::before,html.hx-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.hx-lite .hx-edge,html.hx-lite .edge-blur{display:none!important}[data-playroot]::after{content:'→';position:fixed;inset:0;pointer-events:none;z-index:6;background-image:url(./b67a0419f8b01930b681b1ddd7ff9974.png);background-size:256px 256px;opacity:.14}</style>
 
 <link rel="preload" as="font" type="font/otf" href="./f40a84fd8e3e97316c7e5d1c20beee04.otf" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..900;1,6..96,500..900&amp;family=DM+Mono:wght@400;500&amp;family=Doto:wght@700;900&amp;family=Poiret+One&amp;family=Saira:wght@400;500&amp;family=Inter+Tight:wght@600&amp;display=swap" rel="stylesheet">
@@ -46,7 +51,7 @@ a{color:#F6F1E8}a:hover{color:#111111}
 .ph{background-image:url(./9e4833f2eab373f04f9d81026648278b.png);background-repeat:no-repeat;filter:grayscale(1) contrast(1.12)}
 [data-flow] :focus-visible{outline:2px solid #E0352C;outline-offset:3px}[data-cov]{cursor:none}[data-exp]{cursor:none}[data-ftab]{transition:color .48s cubic-bezier(.16,1,.3,1)}[data-row]:hover span:last-child{background:#141414;color:#F5F5F5}[data-fnav] a:hover,[data-goto]:hover{opacity:.6}
 [data-det]{visibility:hidden !important;pointer-events:none !important}
-[data-rsq]{display:none !important}[data-rbar]{display:none !important}[data-rinner] [data-lab],[data-rline],[data-redge]{display:none !important}[data-edge],[data-zcover],.hx-edge-bottom,[data-pedgeb]{display:none !important}[data-rstage]{visibility:hidden !important}
+[data-rsq]{display:none !important}[data-rbar]{display:none !important}[data-rinner] [data-lab],[data-rline],[data-redge]{display:none !important}[data-zcover]{display:none !important}html[data-hxview=reel] [data-pedgeb],html[data-hxview=reel] .hx-edge-bottom,html[data-hxview=reel] [data-edge]{display:none !important}[data-rstage]{visibility:hidden !important}
 [data-rline]{background:#141414 !important}
 [data-ch] *,[data-lab],[data-rbar] a{box-shadow:none !important}
 /* corners: surfaces are square, anything you press is a pill */
@@ -358,8 +363,21 @@ html [data-playroot],body.in-play,body [data-playroot] *{cursor:default !importa
 body.in-play,body [data-playroot] *{font-family:MDUI,'Helvetica Neue',Arial,sans-serif !important}</style>
 <style>[data-playroot][data-layer] #loader:not([data-flat]){display:none !important}</style>
 
+<style>
+/* Play menu: big stacked type, an arrow on the active one, the others pixelate on hover */
+[data-playroot] .six-filters{left:52px!important;top:112px!important;bottom:auto!important;transform:none!important;font:500 46px/.9 CultureMed,Culture,Helvetica,sans-serif!important;letter-spacing:-.015em!important}
+[data-playroot] .six-filters ul{gap:0!important;flex-direction:column!important;align-items:flex-start!important}
+[data-playroot] .six-filters li{padding-left:0!important}
+[data-playroot] .six-filters .six-arrow{display:none!important}
+[data-playroot] .six-filters button{position:relative;color:var(--fg)!important;padding:0 0 0 0;transition:padding-left .45s cubic-bezier(.16,1,.3,1),filter .25s steps(3)!important}
+[data-playroot] .six-filters button[aria-pressed="true"]{padding-left:1.25em}
+[data-playroot] .six-filters button::before{content:'→';position:absolute;left:0;top:0;font-size:.62em;line-height:1.45;opacity:0;transform:translateX(-.4em);transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1)}
+[data-playroot] .six-filters button[aria-pressed="true"]::before{opacity:1;transform:none}
+[data-playroot] .six-filters ul:hover button:not(:hover){filter:url(#hx-px)}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hx-px" x="0" y="0"><feFlood x="3" y="3" height="2" width="2"/><feComposite width="7" height="7"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="3"/></filter></svg>
 <div id="fitstage" style="position:absolute;left:50%;top:50%;width:1280px;height:800px;transform-origin:0 0;">
 <div data-flow="" data-return="short" data-f="[[0.5848, 0.0, 0.4152, 0.2143], [0.5848, 0.2143, 0.4152, 0.2762], [0.0, 0.2419, 0.2938, 0.2486], [0.2938, 0.2419, 0.291, 0.2486], [0.0, 0.0, 0.3076, 0.2419], [0.3076, 0.0, 0.2772, 0.2419], [0.0, 0.4905, 0.286, 0.2556], [0.286, 0.4905, 0.226, 0.2556], [0.0, 0.746, 0.2144, 0.254], [0.2144, 0.746, 0.2975, 0.254], [0.512, 0.4905, 0.2248, 0.2637], [0.7368, 0.4905, 0.2632, 0.2637], [0.512, 0.7541, 0.2041, 0.2459], [0.716, 0.7541, 0.284, 0.2459]]" data-rec="{&quot;x&quot;: 40, &quot;y&quot;: 884, &quot;w&quot;: 1200, &quot;h&quot;: 688}" data-chy="1900" data-about="5160" data-proj="[{&quot;n&quot;: &quot;01&quot;, &quot;title&quot;: &quot;Design system&quot;, &quot;client&quot;: &quot;Cashfree&quot;, &quot;role&quot;: &quot;Components, tokens, QA&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;line&quot;: &quot;Built Cashfree's design system in two months with a team of four. It won the Impact Maker award.&quot;, &quot;stats&quot;: [[&quot;2&quot;, &quot;months to build&quot;], [&quot;4&quot;, &quot;designers&quot;], [&quot;1&quot;, &quot;Impact Maker award&quot;]]}, {&quot;n&quot;: &quot;02&quot;, &quot;title&quot;: &quot;Dashboard migration&quot;, &quot;client&quot;: &quot;Cashfree&quot;, &quot;role&quot;: &quot;Product design&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;line&quot;: &quot;Moved Cashfree's merchant dashboard onto the new system, screen by screen, over seven months.&quot;, &quot;stats&quot;: [[&quot;7&quot;, &quot;months&quot;], [&quot;2&quot;, &quot;roles: design and PM&quot;], [&quot;1&quot;, &quot;system everywhere&quot;]]}, {&quot;n&quot;: &quot;03&quot;, &quot;title&quot;: &quot;Off Canvas&quot;, &quot;client&quot;: &quot;Event website&quot;, &quot;role&quot;: &quot;Design and build&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;line&quot;: &quot;An immersive website for Off Canvas, the Cashfree design team's own event.&quot;, &quot;stats&quot;: [[&quot;1&quot;, &quot;immersive site&quot;], [&quot;2&quot;, &quot;hats: design and build&quot;], [&quot;0&quot;, &quot;templates used&quot;]]}, {&quot;n&quot;: &quot;04&quot;, &quot;title&quot;: &quot;Humanise it&quot;, &quot;client&quot;: &quot;AI interaction&quot;, &quot;role&quot;: &quot;Interaction prototype&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;line&quot;: &quot;One tap that turns a stiff AI reply into something a person would actually say.&quot;, &quot;stats&quot;: [[&quot;1&quot;, &quot;tap&quot;], [&quot;2&quot;, &quot;versions: office, Diwali&quot;], [&quot;0&quot;, &quot;robotic replies&quot;]]}]" data-exp="4630" data-play="PlayBezier.dc.html" tabindex="0" style="width: 1280px; height: 800px; position: relative; overflow: hidden; outline: none; background: #ECECEC"><div data-hxedge="" class="hx-edge hx-edge-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div data-hxedge="" class="hx-edge hx-edge-bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hx-edge-rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"></feColorMatrix><feOffset in="r" dy="-1.5" result="rs"></feOffset><feMerge result="red"><feMergeNode in="r"></feMergeNode><feMergeNode in="rs"></feMergeNode></feMerge><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="green"></feColorMatrix><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"></feColorMatrix><feOffset in="b" dy="1.5" result="bs"></feOffset><feMerge result="blue"><feMergeNode in="b"></feMergeNode><feMergeNode in="bs"></feMergeNode></feMerge><feBlend in="red" in2="green" mode="screen" result="rg"></feBlend><feBlend in="rg" in2="blue" mode="screen"></feBlend></filter></svg><a data-skip="" href="#work" data-goto="work" data-y="800">Skip to work</a>
 <a data-playgo="" href="#play" tabindex="-1" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none">Play</a>
@@ -399,72 +417,72 @@ body.in-play,body [data-playroot] *{font-family:MDUI,'Helvetica Neue',Arial,sans
 <div data-reelback aria-hidden="true" style="position: absolute; inset: 0; z-index: 1006; overflow: hidden; pointer-events: none; opacity: 0; background: radial-gradient(120% 90% at 50% 40%, #EE3D33 0%, #E0352C 55%, #C92A24 100%)"><canvas data-reelcv data-bands='[["#A81E1A", 520, 700, "m"], ["#F6F1E8", 300, 1150, "l"], ["#B8241F", 560, 1450, "m"], ["#141414", 200, 1950, "m"], ["#F6F1E8", 320, 2200, "l"], ["#A81E1A", 560, 2550, "m"]]' width="640" height="400" style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px"></canvas><canvas data-pxb="" width="80" height="50" style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; image-rendering: pixelated; pointer-events: none"></canvas></div><div data-row2 aria-hidden="true" style="display: none"></div><h1 data-rise="" aria-label="byanwesha, Anwesha Panda" style="position: absolute; left: 31px; top: 548px; z-index: 2500; margin: 0; pointer-events: none; white-space: nowrap; font-size: 231.5px; line-height: 0.9; letter-spacing: -0.07em; word-spacing: -0.02em; font-family: Culture, 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; color: #F6F1E8; filter: url(#vdiff)"><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0 -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">b</span></span><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0 -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">y</span></span><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0.04em -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">a</span></span><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0 -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">n</span></span><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0 -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">w</span></span><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0 -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">e</span></span><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0.04em -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">s</span></span><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0.04em -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">h</span></span><span style="display: inline-block; vertical-align: top; padding: 0.16em 0 0.24em; margin: -0.16em 0 -0.24em 0; clip-path: inset(-1em -0.8em 0 -0.8em)"><span data-nl="" style="display: inline-block; will-change: transform">a</span></span></h1>
 <div data-reelfront aria-hidden="true" style="position: absolute; inset: 0; z-index: 2600; overflow: hidden; pointer-events: none; opacity: 0"><canvas data-pxf="" width="1280" height="800" style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; image-rendering: pixelated; pointer-events: none"></canvas><i data-slab data-o="1250" style="position: absolute; left: -25%; top: 0; width: 150%; height: 260px; border-radius: 50%; background: #F6F1E8; filter: blur(44px); will-change: transform; transform: translateY(1200px)"></i><i data-slab data-o="1850" style="position: absolute; left: -25%; top: 0; width: 150%; height: 380px; border-radius: 50%; background: #B8241F; filter: blur(44px); will-change: transform; transform: translateY(1200px)"></i><i data-slab data-o="2350" style="position: absolute; left: -25%; top: 0; width: 150%; height: 1500px; border-radius: 50%; background: #ECECEC; filter: blur(44px); will-change: transform; transform: translateY(1200px)"></i><i data-rim style="position: absolute; left: -10%; width: 120%; top: -48px; height: 96px; border-radius: 50%; background: #141414; filter: blur(22px)"></i><i data-rim style="position: absolute; left: -10%; width: 120%; bottom: -48px; height: 96px; border-radius: 50%; background: #141414; filter: blur(22px)"></i></div><canvas data-namecv aria-hidden="true" width="1920" height="1200" style="position: absolute; left: 0; top: 0; width: 1280px; height: 800px; z-index: 2650; pointer-events: none; opacity: 0"></canvas><div data-chip="" class="ctag" aria-hidden="true"><i><b></b><span>drag to break</span></i></div>
 <div data-p="" data-f="0.5848,0.0,0.4152,0.2143" data-show="0" style="position: absolute; left: 680.7px; top: 92.0px; width: 199.3px; height: 128.6px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -280.7px -0.0px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -280.7px -0.0px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 01</span>
 </div>
 <div data-p="" data-f="0.5848,0.2143,0.4152,0.2762" data-show="0" style="position: absolute; left: 680.7px; top: 220.6px; width: 199.3px; height: 165.7px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -280.7px -128.6px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -280.7px -128.6px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 02</span>
 </div>
 <div data-p="" data-f="0.0,0.2419,0.2938,0.2486" data-show="0" style="position: absolute; left: 400.0px; top: 237.1px; width: 141.0px; height: 149.2px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -0.0px -145.1px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -0.0px -145.1px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 1; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 03</span>
 </div>
 <div data-p="" data-f="0.2938,0.2419,0.291,0.2486" data-show="0" style="position: absolute; left: 541.0px; top: 237.1px; width: 139.7px; height: 149.2px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -141.0px -145.1px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -141.0px -145.1px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 04</span>
 </div>
 <div data-p="" data-f="0.0,0.0,0.3076,0.2419" data-show="0" style="position: absolute; left: 400.0px; top: 92.0px; width: 147.6px; height: 145.1px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -0.0px -0.0px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -0.0px -0.0px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 05</span>
 </div>
 <div data-p="" data-f="0.3076,0.0,0.2772,0.2419" data-show="0" style="position: absolute; left: 547.6px; top: 92.0px; width: 133.1px; height: 145.1px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -147.6px -0.0px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -147.6px -0.0px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 06</span>
 </div>
 <div data-p="" data-f="0.0,0.4905,0.286,0.2556" data-show="0" style="position: absolute; left: 400.0px; top: 386.3px; width: 137.3px; height: 153.4px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -0.0px -294.3px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -0.0px -294.3px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 07</span>
 </div>
 <div data-p="" data-f="0.286,0.4905,0.226,0.2556" data-show="0" style="position: absolute; left: 537.3px; top: 386.3px; width: 108.5px; height: 153.4px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -137.3px -294.3px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -137.3px -294.3px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 08</span>
 </div>
 <div data-p="" data-f="0.0,0.746,0.2144,0.254" data-show="0" style="position: absolute; left: 400.0px; top: 539.6px; width: 102.9px; height: 152.4px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -0.0px -447.6px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -0.0px -447.6px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 1; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 09</span>
 </div>
 <div data-p="" data-f="0.2144,0.746,0.2975,0.254" data-show="0" style="position: absolute; left: 502.9px; top: 539.6px; width: 142.8px; height: 152.4px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -102.9px -447.6px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -102.9px -447.6px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 10</span>
 </div>
 <div data-p="" data-f="0.512,0.4905,0.2248,0.2637" data-show="0" style="position: absolute; left: 645.8px; top: 386.3px; width: 107.9px; height: 158.2px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -245.8px -294.3px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -245.8px -294.3px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 11</span>
 </div>
 <div data-p="" data-f="0.7368,0.4905,0.2632,0.2637" data-show="0" style="position: absolute; left: 753.7px; top: 386.3px; width: 126.3px; height: 158.2px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -353.7px -294.3px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -353.7px -294.3px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 12</span>
 </div>
 <div data-p="" data-f="0.512,0.7541,0.2041,0.2459" data-show="0" style="position: absolute; left: 645.8px; top: 544.5px; width: 98.0px; height: 147.5px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -245.8px -452.5px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -245.8px -452.5px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 1; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 13</span>
 </div>
 <div data-p="" data-f="0.716,0.7541,0.284,0.2459" data-show="0" style="position: absolute; left: 743.7px; top: 544.5px; width: 136.3px; height: 147.5px; z-index: 4; touch-action: none; user-select: none; will-change: transform">
-  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: #F5F5F5; background-size: 480px 600px; background-position: -343.7px -452.5px"></div>
+  <div data-ph="" data-k="bw" class="ph" style="position: absolute; inset: 0; background-color: transparent; background-size: 480px 600px; background-position: -343.7px -452.5px"></div>
   <div data-o="" aria-hidden="true" style="position: absolute; inset: 0; border: 1.5px solid #F6F1E8; pointer-events: none"></div>
   <span data-l="" aria-hidden="true" style="position: absolute; left: 0; bottom: 100%; padding: 1px 5px; opacity: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.02em; white-space: nowrap; background: #F6F1E8; color: #E0352C; pointer-events: none">object 14</span>
 </div>
@@ -530,14 +548,14 @@ body.in-play,body [data-playroot] *{font-family:MDUI,'Helvetica Neue',Arial,sans
   <div class="ct-item ct-phone"><p class="ct-label"><span>[Elsewhere]</span></p><p class="ct-big"><a class="ct-link" href="https://www.instagram.com/byanwesha/" target="_blank" rel="noopener">@byanwesha</a></p></div>
 </section>
 <nav class="six-filters" aria-label="Filter works"><span class="six-arrow"><i></i></span><ul id="filters"></ul></nav>
-<footer class="six-foot"><div class="six-footl"><p class="grey six-rise" style="--i:15"><span id="year">2026</span>&nbsp;©&nbsp;byanwesha</p><div class="six-clocks"><p class="six-clock six-rise" style="--i:0"><span class="grey">India (IN)</span><span id="clock">--:--</span><span class="grey" id="clockAp"></span></p><p class="six-clock six-rise" style="--i:1"><span class="grey">You (local)</span><span id="clock2">--:--</span><span class="grey" id="clock2Ap"></span></p></div></div><p class="grey six-hint six-rise" style="--i:7">Scroll to discover</p><button id="zero" class="six-zero" type="button" role="switch" aria-pressed="false" aria-checked="false"><span class="six-scr">Zero gravity</span><span class="six-switch"><i></i></span></button></footer>
+<footer class="six-foot"><div class="six-footl"><p class="grey six-rise" style="--i:15"><span id="year">2026</span>&nbsp;©&nbsp;byanwesha</p><div class="six-clocks"><p class="six-clock six-rise" style="--i:0"><span class="grey">India (IN)</span><span id="clock">--:--</span><span class="grey" id="clockAp"></span></p><p class="six-clock six-rise" style="--i:1"><span class="grey">You (local)</span><span id="clock2">--:--</span><span class="grey" id="clock2Ap"></span></p></div></div><p class="grey six-hint six-rise" style="--i:7">Scroll to discover</p><button id="zero" class="six-zero" type="button" role="switch" aria-pressed="false" aria-checked="false"><span class="six-scr">Break it apart</span><span class="six-switch"><i></i></span></button></footer>
 <div hidden="" aria-live="polite"><small id="ctype">Poster</small><strong id="ctitle">Monsoon</strong></div>
 <div class="cursor-follow cursor-mark cursor-cube" aria-hidden="true"><div class="cursor-dot"></div></div><div class="cursor-follow cursor-mark cursor-lab" aria-hidden="true"><div class="cursor-label">Click to enable sound</div></div><div class="cursor-follow cursor-tagbox" aria-hidden="true"><div class="cursor-tag" id="tag"><i><span id="tagtxt">drag</span></i></div></div>
 <div class="lightbox" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><i class="lb-surface"></i><div class="lb-box" tabindex="-1"><div class="lb-side"><button class="lb-close" id="sclose" aria-label="Close"><i></i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1L3.4 3.4M13 1L10.6 3.4M1 13L3.4 10.6M13 13L10.6 10.6M4.6 4.6L5.8 5.8M9.4 4.6L8.2 5.8M4.6 9.4L5.8 8.2M9.4 9.4L8.2 8.2" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></button><h2 class="lb-title" id="stitle"></h2><p class="lb-text" id="stext"></p><dl class="lb-meta" id="smeta"></dl></div><div class="lb-reel"><img class="lb-shot" id="simg" alt=""></div></div></div>
 </div>
 
 
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#ECECEC}</style>
+<style>html,body{margin:0;height:100%;overflow:hidden}html{background:#ECECEC}body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url(./b67a0419f8b01930b681b1ddd7ff9974.png);background-size:calc(256px * var(--fs,1)) calc(256px * var(--fs,1));opacity:var(--grain,0);transition:opacity .45s ease}#fitstage{z-index:1}</style>
 <script>
 class DCLogic { constructor() { this.props = {}; } }
 </script>
@@ -754,7 +772,7 @@ function mountFlow(root, opts) {
 
   /* ---------- views ---------- */
   function show(v, i) {
-    view = v; cur = i;
+    view = v; cur = i; document.documentElement.setAttribute('data-hxview', v);
     $('reel').style.display = v === 'reel' ? '' : 'none'; $('projects').style.display = v === 'projects' ? '' : 'none'; $('case').style.display = v === 'case' ? '' : 'none';
     shell.classList.toggle('rf-on', v !== 'none');
     if (v === 'none') return;
@@ -787,7 +805,7 @@ function mountFlow(root, opts) {
 
   /* ---------- input ---------- */
   const onWheel = (e) => {
-    if (EMB) { e.stopPropagation(); e.preventDefault(); if (view === 'projects' && !timed && e.deltaY < -30) toCase('close', cur, RED); return; }
+    if (EMB) { e.stopPropagation(); e.preventDefault(); if (view === 'projects' && !timed && e.deltaY < -30) toCase('close', cur, RED); else if (view === 'projects' && !timed && e.deltaY > 30 && window.__hxToExp) { window.__hxExitDown = true; window.__hxLock && window.__hxLock(1900); toCase('close', cur, INK); } return; }
     if (view === 'case' || timed) return;
     e.preventDefault(); lastWheel = performance.now();
     const px = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
@@ -847,7 +865,7 @@ function mountFlow(root, opts) {
     } else {
       const x = clamp((now - timed.t0) / timed.dur, 0, 1), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
       paintWipe(e, timed.col);
-      if (e >= 0.5 && !timed.sw) { timed.sw = true; show(timed.v === 'close' ? 'none' : timed.v, timed.i); if (timed.v === 'projects') { S = ST = 1; } }
+      if (e >= 0.5 && !timed.sw) { timed.sw = true; if (timed.v === 'close' && window.__hxExitDown) { window.__hxExitDown = false; window.__hxToExp && window.__hxToExp(); } if (timed.v === 'projects' && window.__hxBackFromExp) { window.__hxBackFromExp = false; window.__hxToReel && window.__hxToReel(); } show(timed.v === 'close' ? 'none' : timed.v, timed.i); if (timed.v === 'projects') { S = ST = 1; } }
       if (x >= 1) { const closing = timed.v === 'close'; timed = null; paintWipe(0, wipeCol); if (closing) { root.style.display = 'none'; if (opts.onClose) opts.onClose(); } }
     }
     // hover: row background, preview and chip are interpolated here, not by CSS
@@ -1425,7 +1443,7 @@ class HeroC {
       holdBroken = false; makeUntil = nowT() + 2.2; beadT0 = nowT() + 0.45; P.forEach((p) => { p.pin = false; p.free = false; });
       if (x !== undefined) waves.push({ x, y, t: nowT(), str: 0.6 });
     };
-    this.ready = () => ({ fonts: !document.fonts || document.fonts.status === 'loaded', photo: !!photoCv, gl: !!(G3 && (G3.on || G3.tried && !G3.on && !threeUrl)), beads: BANDS.every((b) => !b.skel || b.cells.length > 0) });
+    this.ready = () => ({ fonts: !document.fonts || document.fonts.status === 'loaded', photo: !!photoCv, gl: !!(G3 && (G3.on || G3.tried && !G3.on && (!threeUrl || G3.noGL))), beads: BANDS.every((b) => !b.skel || b.cells.length > 0) });
     rises.forEach((r) => { r.style.opacity = reduce ? '1' : '0'; });
     const TA = 0.35, TB = 1.3, TC = 2.25;
     const RING = [[330, 165], [525, 285]], RW = [0.42, -0.26];
@@ -1564,7 +1582,7 @@ class HeroC {
         if (window.IntersectionObserver) { const io = new IntersectionObserver((es) => { visible = es[0] ? es[0].isIntersecting : true; }); io.observe(root); this.offs.push(() => io.disconnect()); }
         const o = new T3.Object3D(), e3 = new T3.Euler();
         G3.frame = (T, dt, prog) => {
-          if (!visible || document.hidden) return;
+          const off3 = (window.__hxPageY || 0) >= 796; if (cv3.style.visibility !== (off3 ? 'hidden' : '')) cv3.style.visibility = off3 ? 'hidden' : ''; if (!visible || document.hidden || off3) return;
           if (photoCv && texVer !== photoVer) { tex.image = photoCv; tex.needsUpdate = true; texVer = photoVer; }
           // photo pieces: lift when grabbed or hovered, tilt towards the cursor, soft shadow grows with height
           for (let i = 0; i < pieces.length; i++) {
@@ -1628,12 +1646,12 @@ class HeroC {
         if (B3) B3.cv.style.visibility = 'hidden';
         G3.on = true;
         this.offs.push(() => { ren.dispose(); tex.dispose(); });
-      } catch (err) { G3.on = false; }
+      } catch (err) { G3.on = false; G3.noGL = true; }
     };
     const glTry = () => {
       if (G3.tried || !threeUrl) return; G3.tried = true;
       let ok = false; try { const t = document.createElement('canvas'); ok = !!(t.getContext('webgl2') || t.getContext('webgl')); } catch (e) {}
-      if (!ok) return;
+      if (!ok) { G3.noGL = true; return; }
       if (window.THREE) glBoot(window.THREE);
       else { const sEl = document.createElement('script'); sEl.src = threeUrl; sEl.onload = () => { if (!this.gone && window.THREE) glBoot(window.THREE); }; document.head.appendChild(sEl); }
     };
@@ -2126,9 +2144,9 @@ class HeroC {
           if (B.skel && B.pts.length && !G3.on) {
             const pts = B.pts, n2 = pts.length, r = B.dr;
             if (B.halo) { g.fillStyle = B.halo; g.beginPath(); for (let j = 0; j < n2; j += 2) { g.moveTo(pts[j] + r + 1.4, pts[j + 1]); g.arc(pts[j], pts[j + 1], r + 1.4, 0, 6.2832); } g.fill(); }
-            g.fillStyle = B.col; g.beginPath(); for (let j = 0; j < n2; j += 2) { g.moveTo(pts[j] + r, pts[j + 1]); g.arc(pts[j], pts[j + 1], r, 0, 6.2832); } g.fill();
-            g.fillStyle = 'rgba(0,0,0,0.18)'; g.beginPath(); for (let j = 0; j < n2; j += 2) { g.moveTo(pts[j] + r, pts[j + 1] + 0.6); g.arc(pts[j] + 0.5, pts[j + 1] + 0.9, r * 0.72, 0, 3.1416); } g.fill();
-            g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); for (let j = 0; j < n2; j += 2) { g.moveTo(pts[j] - r * 0.32 + r * 0.34, pts[j + 1] - r * 0.36); g.arc(pts[j] - r * 0.32, pts[j + 1] - r * 0.36, r * 0.34, 0, 6.2832); } g.fill();
+            g.fillStyle = window.__hxLite ? '#A9AEB6' : B.col; g.beginPath(); for (let j = 0; j < n2; j += 2) { g.moveTo(pts[j] + r, pts[j + 1]); g.arc(pts[j], pts[j + 1], r, 0, 6.2832); } g.fill();
+            g.fillStyle = window.__hxLite ? 'rgba(20,24,32,0.42)' : 'rgba(0,0,0,0.18)'; g.beginPath(); for (let j = 0; j < n2; j += 2) { g.moveTo(pts[j] + r, pts[j + 1] + 0.6); g.arc(pts[j] + 0.5, pts[j + 1] + 0.9, r * 0.72, 0, 3.1416); } g.fill();
+            g.fillStyle = window.__hxLite ? '#FFFFFF' : 'rgba(255,255,255,0.85)'; g.beginPath(); for (let j = 0; j < n2; j += 2) { g.moveTo(pts[j] - r * 0.32 + r * 0.34, pts[j + 1] - r * 0.36); g.arc(pts[j] - r * 0.32, pts[j + 1] - r * 0.36, r * 0.34, 0, 6.2832); } g.fill();
             if (!reduce) {
               if (B.spark.length < 7 && Math.random() < dt * 5) B.spark.push({ i: Math.floor(Math.random() * (n2 / 2)) * 2, t: 0, s: 5 + Math.random() * 6 });
               g.strokeStyle = '#FFFFFF'; g.lineCap = 'round';
@@ -2313,8 +2331,8 @@ class HeroC {
                   c.tin = now + (grow ? 0 : (up < 0.08 && bx < 0.06 ? 0 : 60 + (up * 0.8 + bx * 0.2) * 380 + c.j * 60)); c.fast = grow; }   // one pixel first, then it climbs: slow enough (~1.1s) to be seen   // the box fills in a crackle; cells reached while it grows land almost at once
                 let al = Math.min(1, Math.max(0, (now - c.tin) / (c.fast ? 1 : 80)));
                 if (end) { if (c.tout < 0) c.tout = end + c.k * 240; al *= 1 - Math.min(1, Math.max(0, (now - c.tout) / 80)); }
-                if (!end && !full) { pg.globalAlpha = 1; pg.fillStyle = RED; pg.fillRect(c.x, c.y, S, S); }   // the box starts the page's colour, not see-through
-                if (al > 0) { pg.globalAlpha = al; pg.fillStyle = ACC; pg.fillRect(c.x, c.y, S, S); }
+                if (false) { pg.globalAlpha = 1; pg.fillStyle = RED; pg.fillRect(c.x, c.y, S, S); }   // the box starts the page's colour, not see-through
+                if (al > 0 && false) { pg.globalAlpha = al; pg.fillStyle = ACC; pg.fillRect(c.x, c.y, S, S); }
               }
               pg.globalAlpha = 1;
               if (end && now > end + 340) { pg.clearRect(0, 0, W, H); return; }
@@ -2330,11 +2348,12 @@ class HeroC {
           const t = g.timeline();
           t.to(cur, { scale: 0.88, duration: 0.1 })
             .add(() => { const b = rel(box); F.l = b.l; F.t = b.t; F.r = W - b.r; F.b = H - b.b; select(false); g.set(rev, { opacity: 1 }); frameF(); })
-            .to(col, { opacity: 0, duration: 0.2, ease: 'power1.out' })
-            .addLabel('open', '+=0.6')
+            .to(col, { opacity: 0, duration: 0.12, ease: 'power1.out' })
+            .addLabel('open', '+=0.06')
             .add(() => { this.restart(TB - 0.12); this.preEnter(); this.breakAll(); }, 'open')
-            .to(F, { l: 0, t: 0, r: 0, b: 0, duration: 0.6, ease: 'expo.inOut', onUpdate: frameF }, 'open')
-            .to(rev, { opacity: 0, duration: D1, ease: 'power1.out' }, 'open+=0.8')
+            .to(F, { l: 0, t: 0, r: 0, b: 0, duration: 0.5, ease: 'expo.in', onUpdate: frameF }, 'open')
+            .add(() => { try { window.__hxLdDone = 1; const de = document.documentElement; de.style.transition = 'none'; window.__hxBars && window.__hxBars(); setTimeout(() => { de.style.transition = 'background-color .3s ease'; }, 60); g.fromTo(root, { scale: 1.05 }, { scale: 1, duration: 0.7, ease: 'expo.out', clearProps: 'transform' }); } catch (e) {} }, 'open+=0.5')
+            .to(rev, { opacity: 0, duration: 0.15, ease: 'power1.out' }, 'open+=0.5')
             .add(() => { LD.style.pointerEvents = 'none'; LD.style.setProperty('background', 'transparent', 'important'); }, 'open+=0.9')
             .addLabel('fix', 'open+=1.05')
             // the cursor fixes the broken page: one click and the pieces fly back home
@@ -2642,14 +2661,26 @@ class RecapC {
         if (x < 1 && !this.gone) requestAnimationFrame(step); else { REEL.busy = false; if (then != null) target = clampT(then); } };
       requestAnimationFrame(step);
     };
-    const move = (d) => { if (REEL.busy) return; if (d > 0 && target < ZEND) { reelGo(ZEND); return; } if (d < 0 && target <= ZEND + 1 && target > 0) { reelGo(0); return; } target = clampT(target + d); };
+    const EXPR = toRaw(+root.getAttribute('data-exp') || 4630);
+    window.__hxToExp = () => { raw = target = clampT(EXPR); };
+    window.__hxToReel = () => { raw = target = ZEND; };
+    const move = (d) => { if (REEL.busy) return;
+      if (d < 0 && FLOW && !FLOW.active() && target > ZEND + 1 && target <= EXPR + 1) { window.__hxBackFromExp = true; window.__hxLock && window.__hxLock(1900); FLOW.open(); return; }
+      if (d > 0 && target > ZEND + 1 && target < EXPR) { target = clampT(EXPR); return; } if (d > 0 && target < ZEND) { reelGo(ZEND); return; } if (d < 0 && target <= ZEND + 1 && target > 0) { reelGo(0); return; } target = clampT(target + d); if (target > ZEND + 1 && target < EXPR) target = EXPR; };
     const onWheel = (e) => { if (loading()) return; e.preventDefault(); if (typeof openI !== 'undefined' && openI >= 0) return; move(Math.max(-240, Math.min(240, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 800 : 1)))); };
     root.addEventListener('wheel', onWheel, { passive: false });
  // after the reel lands, the next flick plays the block wave into the projects list (the old chapters are skipped); while the overlay is open it owns the wheel
  const nudge = () => (!!FLOW && !FLOW.active() && !loading() && raw >= ZEND - 2 && cur >= 700 && cur < 1380 && !REEL.busy);
  const heroGo = () => !!FLOW && !FLOW.active() && !loading() && !REEL.busy && raw < ZEND - 2 && target < ZEND;
  const flick = (e) => { if (heroGo()) { if (e) { e.preventDefault(); e.stopPropagation(); } reelGo(ZEND); return true; } if (!nudge()) return false; if (e) { e.preventDefault(); e.stopPropagation(); } FLOW.open(); return true; };
- document.addEventListener('wheel', (e) => { if (e.deltaY > 8) flick(e); }, { capture: true, passive: false });
+ // snap: one swipe lands on the reel and stops there. The rest of that swipe (trackpad momentum) is swallowed;
+ // the reel only moves on after a short pause and a fresh swipe.
+ let snapLock = false, snapUntil = 0, lastW = 0; window.__hxLock = (ms) => { snapLock = true; snapUntil = performance.now() + ms; };
+ document.addEventListener('wheel', (e) => {
+   const now = performance.now(), gap = now - lastW; lastW = now;
+   if (snapLock) { if (!REEL.busy && now > snapUntil && gap > 240) snapLock = false; else { e.preventDefault(); e.stopPropagation(); return; } }
+   if (e.deltaY > 8) { const wasHero = heroGo(); if (flick(e)) { snapLock = true; snapUntil = now + (wasHero ? 1300 : 900) + 350; } }
+ }, { capture: true, passive: false });
  document.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') flick(e); }, true);
  { let ty = null; root.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true }); root.addEventListener('touchmove', (e) => { if (ty != null && ty - e.touches[0].clientY > 24 && nudge()) { ty = null; FLOW.open(); } }, { passive: true }); }
  window.__flick = flick;
@@ -3665,7 +3696,7 @@ function hxFrame(comp) {
     const nf = q('[data-namecv]'), raw0 = nf && nf.style.opacity === '1' ? 1 : 0;
     let y = 0; if (content) { const m = /translate3d\(\s*0(?:px)?\s*,\s*(-?[\d.]+)px/.exec(content.style.transform || ''); if (m) y = -(+m[1]); }
     root.classList.toggle('hrest', y < 2 && !(raw0 > 0));   // the hero at rest: no bottom blur over the name's grain
-    pageY = y; if (pendingSwap && !swapping && y < 2 && ready) doSwap();
+    pageY = y; window.__hxPageY = y; if (pendingSwap && !swapping && y < 2 && ready) doSwap();
     const past = fnav && +(fnav.style.opacity || 0) > 0.5, col = past ? '#141414' : heroCol();
     // past the hero the frame goes negative, as in Play: white, blended by difference, so it inverts whatever is behind it
     const pageCol = '#141414', base = past ? pageCol : col;
@@ -4036,11 +4067,19 @@ return Component;
 <script>
 (function () {
   const st=document.getElementById('fitstage');
-  function fit() { const s=Math.min(innerWidth/1280,innerHeight/800); st.style.transform='scale('+s+') translate(-50%,-50%)'; }
+  function fit() { const s=Math.min(innerWidth/1280,innerHeight/800); st.style.transform='scale('+s+') translate(-50%,-50%)'; document.documentElement.style.setProperty('--fs',s); }
   addEventListener('resize',fit); fit();
+  var de=document.documentElement; de.style.transition='background-color .3s ease';
+  function bars(){ var y=window.__hxPageY||0, lt=false; try{lt=localStorage.getItem('hx_theme')==='light'}catch(e){}
+    var c = y<400 ? (lt?'#F4F3F0':'#E0352C') : '#ECECEC'; var ld=document.querySelector('[data-ld]'), ldOn=false; if(ld && !window.__hxLdDone && ld.style.display!=='none' && ld.style.pointerEvents!=='none'){ var lb=getComputedStyle(ld).backgroundColor; if(lb && lb!=='rgba(0, 0, 0, 0)' && lb!=='transparent'){ window.__ldc=lb; } if(window.__ldc){ c=window.__ldc; ldOn=true; } } if(de.style.backgroundColor!==c) de.style.backgroundColor=c; de.style.setProperty('--grain', y<400 && !lt && !ldOn ? '0.16' : '0'); document.body.style.background='transparent'; }
+  setInterval(bars,200); window.__hxBars=bars;
   function boot() {
     const home = new __HomeC(); home.props = {}; home.componentDidMount();
-    const play = new __PlayC(); play.props = {}; play.componentDidMount();
+    let booted = false;
+    function bootPlay() { if (booted) return; booted = true; const play = new __PlayC(); play.props = {}; play.componentDidMount(); }
+    document.addEventListener('pointerdown', bootPlay, true);
+    document.addEventListener('keydown', bootPlay, true);
+    setTimeout(function () { bootPlay(); }, 14000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

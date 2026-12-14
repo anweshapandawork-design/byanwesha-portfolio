@@ -16,7 +16,7 @@ const CONFIG = {
   riso: false,                 // print look off: no red outline, no halftone or grain on her
   facets: false,                 // low-poly look: me.json carries patch normals (see facets.py), so each patch catches the light flat as she spins
                   // risograph print on her: grain, halftone shadows, off-register red outline              // Kim-style painted shading for the recoloured Michelle; false = the original soft-gloss look
-  model: './186f686551a96fffa90e1d779f1f3b1d.json',             // you, made in Tripo, repainted from your generated front, back and side pictures (Mixamo-style rig). Michelle is still in the original Play page
+  model: './her_moves.glb',             // you, made in Tripo, repainted from your generated front, back and side pictures (Mixamo-style rig). Michelle is still in the original Play page
   modelHeight: 2.4,              // was 2.6: about 8% smaller so the posters share the focus (Michelle was 2.2)
   show: { cards:true, zeroGravity:true, cardPreview:true, idleClips:false },   // idleClips: the borrowed idle/nod motion, off   // switch the saved extras back on here
   poleR: 0.055, pencilTop: 1.6, station: 1.75,                     // pencil is drawn flat; its length follows the cards
@@ -62,9 +62,9 @@ CONFIG.slideTop = CONFIG.pencilTop - 1.05; CONFIG.slideBottom = CONFIG.pencilBot
 { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .7; }   // soft studio light
 scene.add(new THREE.HemisphereLight('#ffffff', '#e8e4e0', .9));
 // studio lighting like 6G's photo-real figure: lights ride with the camera, so she is always lit from the front, whichever way she faces
-const key = new THREE.DirectionalLight('#fff8f0', 2.1); scene.add(key, key.target);     // soft box above-left of the lens
+const key = new THREE.DirectionalLight('#fff8f0', 1.55); scene.add(key, key.target);     // soft box above-left of the lens
 const fill = new THREE.DirectionalLight('#eef2ff', .9); scene.add(fill, fill.target);  // low fill from the right, keeps the blacks readable
-const rim = new THREE.DirectionalLight('#ffffff', 1.5); scene.add(rim, rim.target);     // back light: a bright edge that lifts her off the white
+const rim = new THREE.DirectionalLight('#ffffff', .9); scene.add(rim, rim.target);     // back light: a bright edge that lifts her off the white
 const _lr = V(), _lu = V(), _lf = V();
 function placeLights(target){
   camera.updateMatrixWorld(); _lr.setFromMatrixColumn(camera.matrixWorld, 0); _lu.setFromMatrixColumn(camera.matrixWorld, 1); _lf.setFromMatrixColumn(camera.matrixWorld, 2).negate();
@@ -486,7 +486,7 @@ function setupAvatar(gltf){
       const s = o.material;
       o.material = new THREE.MeshStandardMaterial({ map:s.map, normalMap:s.normalMap, normalScale:new THREE.Vector2(.8, -.8),   // folds and facets read
         roughnessMap:s.roughnessMap, roughness:1, metalness:0,                                       // the model's own shine map: a soft sheen on the jacket, matte skin and denim
-        emissive:new THREE.Color('#ffffff'), emissiveMap:s.map, emissiveIntensity:.12,                // a little of its painted colour glows, so shadows stay coloured, but blacks stay black
+        emissive:new THREE.Color('#ffffff'), emissiveMap:s.map, emissiveIntensity:.3,                // a little of its painted colour glows, so shadows stay coloured, but blacks stay black
         envMapIntensity:.75, side:THREE.FrontSide });
       risoFill(o.material);                                       // keeps the About looks (black and white still works)
     } else if (CONFIG.paintLook) {                                // painted, cel-style finish like Kim: flat colour bands, no gloss, no fabric bumps
@@ -719,7 +719,7 @@ function waveHello(delay = 0, talk = false){
   if (S.waving || S.land < .95) return;
   S.waving = true;
   if (avatar.acts?.wave) {                                           // the real clips: wave (looped a few times), then talk if asked
-    gsap.delayedCall(delay, () => playGesture('wave', 4, () => { S.waving = false; }));   // the recorded wave, then back to breathing
+    gsap.delayedCall(delay, () => playGesture('wave', 1, () => { if (avatar.acts.dance) gsap.delayedCall(2.5, () => playGesture(['dance','swing','chicken'].filter(k => avatar.acts[k])[Math.floor(Math.random()*3) % ['dance','swing','chicken'].filter(k => avatar.acts[k]).length], 1, () => { S.waving = false; })); else S.waving = false; }));   // the recorded wave, then back to breathing
     return;
   }
   if (avatar.nod) { avatar.nod.reset().setEffectiveWeight(.8).play(); }
@@ -1365,7 +1365,7 @@ function scrambleText(){
     };
     tick();
   };
-  const targets = [['.six-links a', el => el], ['#snd', el => el.querySelector('.six-sound-label')], ['.six-filters button', el => el], ['#zero', el => el.querySelector('.six-scr')]];
+  const targets = [['.six-links a', el => el], ['#snd', el => el.querySelector('.six-sound-label')], ['#zero', el => el.querySelector('.six-scr')]];
   for (const [sel, pick] of targets) document.querySelectorAll(sel).forEach(host => {
     host.addEventListener('pointerenter', () => { const el = pick(host); if (el) { el._word = el.textContent; run(el); } });
   });
@@ -1748,45 +1748,18 @@ if (location.hash === '#end') { S.y = S.yT = CONFIG.slideBottom + 2.4; setTimeou
 requestAnimationFrame(t => { last = t; frame(t); });
 modelReady.then(gltf => {
   setupAvatar(gltf);
-  fetch('./23fc39e1e4b45cf75312d935c85f68ae.json').then(r => r.json()).then(data => {               // real Mixamo motion made for Michelle: breathing idle, waving, talking
-    const model = avatar.root.children[0], names = new Set(); model.traverse(o => names.add(o.name));
-    avatar.srcRest = new Map(Object.entries(data.rest).map(([n, q]) => [n, new THREE.Quaternion(...q).invert()]));
+  { // her own recorded motion (Mixamo, made on her skeleton): no retarget needed, the clips fit her bones as they are
+    const model = avatar.root.children[0];
     avatar.mixer = new THREE.AnimationMixer(model); avatar.acts = {};
-    const animated = new Set();
-    for (const [key, c] of Object.entries(data.clips).filter(([k]) => k === 'idle' || k === 'wave')) {   // breathing idle + the recorded wave (the reference); the talk gestures are left out
-      const tracks = c.tracks.filter(t => names.has(t.name.split('.')[0])).map(t => new THREE.QuaternionKeyframeTrack(t.name, t.times, t.values));
-      tracks.forEach(t => animated.add(t.name.split('.')[0]));
-      avatar.acts[key] = avatar.mixer.clipAction(new THREE.AnimationClip(key, c.duration, tracks));
-    }
-    /* Retarget in world space. The clips were made on Michelle's skeleton, whose joints point along their own Y;
-       another rig (Tripo's) has different joint axes, so copying her local rotations bends arms and hands the wrong way.
-       Here each clip frame is turned into world rotations on her skeleton, then laid onto this body's joints. */
-    model.updateWorldMatrix(true, true);
-    const modelQ = model.getWorldQuaternion(new THREE.Quaternion()).invert(), entries = new Map(), rt = [], qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
-    const restWorld = new Map();
-    model.traverse(b => { if (!b.isBone) return;
-      const srcRest = data.rest[b.name]; if (!srcRest) return;
-      const pe = entries.get(b.parent);
-      const Rt = (restWorld.get(b.parent) || modelQ.clone().multiply(b.parent.getWorldQuaternion(new THREE.Quaternion()))).clone().multiply(avatar.rest.get(b));
-      restWorld.set(b, Rt);
-      const qs = new THREE.Quaternion(...srcRest), Rs = (pe ? pe.Rs.clone() : new THREE.Quaternion()).multiply(qs);
-      const kids = b.children.filter(c => c.isBone || c.parent?.isBone);   // the joint's own line: hips to spine, chest to neck, hand to middle finger
-      const kid = kids.find(c => /(Spine\d?|Neck|HandMiddle1)$/.test(c.name)) || kids[0];
-      let K = new THREE.Quaternion();
-      if (kid && kid.position.lengthSq() > 1e-12) K.setFromUnitVectors(kid.position.clone().applyQuaternion(Rt).normalize(), V(0,1,0).applyQuaternion(Rs));
-      const e = { b, pe, qs, Rs, RsInv:Rs.clone().invert(), C:K.multiply(Rt), anim:animated.has(b.name), W:new THREE.Quaternion(), T:new THREE.Quaternion(),
-        PT: pe ? null : modelQ.clone().multiply(b.parent.getWorldQuaternion(new THREE.Quaternion())) };
-      entries.set(b, e); rt.push(e); });
-    avatar.retarget = () => {                                          // after mixer.update: fills clipQ with this body's local rotations
-      for (const e of rt) {
-        e.W.copy(e.pe ? e.pe.W : qa.identity()).multiply(e.anim ? e.b.quaternion : e.qs);   // her world rotation this frame
-        e.T.copy(e.W).multiply(e.RsInv).multiply(e.C);                                   // the same movement on this body
-        const local = qb.copy(e.pe ? e.pe.T : e.PT).invert().multiply(e.T);
-        (avatar.clipQ.get(e.b) || avatar.clipQ.set(e.b, new THREE.Quaternion()).get(e.b)).copy(local);
-      }
-    };
-    avatar.acts.idle.play();
-  }).catch(e => console.warn('clips not loaded', e));
+    for (const c of (gltf.animations || [])) { c.tracks = c.tracks.filter(t => t.name.endsWith('.quaternion')); avatar.acts[c.name] = avatar.mixer.clipAction(c); }
+    const bones = []; model.traverse(b => { if (b.isBone) bones.push(b); });
+    avatar.retarget = () => { for (const b of bones) (avatar.clipQ.get(b) || avatar.clipQ.set(b, new THREE.Quaternion()).get(b)).copy(b.quaternion); };
+    avatar.planted = new Set();                                       // her clips carry the legs too: nothing held back
+    for (const k of Object.keys(avatar.acts)) if (k !== 'idle') avatar.acts[k].enabled = false;
+    if (avatar.acts.idle) avatar.acts.idle.play();
+    window.__hxAv = avatar;
+  }
+
   if (CONFIG.show.idleClips) loadModel('gestures.json').then(g => {                              // natural motion: breathing idle and a friendly nod
     const model = avatar.root.children[0], names = new Set(); model.traverse(o => names.add(o.name));
     const clip = n => { const c = g.animations.find(a => a.name === n); if (!c) return null;
