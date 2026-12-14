@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>byanwesha · reel to projects</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" data-rf-mono>
+<style>
+html,body{margin:0;height:100%;background:#ECECEC;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:800px;transform-origin:0 0}
+</style>
+</head>
+<body>
+<div id="stage"><div id="flow"></div></div>
+<script src="ruler.js"></script>
+<script src="flow.js"></script>
+<script>
+const stage = document.getElementById('stage');
+function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 800); stage.style.transform = 'scale(' + s + ') translate(-50%,-50%)'; }
+addEventListener('resize', fit); fit();
+mountFlow(document.getElementById('flow'), { font: 'MDUI.otf', monoLink: false });
+document.querySelector('.rf').focus();
+</script>
+</body>
+</html>
