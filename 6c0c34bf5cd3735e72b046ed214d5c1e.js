@@ -16,7 +16,7 @@ const CONFIG = {
   riso: false,                 // print look off: no red outline, no halftone or grain on her
   facets: false,                 // low-poly look: me.json carries patch normals (see facets.py), so each patch catches the light flat as she spins
                   // risograph print on her: grain, halftone shadows, off-register red outline              // Kim-style painted shading for the recoloured Michelle; false = the original soft-gloss look
-  model: './her.glb',             // you, made in Tripo, repainted from your generated front, back and side pictures (Mixamo-style rig). Michelle is still in the original Play page
+  model: 'her.glb',             // you, made in Tripo, repainted from your generated front, back and side pictures (Mixamo-style rig). Michelle is still in the original Play page
   modelHeight: 2.4,              // was 2.6: about 8% smaller so the posters share the focus (Michelle was 2.2)
   show: { cards:true, zeroGravity:true, cardPreview:true, idleClips:false },   // idleClips: the borrowed idle/nod motion, off   // switch the saved extras back on here
   poleR: 0.036, pencilTop: 1.6, station: 1.75,                     // pencil is drawn flat; its length follows the cards
