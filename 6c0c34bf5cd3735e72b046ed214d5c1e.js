@@ -1349,7 +1349,7 @@ function setTag(state, text){
   tag.classList.remove('is-shown'); void tag.offsetWidth; tag.classList.add('is-shown');
 }
 // as on 6G (GSAP quickTo): the square and the tag catch up fast (.15s, power2.out), the label trails a little (.3s, power3.out)
-const cursorParts = [['.cursor-cube', { duration:.15, ease:'power2.out' }], ['.cursor-tagbox', { duration:.15, ease:'power2.out' }], ['.cursor-lab', { duration:.3, ease:'power3.out' }]]
+const cursorParts = [['.cursor-cube', { duration:.15, ease:'power2.out' }], ['.cursor-tagbox', { duration:.05, ease:'power2.out' }], ['.cursor-lab', { duration:.05, ease:'power2.out' }]]
   .map(([sel, o]) => { const el = $(sel); return [gsap.quickTo(el, 'x', o), gsap.quickTo(el, 'y', o)]; });
 let cursorInside = false;
 const xTo = x => cursorParts.forEach(([fx]) => fx(x)), yTo = y => cursorParts.forEach(([, fy]) => fy(y));

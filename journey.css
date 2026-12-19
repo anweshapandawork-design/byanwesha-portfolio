@@ -121,3 +121,173 @@ html:has(#jr.on) body #hxhead [data-hx] [aria-current=true],html.j-case body #hx
 #jr .xc img,#jr .xc video,#jr .xc canvas{width:100%;height:100%;object-fit:cover;display:block}
 #jr .xc img,#jr .xc video{-webkit-user-drag:none;user-select:none;pointer-events:none}
 #jr .ring3{user-select:none;-webkit-user-select:none}
+
+/* ---- Selected work, after review: one frame for every card, bigger type, no second nav ---- */
+#jr .rail{display:none!important}   /* the header already says where you are */
+#jr .st .nm{font-size:clamp(40px,4.2vw,64px)}
+#jr .st .hq{font-size:clamp(17px,1.35vw,20px);opacity:.78}
+#jr .meta dt{font-size:13px;opacity:.6}
+#jr .meta dd{font-size:18px}
+#jr .fsh::after,#jr .dk::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(20,20,20,.08);pointer-events:none;z-index:3}   /* the same hairline frame on every card, whatever the picture */
+#jr .rhint{position:absolute;left:50%;bottom:clamp(18px,3.2vh,34px);translate:-50% 0;margin:0;display:flex;align-items:center;gap:10px;font:500 12px MDUI,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#141414;opacity:.55;transition:opacity .5s;pointer-events:none;z-index:5}
+#jr .rhint i{width:28px;height:2px;background:currentColor;position:relative;animation:rhint 1.8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes rhint{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+#jr.ring-used .rhint{opacity:0}
+@media (prefers-reduced-motion:reduce){#jr .rhint i{animation:none}}
+#jr .st .sl{flex:0 0 auto;max-width:56%}   /* the name keeps its width ("GoReach" was clipping); the details take what's left */
+#jr .st .nm{font-size:clamp(38px,3.8vw,58px)}
+
+/* the experiment sheet borrows Play's pop-up styles through [data-playroot]; the host itself adds nothing: no page, no grain */
+.jxs{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;overflow:visible!important;background:none!important;pointer-events:none;z-index:2147483100}   /* above the site header, below the cursor */
+.jxs::after{display:none!important}
+.jxs.on .lightbox{pointer-events:auto}
+/* one material for every card, the same as Play's sheets: printed paper. Square corners, no outline, no soft UI shadow,
+   only the thin contact shadow a sheet makes lying on a table, and the paper grain over the picture */
+#jr .fsh,#jr .dk,#jr .xc{border-radius:0!important}
+#jr .fsh::after,#jr .dk::before{box-shadow:none!important}
+#jr .fsh{box-shadow:0 1px 1px rgba(20,20,20,.10),0 2px 6px -2px rgba(20,20,20,.14)!important}
+#jr .dk{box-shadow:0 1px 1px rgba(20,20,20,.10),0 2px 5px -2px rgba(20,20,20,.12)!important}
+#jr .dk img{filter:none!important;transform:none!important}
+#jr .dk::after{background:#F2F0EB!important;opacity:calc(var(--veil,.5)*.55)!important}
+#jr .xc,#jr .xc.front{box-shadow:0 1px 1px rgba(20,20,20,.10),0 2px 6px -2px rgba(20,20,20,.14)!important}
+#jr .dk>i.grain,#jr .xc>i.grain{position:absolute;inset:0;z-index:2;pointer-events:none;background:url(./b67a0419f8b01930b681b1ddd7ff9974.png) 0 0/256px 256px;opacity:.18;mix-blend-mode:multiply}
+/* while Work scrolls into Experiments, content slips under the header the way a real page does: a band of the page's own grey
+   behind the nav, only during the move (0 at rest, so "Selected work" and "Experiments" are never covered) */
+#jr .jband{position:absolute;left:0;right:0;top:0;height:clamp(120px,19vh,160px);z-index:6;background:linear-gradient(#ECECEC calc(var(--solid,66%) - 12px),rgba(236,236,236,.85) var(--solid,66%),rgba(236,236,236,0));opacity:var(--band,0);pointer-events:none}
+
+#jr .st.out .meta{opacity:0!important;transition:opacity .12s!important}   /* the leaving project's details go with its title, not after */
+
+#jr .ph,#jr .eh{z-index:7}   /* section titles ride above the header band: the pinned label and the arriving one are always readable */
+/* the layers don't trap their titles under the header band: the pieces carry the order themselves */
+#jr .jl{z-index:auto!important}
+#jr .jl>*{z-index:3}
+#jr .jl>.ph,#jr .jl>.eh{z-index:7}
+
+#jr .ph .cht .rl{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+#jr .ph .cht .rl>span{display:inline-block}
+#jr .ph .pc{transition:clip-path .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1)}
+#jr .ph.to-exp .pc{clip-path:inset(0 0 100% 0);transform:translateY(-70%)}   /* the counter wipes up out of the way as the label becomes "Experiments" */
+#jr .rhint{transition:opacity .45s ease}
+#jr:not(.settled) .rhint{opacity:0}   /* the drag hint waits until the ring has settled */
+/* ---- Work / Experiments: type and structure ---- */
+/* the cards keep an 8px corner (multiples of 4), the same family as the site's rounded buttons */
+#jr .fsh,#jr .dk,#jr .xc{border-radius:8px!important}
+/* the sheets behind the top card are neutral paper: greyscale, so only the current project carries colour */
+#jr .dk img{filter:grayscale(1) contrast(.92) brightness(1.04)!important}
+#jr .dk::after{background:#ECEAE6!important;opacity:calc(var(--veil,.5)*.7)!important}
+/* section labels speak the home page's label language: small uppercase, like WATCH THE QUICK REEL */
+#jr .cht{font:500 13px/1 MDUI,'Helvetica Neue',Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;color:#141414}
+#jr .pc{font:500 13px/1 MDUI,'Helvetica Neue',Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;opacity:.5}
+/* each project: its name, and the question it answers. Nothing else */
+#jr .st .meta{display:none!important}
+#jr .st .sl{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:40px;align-items:start;max-width:none!important;flex:1 1 auto!important;width:100%}
+#jr .st .nm{font:400 clamp(44px,4.4vw,68px)/.92 CultureMed,Culture,sans-serif!important;letter-spacing:-.04em!important}
+#jr .st .hq{margin:.35em 0 0!important;max-width:34ch!important;font:400 clamp(17px,1.35vw,21px)/1.38 CultureReg,Culture,sans-serif!important;opacity:.72!important;letter-spacing:-.005em}
+
+#jr .eh.pre .cht{visibility:hidden}   /* while arriving, the pinned label is the only label */
+#jr .ph,#jr .eh{align-items:center!important;min-height:40px}   /* both label rows share one height, so the pinned label and the Experiments label sit on exactly the same line */
+
+/* ---- the home grid in Work and Experiments ---- */
+#jr .jgrid{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s ease}
+#jr.gridon .jgrid{opacity:1}
+#jr .jgrid i{position:absolute;display:block;background:rgba(20,20,20,.1)}
+#jr .jgrid i.h{height:1px}#jr .jgrid i.v{width:1px}
+#jr .jgrid b{position:absolute;display:block;width:8px;height:8px;background:#141414}
+#jr .jgrid b.now{background:#E0352C}   /* the one red note: the current project's corner */
+#jr .jgrid .w{transition:transform .0s}
+#jr .jgrid .e{display:none}#jr.on-exp .jgrid .w{visibility:hidden}
+/* labels: MDUI 12px uppercase, the counter in tabular figures */
+#jr .cht,#jr .pc{font-size:12px!important;letter-spacing:.07em!important}
+#jr .cht{opacity:.65}#jr .pc{opacity:.65!important;font-variant-numeric:tabular-nums}
+/* the name and the question, on the grid */
+@media(min-width:760px){
+#jr .st .sl{grid-template-columns:calc(310px * var(--k,1)) minmax(0,1fr)!important;column-gap:0!important}
+#jr .st .nm{font:500 calc(56px * var(--k,1))/.95 CultureMed,Culture,sans-serif!important;letter-spacing:-.03em!important;white-space:normal!important;max-width:calc(290px * var(--k,1))}
+#jr .st .hq{margin:calc(6px * var(--k,1)) 0 0!important;max-width:calc(380px * var(--k,1))!important;font:400 calc(20px * var(--k,1))/1.35 CultureReg,Culture,sans-serif!important;letter-spacing:-.01em;opacity:.8!important}
+#jr .pill{height:32px!important;padding:0 16px!important;font:500 12px MDUI,'Helvetica Neue',Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
+}
+/* on the nav's own lines: labels and names start where WORK starts (x 342), the question where ABOUT starts (x 696); the card keeps the 330-950 column */
+#jr .ph .pc{display:none!important}   /* no "01 / 03" counter */
+#jr .st .sl{grid-template-columns:calc(354px * var(--k,1)) minmax(0,1fr)!important}
+#jr .dk>i.grain{display:none!important}   /* the sheets underneath are clean paper, no scratchy grain at their edges */
+/* the grid is the page's: it stays put and stays on, it never fades or slides between Work and Experiments */
+#jr .jgrid i{background:rgba(20,20,20,.07)!important}
+#jr.on-exp .jgrid .w{visibility:visible!important}
+/* the red thread through the light chapters: the current header item is underlined in her red */
+
+/* ---- Work as grid rows (desktop): the How-might-we question is the heading, with tags and Open under it in the left cell; the project number sits top-right in the right cell ---- */
+#jr .st .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#jr .st .tg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#jr .st .tg li{overflow:hidden}
+#jr .st .tg li>span{display:block;padding:8px 12px;border-radius:8px;background:rgba(20,20,20,.06);font:500 12px/1 MDUI,'Helvetica Neue',Arial,sans-serif;letter-spacing:.02em;color:#141414}
+#jr .st .op{background:none;border:0;padding:0;cursor:pointer;color:#141414;overflow:hidden;align-self:flex-start;pointer-events:auto}
+#jr .st .op>span{display:inline-flex;align-items:center;gap:8px;font:500 16px/1 CultureMed,Culture,sans-serif;letter-spacing:-.01em;border-bottom:1px solid currentColor;padding-bottom:4px}
+#jr .st .op:hover>span{color:#E0352C}
+#jr .st .op:focus-visible{outline:2px solid #E0352C;outline-offset:4px}
+#jr .st .pn{margin:0;overflow:hidden;font:500 13px/1 MDUI,'Helvetica Neue',Arial,sans-serif;letter-spacing:.04em;color:#141414;opacity:.65;font-variant-numeric:tabular-nums}
+#jr .st .pn>span{display:block}
+@media (min-width:760px){
+  #jr .st{display:block!important}
+  #jr .st .sl{position:absolute;left:0;top:0;bottom:0;width:calc(254px * var(--k,1));display:flex!important;flex-direction:column;gap:24px;max-width:none!important}
+  #jr .st .hq{margin:0!important;max-width:none!important;font:500 calc(28px * var(--k,1))/1.1 CultureMed,Culture,sans-serif!important;letter-spacing:-.02em!important;color:#141414;opacity:1!important}
+  #jr .st .op{margin-top:auto}
+  #jr .st .pn{position:absolute;right:0;top:0}
+}
+@media (max-width:759px){
+  #jr .st .sl{display:flex!important;flex-direction:column;gap:16px}
+  #jr .st .hq{margin:0!important;font:500 22px/1.15 CultureMed,Culture,sans-serif!important}
+  #jr .st .pn{order:-1}
+}
+
+@media (min-width:760px){#jr .st .hq.clip>.mk{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}#jr .st .sl{overflow:hidden}}
+#jr .st .hq .mk>span{overflow-wrap:anywhere}
+
+/* labels read at the header's size: 14px, full ink, and a clear 44px below the header line */
+#jr .cht{font-size:14px!important;opacity:1!important}
+@media (min-width:760px){#jr .st .pn{font-size:14px!important;opacity:.8!important}#jr .st .tg li{font-size:13px!important}}
+
+/* the How-might-we lives under the picture again, as big as the row allows; Open stays in the left cell, the number on the right */
+#jr .st .sb{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:760px){
+  #jr .st>.sl{position:static!important;display:block!important;width:auto!important;overflow:visible!important}
+  #jr .st .sb{position:absolute;left:calc(302px * var(--k,1));width:calc(572px * var(--k,1));top:var(--bt,0);bottom:0;overflow:hidden;gap:calc(20px * var(--k,1))}
+  #jr .st .hq{font-size:calc(44px * var(--k,1))!important;line-height:1.05!important;letter-spacing:-.025em!important}
+  #jr .st .op{position:absolute;left:0;bottom:0;margin:0!important}
+  #jr .st .hq.clip>.mk{-webkit-line-clamp:4!important}
+}
+
+/* the How-might-we at the site's 32px heading size (as the footer links), three lines at most; Open sits under the tags */
+@media (min-width:760px){
+  #jr .st .sb{bottom:auto!important;max-height:calc(100% - var(--bt,0px));gap:calc(16px * var(--k,1))!important}
+  #jr .st .hq{font-size:calc(32px * var(--k,1))!important;line-height:1.12!important;letter-spacing:-.02em!important}
+  #jr .st .sb .op{position:static!important;margin-top:calc(8px * var(--k,1))!important}
+}
+
+@media (min-width:760px){#jr .st .hq.clip>.mk{-webkit-line-clamp:3!important}}
+#jr .xc.pxl{box-shadow:0 0 0 1px rgba(20,20,20,.4)}   /* a thin ink frame says "out of focus on purpose" */
+/* the Experiments pop-up speaks the site's language: the grid's 1024 width, 8px radius, a hairline edge, the site's type */
+.jxs .lightbox{text-transform:none!important;letter-spacing:0!important}.jxs .lb-surface,.jxs .lb-box,[data-playroot] .lightbox .lb-surface,[data-playroot] .lightbox .lb-box{left:max(24px,10vw)!important;right:max(24px,10vw)!important;top:96px!important;bottom:48px!important;border-radius:8px!important}.jxs .lb-surface,[data-playroot] .lightbox .lb-surface{background:#FFFFFF!important;box-shadow:0 0 0 1px rgba(20,20,20,.24),0 24px 64px rgba(20,20,20,.18)!important}.jxs .lb-box,[data-playroot] .lightbox .lb-box{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important}.jxs .lb-side,[data-playroot] .lightbox .lb-side{padding:96px 40px 40px 40px!important}.jxs .lb-close,[data-playroot] .lightbox .lb-close{left:40px!important;top:40px!important;width:40px!important;height:40px!important;color:#141414!important}.jxs .lb-close i,[data-playroot] .lightbox .lb-close i{border-radius:8px!important;background:rgba(20,20,20,.06)!important;backdrop-filter:none!important}.jxs .lb-close:hover i,[data-playroot] .lightbox .lb-close:hover i{background:rgba(20,20,20,.12)!important}.jxs .lb-title,[data-playroot] .lightbox .lb-title{margin:0!important;max-width:none!important;font:500 40px/1.04 CultureMed,Culture,sans-serif!important;letter-spacing:-.025em!important;color:#141414}.jxs .lb-text,[data-playroot] .lightbox .lb-text{max-width:32ch!important;margin:16px 0 0!important;font:400 16px/1.45 Culture,CultureMed,sans-serif!important;color:rgba(20,20,20,.7)!important}.jxs .lb-meta,[data-playroot] .lightbox .lb-meta{left:40px!important;right:40px!important;bottom:40px!important}.jxs .lb-meta div,[data-playroot] .lightbox .lb-meta div{grid-template-columns:120px minmax(0,1fr)!important;padding:12px 0!important;border-top:1px solid rgba(20,20,20,.12);align-items:baseline}.jxs .lb-meta dt,[data-playroot] .lightbox .lb-meta dt{font:500 12px/1 MDUI,'Helvetica Neue',Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;color:rgba(20,20,20,.6)!important}.jxs .lb-meta dd,[data-playroot] .lightbox .lb-meta dd{font:500 14px/1.2 CultureMed,Culture,sans-serif!important;color:#141414}.jxs .lb-reel,[data-playroot] .lightbox .lb-reel{padding:40px 0!important;margin-right:40px!important;row-gap:24px!important}.jxs .lb-shot,[data-playroot] .lightbox .lb-shot{border-radius:8px!important;clip-path:inset(0 round 8px)!important}
+@media (max-width:760px){.jxs .lb-surface,.jxs .lb-box,[data-playroot] .lightbox .lb-surface,[data-playroot] .lightbox .lb-box{left:12px!important;right:12px!important;top:12px!important;bottom:12px!important}.jxs .lb-side,[data-playroot] .lightbox .lb-side{padding:72px 20px 0!important}.jxs .lb-close,[data-playroot] .lightbox .lb-close{left:20px!important;top:20px!important}.jxs .lb-meta,[data-playroot] .lightbox .lb-meta{left:auto!important;right:auto!important}.jxs .lb-reel,[data-playroot] .lightbox .lb-reel{margin:0 20px!important}.jxs .lb-title,[data-playroot] .lightbox .lb-title{font-size:32px!important}}.jxs .lb-box:focus,.jxs .lb-box:focus-visible,[data-playroot] .lightbox .lb-box:focus,[data-playroot] .lightbox .lb-box:focus-visible{outline:none!important}   /* the box takes focus on open; the browser's focus ring was the heavy black edge */
+
+/* one reading line: the label row carries "Selected work" on the left and the project number on the right; under the picture the question, then its tags, then Open */
+@media (min-width:760px){
+  #jr .st .sb{gap:calc(20px * var(--k,1))!important}
+  #jr .st .sb .op{position:static!important;margin:0!important}
+  #jr .st .pn{top:calc(var(--pt,0px) + 13px)!important;right:0!important}
+}
+
+/* pop-up: close sits top-right on a 24px inset, the backdrop is ink at 56% */
+.jxs .lightbox::before{background:rgba(20,20,20,.56)!important;box-shadow:none!important}
+@media (min-width:761px){.jxs .lb-side,[data-playroot] .lightbox .lb-side{position:static!important;padding-top:64px!important}.jxs .lb-close,[data-playroot] .lightbox .lb-close{left:auto!important;right:24px!important;top:24px!important;width:32px!important;height:32px!important}.jxs .lb-meta,[data-playroot] .lightbox .lb-meta{left:40px!important;right:auto!important;width:calc(41.667% - 80px)!important;bottom:40px!important}.jxs .lb-reel,[data-playroot] .lightbox .lb-reel{padding-top:64px!important}
+}
+
+/* Open: the underline draws in on hover, the same gesture as the header links */
+#jr .st .op>span{border-bottom:0!important;padding-bottom:6px!important;position:relative}
+#jr .st .op>span::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+#jr .st .op:hover>span::after,#jr .st .op:focus-visible>span::after{transform:scaleX(1);transform-origin:0 50%}
+#jr .st .op:hover>span{color:#141414!important}
+/* pop-up: the artwork is the point. No title or blurb; the picture fills the sheet; client, category and year sit on one line under it */
+@media (min-width:761px){.jxs .lb-title,.jxs .lb-text,[data-playroot] .lightbox .lb-title,[data-playroot] .lightbox .lb-text{display:none!important}.jxs .lb-box,[data-playroot] .lightbox .lb-box{display:block!important}.jxs .lb-reel,[data-playroot] .lightbox .lb-reel{position:absolute!important;left:40px;right:40px;top:72px;bottom:80px;margin:0!important;padding:0!important;display:block!important;overflow:hidden!important}.jxs .lb-shot,[data-playroot] .lightbox .lb-shot{width:100%!important;height:100%!important;object-fit:contain;background:none!important;clip-path:none!important;border-radius:8px!important}.jxs .lb-meta,[data-playroot] .lightbox .lb-meta{left:40px!important;right:auto!important;width:auto!important;bottom:28px!important;display:flex;gap:40px}.jxs .lb-meta div,[data-playroot] .lightbox .lb-meta div{display:flex!important;gap:12px;padding:0!important;border:0!important;align-items:baseline}
+}
+
+@media (min-width:760px){#jr .st .sb{gap:calc(24px * var(--k,1))!important}}   /* one 24px cadence: question, tags, Open */
