@@ -16,7 +16,7 @@ const CONFIG = {
   riso: false,                 // print look off: no red outline, no halftone or grain on her
   facets: false,                 // low-poly look: me.json carries patch normals (see facets.py), so each patch catches the light flat as she spins
                   // risograph print on her: grain, halftone shadows, off-register red outline              // Kim-style painted shading for the recoloured Michelle; false = the original soft-gloss look
-  model: 'her.glb',             // you, made in Tripo, repainted from your generated front, back and side pictures (Mixamo-style rig). Michelle is still in the original Play page
+  model: './assets/her.glb',             // you, made in Tripo, repainted from your generated front, back and side pictures (Mixamo-style rig). Michelle is still in the original Play page
   modelHeight: 2.4,              // was 2.6: about 8% smaller so the posters share the focus (Michelle was 2.2)
   show: { cards:true, zeroGravity:true, cardPreview:true, idleClips:false },   // idleClips: the borrowed idle/nod motion, off   // switch the saved extras back on here
   poleR: 0.036, pencilTop: 1.6, station: 1.75,                     // pencil is drawn flat; its length follows the cards
@@ -1910,6 +1910,12 @@ modelReady.then(gltf => {
   setTimeout(tryRun, 1800);
 }
 
+/* shared with the home page's Experiments ring: the same experiments, their covers, and a way to open one card's sheet */
+try {
+  window.__hxPlayCards = CARDS.map((s) => ({ title: s.title, type: s.type, w: s.w, h: s.h, cover: () => paint(s) }));
+  window.__hxPlayOpen = (title) => { const c = cards.find((x) => x.spec && x.spec.title === title); if (c) openSheet(c); return !!c; };
+  window.dispatchEvent(new Event('hxplaycards'));
+} catch (e) { console.warn('play share', e); }
 }
 
 /* Break it apart: the whole screen turns negative. White blocks in difference blend invert everything under them;
@@ -1938,3 +1944,4 @@ modelReady.then(gltf => {
   // leaving Play turns it off; coming back with it still on brings it back
   setInterval(() => { const hid = window.__hxPaused === true; if (hid && want) set(0); else if (!hid && !want && document.body.classList.contains('zero')) set(1); }, 250);
 })();
+

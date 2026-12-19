@@ -1,0 +1,123 @@
+/* Journey layer, between the reel and About */
+#jr{position:fixed;inset:0;z-index:9000;visibility:hidden;color:#141414;font:15px/1.45 Culture,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none;will-change:transform}
+#jr.on{visibility:visible}
+#jr *{box-sizing:border-box}
+#jr .jl{position:absolute;inset:0;visibility:hidden}
+#jr .jl.on{visibility:visible}
+#jr canvas.jgl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+#jr [data-l=proj]{z-index:3;pointer-events:none}
+#jr .deck{position:absolute;inset:0;z-index:1;pointer-events:none}
+#jr .dk{position:absolute;overflow:hidden;transform-origin:50% 0;box-shadow:0 0 0 1px rgba(20,20,20,.07),0 -2px 6px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.10)}
+#jr .fsh{position:absolute;z-index:20;background:#e4e4e4;box-shadow:0 2px 4px rgba(0,0,0,.08),0 22px 50px rgba(0,0,0,.16);transform-origin:50% 50%}
+#jr .dk img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.2) blur(2px);transform:scale(1.04)}
+#jr .dk::after{content:"";position:absolute;inset:0;background:#dcdcdc;opacity:var(--veil,.6)}
+#jr [data-l=exp]{z-index:1}
+#jr .mk{display:block;overflow:hidden;padding:.05em 0 .14em;margin:-.05em 0 -.14em}
+#jr .mk>span{display:block;will-change:transform}
+
+/* type: Culture for display and reading, MDUI for labels. Sizes: label 12, reading 17, title 30, project 52 */
+#jr{--lab:500 12px/1.2 MDUI,'Helvetica Neue',Arial,sans-serif}
+/* chapter heading: the same for Work and Experiments, in the same place */
+#jr .ph,#jr .eh{position:absolute;display:flex;justify-content:space-between;align-items:baseline;gap:20px;z-index:4}
+#jr .cht{margin:0;font:400 clamp(22px,2.1vw,30px)/1 CultureMed,Culture,sans-serif;letter-spacing:-.02em}
+#jr .pc{font:var(--lab);letter-spacing:.06em;opacity:.55}
+/* project text: name, the question under it, and Role / Year / Result */
+#jr .st{position:absolute;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;visibility:hidden}
+#jr .st.live{visibility:visible}
+#jr .st .sl{min-width:0}
+#jr .st .nm{margin:0;font:400 clamp(32px,3.4vw,52px)/.95 CultureMed,Culture,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+#jr .st .hq{margin:10px 0 0;max-width:44ch;font:400 clamp(15px,1.15vw,17px)/1.45 CultureReg,Culture,sans-serif;opacity:.7}
+#jr .meta,#jcase .meta{display:flex;gap:28px;margin:6px 0 0;flex:none}
+#jr .meta dt,#jcase .meta dt{font:var(--lab,500 12px/1.2 MDUI,sans-serif);letter-spacing:.06em;text-transform:uppercase;opacity:.5;margin:0 0 6px}
+#jr .meta dd,#jcase .meta dd{margin:0;font:400 15px/1.3 CultureReg,Culture,sans-serif;max-width:22ch}
+#jr .st .meta{opacity:0;transition:opacity .5s .2s}
+#jr .st.live .meta{opacity:1}
+@media(max-width:760px){#jr .st{flex-direction:column;gap:14px}#jr .st .meta{gap:18px}#jr .st .nm{white-space:normal}}
+/* the top card: lifts on hover, opens on click */
+#jr .fsh{pointer-events:auto;cursor:none;outline:none}
+#jr .fsh{box-shadow:0 2px 4px rgba(0,0,0,.08),0 calc(22px + var(--hov,0)*14px) calc(50px + var(--hov,0)*20px) rgba(0,0,0,calc(.16 + var(--hov,0)*.06))}
+#jr .fsh:focus-visible{outline:2px solid #E0352C;outline-offset:6px}
+/* the cursor label */
+#jr .jcur{position:fixed;left:0;top:0;z-index:7;pointer-events:none}
+#jr .jcur span{position:absolute;left:0;top:0;white-space:nowrap;color:#fff;font:500 12px/1 MDUI,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:opacity .25s}
+#jr .jcur span::before{content:"";position:absolute;left:20px;top:26px;width:12px;height:12px;background:currentColor}
+#jr .jcur{mix-blend-mode:difference;isolation:auto}   /* negative: always the opposite of what is under it */
+#jr .jcur span{padding:46px 0 0 42px}
+#jr .jcur.on span{opacity:1}
+#jr .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* experiments: a ring turned by scroll */
+#jr .pill{display:inline-flex;align-items:center;height:38px;padding:0 16px;font-size:14px!important;border-radius:999px;background:#141414;color:#F5F5F5;text-decoration:none;font:500 15px MDUI,'Helvetica Neue',Arial,sans-serif;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+#jr .pill:hover{transform:scale(1.04)}
+#jr .ring3{position:absolute;inset:0;perspective:1600px}
+#jr .world{position:absolute;left:50%;top:52%;transform-style:preserve-3d}
+#jr .rc{position:absolute;left:0;top:0;transform-style:preserve-3d}
+#jr .xc{position:absolute;display:block;overflow:hidden;border-radius:6px;background:#ddd;cursor:none;transition:box-shadow .4s}
+#jr .xc img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+#jr .xc:hover img,#jr .xc:focus-visible img{transform:scale(1.05)}
+#jr .xc.front{box-shadow:0 18px 40px rgba(0,0,0,.14)}
+#jr .xc img{width:100%;height:100%;object-fit:cover;display:block}
+#jr .xc::after{content:"";position:absolute;inset:0;background:#ECECEC;opacity:var(--fog,0);pointer-events:none}
+#jr .xc:focus-visible,#jr .pill:focus-visible{outline:2px solid #E0352C;outline-offset:4px}
+#jr .rcap{position:absolute;left:50%;bottom:clamp(60px,10vh,104px);translate:-50% 0;margin:0;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+#jr .rcap b{font:400 clamp(26px,2.6vw,40px)/1 CultureMed,Culture,sans-serif;letter-spacing:-.025em}
+#jr .rcap span{font:500 12px MDUI,sans-serif;letter-spacing:.06em;opacity:.55;text-transform:uppercase}
+
+/* rail: where you are */
+#jr .rail{position:absolute;right:28px;bottom:24px;z-index:6;display:flex;gap:18px;font:500 12px MDUI,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+#jr .rail span{opacity:.4;transition:opacity .4s}
+#jr .rail span.on{opacity:1}
+#jr .rail em{font-style:normal;margin-left:6px}
+@media(max-width:760px){#jr .rail{display:none}}
+
+/* the same top blur as Play's and the rest of the site */
+#jr .jedge{position:absolute;left:0;right:0;top:0;height:clamp(44px,6.5vh,76px);z-index:5;pointer-events:none;--to:top}
+#jr .jedge i{position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));-webkit-mask-image:linear-gradient(to top,transparent var(--from),#000 calc(var(--from) + 20%));mask-image:linear-gradient(to top,transparent var(--from),#000 calc(var(--from) + 20%))}
+#jr .jedge i:nth-child(1){--blur:2px;--from:0%}#jr .jedge i:nth-child(2){--blur:4px;--from:20%}#jr .jedge i:nth-child(3){--blur:8px;--from:40%}#jr .jedge i:nth-child(4){--blur:14px;--from:60%}#jr .jedge i:nth-child(5){--blur:20px;--from:80%}
+html.can-edge-rgb #jr .jedge::after{content:"";position:absolute;inset:0;-webkit-backdrop-filter:url(#hx-edge-rgb);backdrop-filter:url(#hx-edge-rgb);-webkit-mask-image:linear-gradient(to top,transparent 30%,#000);mask-image:linear-gradient(to top,transparent 30%,#000)}
+html:not(.can-edge-rgb) #jr .jedge::after{content:"";position:absolute;inset:0;-webkit-backdrop-filter:saturate(1.6);backdrop-filter:saturate(1.6);background:linear-gradient(to top,transparent 35%,rgba(60,90,255,.05) 62%,rgba(40,200,120,.04) 80%,rgba(255,50,70,.065) 100%);-webkit-mask-image:linear-gradient(to top,transparent 30%,#000);mask-image:linear-gradient(to top,transparent 30%,#000)}
+
+/* the case study page */
+#jcase{position:fixed;inset:0;z-index:9500;overflow:auto;overscroll-behavior:contain;background:#ECECEC;color:#141414;visibility:hidden;outline:none;-webkit-font-smoothing:antialiased}
+#jcase.on{visibility:visible}
+html.j-case #jr{visibility:hidden}
+#jcase .cin{max-width:1120px;margin:0 auto;padding:clamp(110px,14vh,150px) 28px 120px}
+#jcase .cback,#jcase .cnext{appearance:none;border:0;background:#141414;color:#F5F5F5;border-radius:999px;height:38px;padding:0 16px;font:500 14px MDUI,sans-serif;cursor:pointer}
+#jcase .chd{margin:40px 0 36px}
+#jcase .clab{margin:0 0 14px;font:500 12px MDUI,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+#jcase .ctt{margin:0;font:400 clamp(48px,7vw,112px)/.92 CultureMed,Culture,sans-serif;letter-spacing:-.04em}
+#jcase .cq{margin:18px 0 28px;max-width:40ch;font:400 clamp(18px,1.6vw,24px)/1.35 CultureReg,Culture,sans-serif;opacity:.75}
+#jcase .ccov{margin:0 0 64px;border-radius:10px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.12)}
+#jcase .ccov img{display:block;width:100%;height:auto}
+#jcase .cbody{display:grid;gap:48px;max-width:720px}
+#jcase .cbody h2{margin:0 0 10px;font:400 clamp(22px,2vw,30px)/1.1 CultureMed,Culture,sans-serif;letter-spacing:-.02em}
+#jcase .cbody p{margin:0;font:400 17px/1.6 CultureReg,Culture,sans-serif;opacity:.8}
+#jcase .cnext{margin-top:80px}
+@media(max-width:760px){#jcase .meta{flex-wrap:wrap;gap:16px 24px}}
+@media (prefers-reduced-motion:reduce){#jr .xc img,#jr .jcur span,#jr .st .meta{transition:none}}
+
+/* Play's peel on the ring: the front card's top-right corner folds back like paper on hover */
+#jr .xc{--pk:0px;transition:--pk .45s cubic-bezier(.16,1,.3,1),box-shadow .4s;clip-path:polygon(0 0,calc(100% - var(--pk)) 0,100% var(--pk),100% 100%,0 100%)}
+#jr .xc::before{content:"";position:absolute;right:0;top:0;width:var(--pk);height:var(--pk);z-index:2;background:linear-gradient(225deg,transparent 50%,#e9e6e0 50%,#f6f4ef 78%,#dcd8d1 100%);box-shadow:-3px 3px 8px rgba(0,0,0,.18);pointer-events:none}
+#jr .xc.front:hover,#jr .xc.front:focus-visible{--pk:56px}
+@property --pk{syntax:'<length>';inherits:true;initial-value:0px}
+@media (prefers-reduced-motion:reduce){#jr .xc{transition:none}}
+/* turning the ring without scrolling */
+#jr .ring3{cursor:grab;touch-action:pan-y}
+#jr .ring3:active{cursor:grabbing}
+#jr .rnav{position:absolute;left:50%;bottom:clamp(60px,10vh,104px);translate:-50% 0;width:min(420px,80vw);display:flex;justify-content:space-between;pointer-events:none;z-index:3}
+#jr .rb{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,20,20,.18);background:transparent;color:#141414;font:400 22px/1 CultureMed,Culture,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+#jr .rb:hover,#jr .rb:focus-visible{background:#141414;color:#F5F5F5}
+/* the header reads in ink whenever this layer or a case study is up (the page under it may still think it is on the red hero) */
+html:has(#jr.on) body #hxhead [data-hx],html:has(#jr.on) body #hxhead [data-hx] *,html.j-case body #hxhead [data-hx],html.j-case body #hxhead [data-hx] *{color:#141414!important}
+html:has(#jr.on) body #hxhead [data-hx] [aria-current=true],html.j-case body #hxhead [data-hx] [aria-current=true]{text-decoration-color:#141414!important}
+
+/* Experiments: no names on screen, just the pieces (photos or videos); the names stay as labels for screen readers */
+#jr .rcap{display:none}
+#jr .xc video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Experiments: no arrows, you drag the ring; every card the same 4:5 size, pictures and videos fill it */
+#jr .rnav{display:none!important}
+#jr .xc img,#jr .xc video,#jr .xc canvas{width:100%;height:100%;object-fit:cover;display:block}
+#jr .xc img,#jr .xc video{-webkit-user-drag:none;user-select:none;pointer-events:none}
+#jr .ring3{user-select:none;-webkit-user-select:none}

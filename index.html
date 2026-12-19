@@ -2,13 +2,13 @@
 <html lang="en">
 <head><meta name="claude:search" content="Interactive portfolio site of a product designer. A red hero, a project reel and list, a 3D pole-dance playground, an About section where a 3D character cartwheels in, and a pool-table footer where the balls are contact links.">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>byanwesha</title><meta name="description" content="Anwesha, product designer. Design systems, interaction and things that move."><meta name="theme-color" content="#E0352C"><meta property="og:title" content="byanwesha"><meta property="og:description" content="Anwesha, product designer. Design systems, interaction and things that move."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E0352C'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23F6F1E8' stroke-width='2.4'/%3E%3Ccircle cx='12.5' cy='13.5' r='1.6' fill='%23F6F1E8'/%3E%3Ccircle cx='19.5' cy='13.5' r='1.6' fill='%23F6F1E8'/%3E%3Cpath d='M11.5 18.5q4.5 4 9 0' fill='none' stroke='%23F6F1E8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>
 (function(){var ok=false;try{var c=document.createElement('canvas');var g=c.getContext('webgl2')||c.getContext('webgl');ok=!!g;var x=g&&g.getExtension('WEBGL_lose_context');x&&x.loseContext();}catch(e){}var q=location.search;if(/lite=1/.test(q))ok=false;if(/lite=0/.test(q))ok=true;
 if(!ok){window.__hxLite=1;document.documentElement.classList.add('hx-lite');try{Object.defineProperty(window,'devicePixelRatio',{get:function(){return 1},configurable:true});}catch(e){}}})();
 </script>
-<style>html.hx-lite *,html.hx-lite *::before,html.hx-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.hx-lite .hx-edge,html.hx-lite .edge-blur{display:none!important}  [data-about-grid] *{transition:color .45s ease}[data-about-grid].about-red div,[data-about-grid].about-red a,[data-about-grid].about-red span{color:#F6F1E8!important}[data-about-grid].about-red [aria-hidden="true"]:not([data-about-model]):not(canvas){color:#E5483F!important}  .rf-wipe i{display:block;opacity:0;width:5%!important;height:calc(100%/13)!important}[data-playroot]::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:6;background-image:url(./b67a0419f8b01930b681b1ddd7ff9974.png);background-size:256px 256px;opacity:.14}</style>
+<style>html.hx-lite *,html.hx-lite *::before,html.hx-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.hx-lite .hx-edge,html.hx-lite .edge-blur{display:none!important}  [data-about-grid] *{transition:color .45s ease}[data-about-grid].about-red div,[data-about-grid].about-red a,[data-about-grid].about-red span{color:#F6F1E8!important}[data-about-grid].about-red [aria-hidden="true"]:not([data-about-model]):not(canvas){color:#F6F1E8!important}  .rf-wipe i{display:block;opacity:0;width:5%!important;height:calc(100%/13)!important}[data-playroot]::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:6;background-image:url(./b67a0419f8b01930b681b1ddd7ff9974.png);background-size:256px 256px;opacity:.14}</style>
 
 <link rel="preload" as="font" type="font/otf" href="./f40a84fd8e3e97316c7e5d1c20beee04.otf" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Saira:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -68,7 +68,7 @@ a{color:#F6F1E8}a:hover{color:#111111}
 [data-flow] .ctag span{color:#a6a6a6;background:#1a1a1a}
 [data-flow] .ctag b{background:#1a1a1a}
 [data-flow] [data-stage]:not([data-hxt]){visibility:hidden}
-[data-flow] [data-namecv]{z-index:2550 !important;filter:url(#vdiff)}
+[data-flow] [data-namecv]{z-index:2700 !important;filter:none !important}   /* above the red wave: the name rides ahead of the blocks into the header */
 /* dark mode below the hero: near-black page, cream type (no pure black, no pure white) */
 [data-flow].hdark{background:#141414 !important}
 [data-flow].hdark [style*="background-color: #ECECEC"]:not([data-stage] *),[data-flow].hdark [style*="background: #ECECEC"]:not([data-stage] *),[data-flow].hdark [style*="background-color: rgb(236, 236, 236)"]:not([data-stage] *),[data-flow].hdark [style*="background: rgb(236, 236, 236)"]:not([data-stage] *){background:#141414 !important}
@@ -97,7 +97,7 @@ a{color:#F6F1E8}a:hover{color:#111111}
 [data-hchip] svg{display:block;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 [data-hchip]:hover svg{transform:scale(1.15)}
 [data-flow] [data-pedge]{height:64px !important}
-[data-flow] [data-hword]{display:none !important}
+[data-hword]{display:block !important;font:500 20px/1 CultureMed,Culture,sans-serif;letter-spacing:-.03em;text-transform:none;white-space:nowrap;transition:opacity .45s cubic-bezier(.16,1,.3,1),translate .6s cubic-bezier(.16,1,.3,1)}   /* the name lifts off the hero and lands here, beside the smiley */
 [data-skip]{position:absolute;left:16px;top:-80px;z-index:2147483600;padding:10px 16px;border-radius:999px;background:#141414;color:#F6F1E8;font:500 14px MDUI,'Helvetica Neue',Arial,sans-serif;text-decoration:none;transition:top .2s}
 [data-skip]:focus{top:16px}
 /* browser surfaces in the palette, numbers that don't jitter as they count */
@@ -422,7 +422,7 @@ body.on-page [data-playroot] #pen-ui,body.zero [data-playroot] #pen-ui{opacity:0
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hx-px" x="0" y="0"><feFlood x="3" y="3" height="2" width="2"/><feComposite width="7" height="7"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="3"/></filter></svg>
-<div id="fitstage" style="position:absolute;left:50%;top:50%;width:1280px;height:800px;transform-origin:0 0;">
+<div id="fitstage" style="position:fixed;left:50%;top:50%;width:1280px;height:800px;transform-origin:0 0;">
 <div data-flow="" data-return="short" data-f="[[0.5848, 0.0, 0.4152, 0.2143], [0.5848, 0.2143, 0.4152, 0.2762], [0.0, 0.2419, 0.2938, 0.2486], [0.2938, 0.2419, 0.291, 0.2486], [0.0, 0.0, 0.3076, 0.2419], [0.3076, 0.0, 0.2772, 0.2419], [0.0, 0.4905, 0.286, 0.2556], [0.286, 0.4905, 0.226, 0.2556], [0.0, 0.746, 0.2144, 0.254], [0.2144, 0.746, 0.2975, 0.254], [0.512, 0.4905, 0.2248, 0.2637], [0.7368, 0.4905, 0.2632, 0.2637], [0.512, 0.7541, 0.2041, 0.2459], [0.716, 0.7541, 0.284, 0.2459]]" data-rec="{&quot;x&quot;: 40, &quot;y&quot;: 884, &quot;w&quot;: 1200, &quot;h&quot;: 688}" data-chy="1900" data-about="5430" data-proj="[{&quot;n&quot;: &quot;01&quot;, &quot;title&quot;: &quot;Project one&quot;, &quot;client&quot;: &quot;Client&quot;, &quot;role&quot;: &quot;Your role&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;line&quot;: &quot;One line on the problem and what changed. The full story is on its way.&quot;, &quot;stats&quot;: []}, {&quot;n&quot;: &quot;02&quot;, &quot;title&quot;: &quot;Project two&quot;, &quot;client&quot;: &quot;Client&quot;, &quot;role&quot;: &quot;Your role&quot;, &quot;year&quot;: &quot;2025&quot;, &quot;line&quot;: &quot;One line on the problem and what changed. The full story is on its way.&quot;, &quot;stats&quot;: []}, {&quot;n&quot;: &quot;03&quot;, &quot;title&quot;: &quot;Project three&quot;, &quot;client&quot;: &quot;Client&quot;, &quot;role&quot;: &quot;Your role&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;line&quot;: &quot;One line on the problem and what changed. The full story is on its way.&quot;, &quot;stats&quot;: []}, {&quot;n&quot;: &quot;04&quot;, &quot;title&quot;: &quot;Project four&quot;, &quot;client&quot;: &quot;Client&quot;, &quot;role&quot;: &quot;Your role&quot;, &quot;year&quot;: &quot;2026&quot;, &quot;line&quot;: &quot;One line on the problem and what changed. The full story is on its way.&quot;, &quot;stats&quot;: []}]" data-exp="4630" data-play="PlayBezier.dc.html" tabindex="0" style="width: 1280px; height: 800px; position: relative; overflow: hidden; outline: none; background: #ECECEC"><div data-hxedge="" class="hx-edge hx-edge-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div data-hxedge="" class="hx-edge hx-edge-bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hx-edge-rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"></feColorMatrix><feOffset in="r" dy="-1.5" result="rs"></feOffset><feMerge result="red"><feMergeNode in="r"></feMergeNode><feMergeNode in="rs"></feMergeNode></feMerge><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="green"></feColorMatrix><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"></feColorMatrix><feOffset in="b" dy="1.5" result="bs"></feOffset><feMerge result="blue"><feMergeNode in="b"></feMergeNode><feMergeNode in="bs"></feMergeNode></feMerge><feBlend in="red" in2="green" mode="screen" result="rg"></feBlend><feBlend in="rg" in2="blue" mode="screen"></feBlend></filter></svg><a data-skip="" href="#work" data-goto="work" data-y="800">Skip to work</a>
 <a data-playgo="" href="#play" tabindex="-1" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none">Play</a>
 <div data-content="" style="position: absolute; left: 0; top: 0; width: 1280px; height: 6930px; will-change: transform">
@@ -886,6 +886,7 @@ function mountFlow(root, opts) {
 
   /* ---------- input ---------- */
   const onWheel = (e) => {
+    if (EMB && window.__hxLS) return;
     if (EMB) { e.stopPropagation(); e.preventDefault(); if (view === 'projects' && !timed && e.deltaY < -30) toCase('close', cur, RED); else if (view === 'projects' && !timed && e.deltaY > 30 && window.__hxToExp) { window.__hxExitDown = true; window.__hxLock && window.__hxLock(820); toCase('close', cur, INK); } return; }
     if (view === 'case' || timed) return;
     e.preventDefault(); lastWheel = performance.now();
@@ -1010,10 +1011,12 @@ function mountReelControls(layer, hooks) {
     + '<button type="button" data-r="play" class="rf-pxb" aria-label="Pause reel" style="flex:none;width:40px;height:40px;border:0;border-radius:20px;background:#141414;color:#F6F1E8;padding:0"><span class="rf-pxl s" data-px="16" aria-hidden="true"></span><span class="rf-lab" style="display:grid;place-items:center;width:100%;height:100%"><svg data-r="icpause" width="14" height="14" viewBox="0 0 14 14"><rect x="2.5" y="2" width="3" height="10" fill="currentColor"/><rect x="8.5" y="2" width="3" height="10" fill="currentColor"/></svg><svg data-r="icplay" style="display:none" width="14" height="14" viewBox="0 0 14 14"><path d="M3.5 2l8.5 5-8.5 5z" fill="currentColor"/></svg></span></button>'
     + '<span class="rf-mono" style="font-variant-numeric:tabular-nums;color:#141414"><span data-r="now">00:00</span>&nbsp;<span class="rf-mut">/ ' + tt + '</span></span>'
     + '<span aria-hidden="true" style="width:1px;height:24px;background:#C4C4C4"></span>'
-    + '<button type="button" data-r="skip" class="rf-pxb rf-pill"><span class="rf-pxl" data-px="96" aria-hidden="true"></span><span class="rf-lab"><span>Skip to projects</span><span class="rf-chip">' + arrow + '</span></span></button></div>';
+    + '<button type="button" data-r="skip" class="rf-pxb rf-pill"><span class="rf-pxl" data-px="96" aria-hidden="true"></span><span class="rf-lab"><span>Skip to work</span><span class="rf-chip">' + arrow + '</span></span></button></div>';
   const strip = document.createElement('div'); strip.setAttribute('data-rstrip', ''); strip.style.cssText = 'position:absolute;left:0;top:772px;width:1280px;height:28px;background:#ECECEC;z-index:57;pointer-events:none;opacity:0'; layer.appendChild(strip);
   layer.appendChild(w);
   const $ = (k) => w.querySelector('[data-r="' + k + '"]');
+  /* one control on the reel: the Skip pill. Clicking the film itself pauses and plays it */
+  layer.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('button, a, [data-rctl] *')) return; const p = $('play'); if (p && getComputedStyle(w).opacity !== '0') p.click(); });
   w.querySelectorAll('.rf-pxl').forEach((el) => { el.innerHTML = Array.from({ length: +el.dataset.px }, () => '<i style="transition-delay:' + (Math.random() * 0.25).toFixed(3) + 's"></i>').join(''); });
   const rc = new Ruler($('rc'), { side: 'right', w: 21, h: 560, scale: 1 });
   const LIGHT = [[217, 217, 217], [110, 110, 115]], DARK = [[74, 74, 74], [246, 241, 232]];
@@ -1031,7 +1034,7 @@ function mountReelControls(layer, hooks) {
       if (!this.tn) { this.tn = TN[ti].slice(); hooks.box.style.backgroundColor = 'rgb(' + this.tn.join(',') + ')'; }
       let mv = 0; for (let j = 0; j < 3; j++) { const d = TN[ti][j] - this.tn[j]; this.tn[j] += d * 0.045; mv += Math.abs(d); }
       if (mv > 0.2) hooks.box.style.backgroundColor = 'rgb(' + this.tn.map(Math.round).join(',') + ')';
-      const sec = Math.floor(T0); if (sec !== lastSec) { lastSec = sec; $('now').textContent = '00:' + (sec < 10 ? '0' : '') + sec; }
+      const sec = Math.max(0, Math.floor(T0)); if (sec !== lastSec) { lastSec = sec; $('now').textContent = '00:' + (sec < 10 ? '0' : '') + sec; }
       if (isDark !== dark) { const first = dark === null; dark = isDark; const c = PR[ti]; rc.setColors(c[0], c[1], first); }
       const n = rc.count(), p = T0 / hooks.total * (n - 1); rc.set(p, p);
       if (++frame % 30 === 0) { const k = layer.getBoundingClientRect().height / 800; if (k > 0 && Math.abs(k - rc.scale) > 0.001) { rc.scale = k; rc.resize(); } }
@@ -1773,7 +1776,7 @@ class HeroC {
         else if (T < TC) yline = 20 + (H - 40) * ((T - TB) / (TC - TB));
         if (scan) { scan.style.opacity = (!bloom && T >= TB && T < TC) ? '1' : '0'; scan.style.transform = 'translate3d(0,' + Math.max(0, yline) + 'px,0)'; }
         amp = ease(clamp((T - TC) / 1.5));
-        if (!risen && T >= TB) { risen = true; this.enter && this.enter(); if (!this.enter) rises.forEach((r) => { r.style.transition = 'opacity .7s ease'; r.style.opacity = '1'; }); }
+        if (!risen && T >= TB && !this.holdEnter) { risen = true; this.enter && this.enter(); if (!this.enter) rises.forEach((r) => { r.style.transition = 'opacity .7s ease'; r.style.opacity = '1'; }); }
       }
       const tm = Math.max(0, T - TC);
       const cyc = 9, cp = tm - Math.floor(tm / cyc) * cyc;
@@ -2295,14 +2298,18 @@ class HeroC {
       gsq.forEach((e) => { e.style.transition = 'none'; e.style.transform = 'scale(0)'; e.style.opacity = '1'; });
       uis.forEach((e) => { e.style.transition = 'none'; e.style.opacity = '0'; e.style.transform = 'translateY(16px)'; });
       nameLs.forEach((e) => { e.style.transition = 'none'; e.style.transform = 'translateY(108%)'; });
+      const hh = document.getElementById('hxhead'); if (hh && !reduce) { hh.style.transition = 'none'; hh.style.opacity = '0'; }
       if (nameEl) { nameEl.style.transition = 'none'; nameEl.style.opacity = '1'; }
     };
     this.enter = choreo ? () => {
       // grid draws out of its red squares, the interface slides up in reading order, the name rises out of its line
-      gsq.forEach((e, i) => { e.style.transition = 'transform ' + D1 + 's ' + EZ + ' ' + (i * 0.05) + 's'; e.style.transform = 'scale(1)'; });
-      glines.forEach((l, i) => { l.style.transition = 'transform ' + D3 + 's ' + EZ + ' ' + (0.08 + i * 0.04) + 's'; l.style.transform = 'none'; });
-      uis.forEach((e, i) => { e.style.transition = 'opacity ' + D2 + 's ' + EZ + ' ' + (0.15 + i * 0.06) + 's, transform ' + D2 + 's ' + EZ + ' ' + (0.15 + i * 0.06) + 's'; e.style.opacity = '1'; e.style.transform = 'none'; });
-      nameLs.forEach((e, i) => { e.style.transition = 'transform ' + D3 + 's ' + EZ + ' ' + (0.25 + i * 0.045) + 's'; e.style.transform = 'none'; });
+      /* top to bottom: the header first, then each thing by how far down the page it sits, the name last of the big pieces */
+      const rr = root.getBoundingClientRect(), sc1 = (rr.width / W) || 1, yOf = (e) => { const r = e.getBoundingClientRect(); return Math.max(0, Math.min(1, ((r.top - rr.top) / sc1) / H)); }, at = (e) => 0.04 + yOf(e) * 0.9;   /* each thing arrives as the scan line passes it, top to bottom */
+      const hh = document.getElementById('hxhead'); if (hh) { hh.style.transition = 'opacity ' + D2 + 's ' + EZ; hh.style.opacity = ''; }
+      gsq.forEach((e) => { e.style.transition = 'transform ' + D1 + 's ' + EZ + ' ' + at(e).toFixed(3) + 's'; e.style.transform = 'scale(1)'; });
+      glines.forEach((l) => { const d = l.getAttribute('data-gline') === 'h' ? at(l) : 0.12; l.style.transition = 'transform ' + D3 + 's ' + EZ + ' ' + d.toFixed(3) + 's'; l.style.transform = 'none'; });
+      uis.forEach((e) => { const d = at(e).toFixed(3); e.style.transition = 'opacity ' + D2 + 's ' + EZ + ' ' + d + 's, transform ' + D2 + 's ' + EZ + ' ' + d + 's'; e.style.opacity = '1'; e.style.transform = 'none'; });
+      nameLs.forEach((e, i) => { e.style.transition = 'transform ' + D3 + 's ' + EZ + ' ' + (at(e) - 0.08 + i * 0.045).toFixed(3) + 's'; e.style.transform = 'none'; });
     } : null;
     if (choreo) { this.preEnter(); if (reduce) { this.enter(); } }
 
@@ -2335,7 +2342,7 @@ class HeroC {
     else if (LD) {
       this.restart(-1e4);            // hold the hero at its start while the loader plays
       const seen = root.getAttribute('data-return') === 'short' && (() => { try { return (localStorage.getItem('byanwesha_seen') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })();
-      const words = ['them', 'assumptions', 'the norm', 'my back'];
+      const words = ['assumptions', 'my back'];   /* first visit kept short: two words, assumptions then the punchline */
       const col = LD.querySelector('[data-ld-col]'), box = LD.querySelector('[data-ld-box]'), inner = LD.querySelector('[data-ld-inner]'), m = LD.querySelector('[data-ld-m]');
       const cur = LD.querySelector('[data-ld-cur]'), rev = LD.querySelector('[data-ld-rev]'), gv = LD.querySelector('[data-ld-gv]'), gh = LD.querySelector('[data-ld-gh]');
       const i1 = Array.from(LD.querySelectorAll('[data-i1]')), i2 = Array.from(LD.querySelectorAll('[data-i2]'));
@@ -2347,7 +2354,7 @@ class HeroC {
       const setWord = (w) => { m.setAttribute('aria-label', w); m.innerHTML = w.split('').map((c) => '<span data-l style="display:inline-block;white-space:pre;transform-origin:0% 100%">' + (c === ' ' ? ' ' : c) + '</span>').join(''); return Array.from(m.children); };
       const boot = (g) => {
         g.defaults({ ease: 'expo.out' });
-        g.globalTimeline.timeScale(1.35);   // loader runs a touch quicker
+        g.globalTimeline.timeScale(1.7);   // loader runs quicker: the whole intro lands in about 2.5s
         const S = () => (root.getBoundingClientRect().width / (root.offsetWidth || 1)) || 1;
         const rel = (el) => { const rr = root.getBoundingClientRect(), b = el.getBoundingClientRect(), s = S(); return { l: (b.left - rr.left) / s, t: (b.top - rr.top) / s, r: (b.right - rr.left) / s, b: (b.bottom - rr.top) / s }; };
         const corner = () => { const b = rel(box); return { x: b.r - 4, y: b.b - 4 }; };
@@ -2411,7 +2418,7 @@ class HeroC {
             pxc = document.createElement('canvas'); pxc.width = W; pxc.height = H;
             pxc.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;z-index:0;pointer-events:none'; LD.insertBefore(pxc, LD.firstChild);
             const pg = pxc.getContext('2d'); LD.style.setProperty('background', 'transparent', 'important'); LD.style.clipPath = 'none';
-            const S = 10, cells = []; for (let y = 0; y < H; y += S) for (let x = 0; x < W; x += S) cells.push({ x, y, j: Math.random(), k: Math.random(), tin: -1, tout: -1 });
+            const S = 20, cells = []; for (let y = 0; y < H; y += S) for (let x = 0; x < W; x += S) cells.push({ x, y, j: Math.random(), k: Math.random(), tin: -1, tout: -1 });
             let end = 0, rushed = false; const pxSum0 = Math.max(1, F.l + F.t + F.r + F.b);
             const loop = (now) => {
               const x1 = W - F.r, y1 = H - F.b, full = F.l + F.t + F.r + F.b < 0.5;
@@ -2446,7 +2453,8 @@ class HeroC {
             .to(col, { opacity: 0, duration: 0.3, ease: 'power1.inOut' })   /* the words fade as the pixels cover them, so the box is never seen empty */
             .addLabel('open', '+=0.1')   /* barely a beat on the filled box, so it never sits there as a block */
             .add(() => { this.restart(TB - 0.12); this.preEnter(); this.breakAll(); }, 'open')
-            .to(F, { l: 0, t: 0, r: 0, b: 0, duration: 0.62, ease: 'power3.inOut', onUpdate: frameF }, 'open')   /* grows from the first frame (expo.in sat still, then jumped) */
+            .to(F, { l: 0, t: 0, r: 0, b: 0, duration: 0.62, ease: 'power3.inOut', onUpdate: frameF }, 'open')
+            .add(() => { window.__hxLdBg = 1; }, 'open+=0.48')   /* side bars take the hero colour as the box reaches the edges, not after: no cream strips beside a full red box */   /* grows from the first frame (expo.in sat still, then jumped) */
             .add(() => { try { window.__hxLdDone = 1; const de = document.documentElement; de.style.transition = 'none'; window.__hxBars && window.__hxBars();  g.fromTo(root, { scale: 1.05 }, { scale: 1, duration: 0.7, ease: 'expo.out', clearProps: 'transform' }); } catch (e) {} }, 'open+=0.6')
             .to(rev, { opacity: 0, duration: 0.15, ease: 'power1.out' }, 'open+=0.6')
             .add(() => { LD.style.pointerEvents = 'none'; LD.style.setProperty('background', 'transparent', 'important'); }, 'open+=0.9')
@@ -2750,9 +2758,11 @@ class RecapC {
     const loading = () => ldEl && getComputedStyle(ldEl).display !== 'none' && performance.now() - t0Load < 14000;
     const clampT = (v) => Math.max(0, Math.min(toRaw(MAX), v));
     // the reel is a transition, not a long scroll: one flick down plays it in about 1.3s and lands on the work page; one flick up at the top of the work page plays it back home
-    const REEL = { busy: false }, reduceR = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const REEL = { busy: false }, reduceR = matchMedia('(prefers-reduced-motion: reduce)').matches; let LSR = null;   /* Lenis drives the page once it has loaded; every move below goes through it */
+    const ioc = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
     const reelGo = (to, then) => {
       if (REEL.busy) return; REEL.busy = true;
+      if (LSR) { const d = (to > raw ? 1.9 : 0.95) * Math.max(0.45, Math.abs(to - raw) / ZEND);   /* home to reel slow enough to watch the name go */ LSR.scrollTo(to, { duration: reduceR ? 0.01 : d, easing: ioc, lock: true, force: true, onComplete: () => { REEL.busy = false; window.__hxQuiet && window.__hxQuiet(350); if (then != null) LSR.scrollTo(clampT(then), { duration: 1.1, easing: ioc, force: true }); } }); return; }
       if (window.gsap && !reduceR) { const o = { v: raw }; window.gsap.to(o, { v: to, duration: (to > raw ? 1.2 : 0.95) * Math.max(0.45, Math.abs(to - raw) / ZEND), ease: 'power3.inOut', onUpdate: () => { raw = target = o.v; }, onComplete: () => { REEL.busy = false; if (then != null) target = clampT(then); } }); return; }
       const from = raw, t0 = performance.now(), dur = reduceR ? 1 : (to > from ? 1300 : 1000) * Math.max(0.4, Math.abs(to - from) / ZEND);
       const step = (now) => { const x = Math.min(1, (now - t0) / dur), ez = x < 0.5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2; /* sine in-out: no jolt at the start or the end */
@@ -2761,17 +2771,18 @@ class RecapC {
       requestAnimationFrame(step);
     };
     const EXPR = toRaw(+root.getAttribute('data-exp') || 4630);
-    window.__hxToExp = () => { raw = target = clampT(EXPR); };
-    window.__hxToReel = () => { raw = target = ZEND; };
+    window.__hxToExp = () => { if (LSR) { LSR.scrollTo(clampT(EXPR), { duration: 1.1, easing: ioc, force: true }); return; } raw = target = clampT(EXPR); };
+    window.__hxRawOf = (y) => clampT(toRaw(y)); window.__hxZEND = ZEND; window.__hxReelGo = reelGo;
+    window.__hxToReel = () => { if (LSR) { LSR.scrollTo(ZEND, { duration: 1.1, easing: ioc, force: true }); return; } raw = target = ZEND; };
     const move = (d) => { if (REEL.busy) return;
       if (target >= EXPR - 1) { const P = [EXPR, toRaw(+root.getAttribute('data-about') || 5430), clampT(1e9)]; let i = 0; for (let k = 1; k < P.length; k++) if (Math.abs(target - P[k]) < Math.abs(target - P[i])) i = k;
         const j = Math.max(0, Math.min(P.length - 1, i + (d > 0 ? 1 : -1))); if (j !== i) { target = P[j]; window.__hxLock && window.__hxLock(820); } return; } if (d > 0 && target < ZEND) { reelGo(ZEND); return; } if (d < 0 && target <= ZEND + 1 && target > 0) { reelGo(0); return; } target = clampT(target + d); };
-    const onWheel = (e) => { if (loading()) return; e.preventDefault(); if (typeof openI !== 'undefined' && openI >= 0) return; move(Math.max(-240, Math.min(240, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 800 : 1)))); };
+    const onWheel = (e) => { if (LSR) return; if (loading()) return; e.preventDefault(); if (typeof openI !== 'undefined' && openI >= 0) return; move(Math.max(-240, Math.min(240, e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 800 : 1)))); };
     root.addEventListener('wheel', onWheel, { passive: false });
  // after the reel lands, the next flick plays the block wave into the projects list (the old chapters are skipped); while the overlay is open it owns the wheel
  const nudge = () => (!!FLOW && !FLOW.active() && !loading() && raw >= ZEND - 2 && cur >= 700 && cur < 1380 && !REEL.busy);
  const heroGo = () => !!FLOW && !FLOW.active() && !loading() && !REEL.busy && raw < ZEND - 2 && target < ZEND;
- const flick = (e) => { if (heroGo()) { if (e) { e.preventDefault(); e.stopPropagation(); } reelGo(ZEND); return true; } if (!nudge()) return false; if (e) { e.preventDefault(); e.stopPropagation(); } window.__hxToProjects(); return true; };
+ const flick = (e) => { if (LSR) return false; if (heroGo()) { if (e) { e.preventDefault(); e.stopPropagation(); } reelGo(ZEND); return true; } if (!nudge()) return false; if (e) { e.preventDefault(); e.stopPropagation(); } window.__hxToProjects(); return true; };
  // ONE scroll controller for the whole page: one swipe = one section, up or down. A swipe is read as a gesture (a burst of
  // wheel events with its trackpad momentum); a fresh swipe is noticed even while the last one's momentum is still dying.
  // Sections: 0 hero, 1 reel, 2 projects, 3 Experiments, 4 About, 5 footer. Section moves are GSAP tweens.
@@ -2779,7 +2790,7 @@ class RecapC {
  const PTS = () => [EXPR, toRaw(+root.getAttribute('data-about') || 5430), clampT(1e9)];
  const secOf = () => { const v = document.documentElement.getAttribute('data-hxview');
    if (raw < ZEND - 2) return 0; if (raw < EXPR - 2) return 1; const P = PTS(); let i = 0; for (let k = 1; k < 3; k++) if (Math.abs(raw - P[k]) < Math.abs(raw - P[i])) i = k; return 3 + i; };
- const glide = (to, dur, ez) => { const g = window.gsap; if (!g) { target = to; return; } const o = { v: raw }; g.killTweensOf(window.__hxGl || {}); window.__hxGl = o;
+ const glide = (to, dur, ez) => { if (LSR) { LSR.scrollTo(to, { duration: dur || 1.2, easing: ioc, force: true }); return; } const g = window.gsap; if (!g) { target = to; return; } const o = { v: raw }; g.killTweensOf(window.__hxGl || {}); window.__hxGl = o;
    g.to(o, { v: to, duration: dur || 1.3, ease: ez || (dur ? 'power2.out' : 'power3.inOut'), onUpdate: () => { raw = target = o.v; } }); };
  window.__hxToProjects = () => { if (REEL.busy) return; const P2 = ZEND + 800; if (raw < ZEND - 1) reelGo(ZEND, P2); else glide(P2, 1.1, 'power3.inOut'); };   /* one page: the reel and the list scroll up together (the list used to slide over a pinned reel) */
  const goSec = (from, dir) => { const to = from + dir; if (to < 0 || to > 5) return false;
@@ -2792,6 +2803,7 @@ class RecapC {
    else glide(PTS()[to - 3]);
    return true; };
  document.addEventListener('wheel', (e) => {
+   if (LSR) return;   /* Lenis owns the wheel */
    if (document.body.classList.contains('in-play') || (window.__hxPL && window.__hxPL.isOpen && window.__hxPL.isOpen())) return;
    if (document.documentElement.getAttribute('data-hxview') === 'case' || loading() || !FLOW) return;   // the case study scrolls itself
    e.preventDefault(); e.stopImmediatePropagation();
@@ -2811,12 +2823,56 @@ class RecapC {
  document.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') flick(e); }, true);
  { let ty = null; root.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true }); root.addEventListener('touchmove', (e) => { if (ty != null && ty - e.touches[0].clientY > 24 && nudge()) { ty = null; window.__hxToProjects(); } }, { passive: true }); }
  window.__flick = flick;
+ /* ---------- Lenis: one smooth, continuous scroll for the whole page (lenis.dev). A hidden native scroller carries the position;
+    the stage reads it. The hero to reel move is a short scrubbed stretch that settles to either end when you stop. ---------- */
+ { const initLS = () => {
+     if (this.gone) return; if (!window.Lenis) { setTimeout(initLS, 120); return; }
+     let keep = null; if (window.__hxLS) { keep = window.__hxLS.scroll; try { window.__hxLS.destroy(); } catch (e) {} const o = document.querySelector('[data-hxscroll]'); if (o) o.remove(); }
+     if (keep != null && keep > 0) { raw = target = clampT(keep); }   /* a remount (theme swap) keeps your place */
+     const sc = document.createElement('div'); sc.setAttribute('data-hxscroll', ''); sc.setAttribute('aria-hidden', 'true');
+     sc.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:100%;overflow:hidden;opacity:0;pointer-events:none;z-index:-1';
+     const inner = document.createElement('div'); sc.appendChild(inner); document.body.appendChild(sc);
+     const size = () => { inner.style.height = Math.ceil(clampT(1e9) + sc.clientHeight + 2) + 'px'; }; size(); addEventListener('resize', size);
+     const blocked = () => document.body.classList.contains('in-play') || !!(window.__hxPL && window.__hxPL.isOpen && window.__hxPL.isOpen()) || document.documentElement.getAttribute('data-hxview') === 'case' || loading() || !FLOW || (typeof openI !== 'undefined' && openI >= 0) || document.documentElement.classList.contains('hx-mopen') || !!window.__jOn;
+     const RM = reduceR;
+     let quietUntil = 0, anchor = raw, gesture = 0, lastIn = 0;
+     const l = new window.Lenis({ wrapper: sc, content: inner, eventsTarget: window, lerp: RM ? 1 : 0.09, smoothWheel: !RM, syncTouch: !RM, syncTouchLerp: 0.075, touchMultiplier: 1.6, wheelMultiplier: 1, autoRaf: true,
+       virtualScroll: (d) => { if (blocked() || window.__hxSwap) return false; const now = performance.now();
+         /* journey: on the reel, scrolling down hands over to it; scrolling up from the top of About comes back into it */
+         if (window.__jStart && !REEL.busy && window.__hxRawOf && raw >= ZEND - 2 && raw < window.__hxRawOf(5430) - 2 && (d.deltaY || 0) > 0) { if (d.deltaY > 2) window.__jStart(); return false; }   /* from the reel, any downward scroll belongs to the journey; tiny first ticks are held, not passed on */
+         if (window.__jUp && !REEL.busy && window.__hxRawOf && raw > ZEND + 2 && raw <= window.__hxRawOf(5430) + 2 && (d.deltaY || 0) < -6) { window.__jUp(); return false; }
+         if (REEL.busy || now < quietUntil) { if (now - lastIn < 140) quietUntil = Math.max(quietUntil, now + 140); lastIn = now; return false; }   /* the rest of a swipe that already played the reel is swallowed, not carried on */
+         if (now - lastIn > 200) gesture = Math.sign(d.deltaY || 0); lastIn = now; window.__hxInput = now;
+         if (window.__hxGl && window.gsap) window.gsap.killTweensOf(window.__hxGl); return true; } });
+     window.__hxQuiet = (ms) => { quietUntil = performance.now() + ms; };
+     l.scrollTo(raw, { immediate: true, force: true });
+     let settleT = 0, lastDir = 1;
+     l.on('scroll', (e) => { const prev = raw; raw = target = Math.max(0, e.scroll); if (e.direction) lastDir = e.direction;
+       /* momentum heading up out of About never drifts into the old sections: it lands in the journey's experiments */
+       if (window.__jUp && !window.__jOn && !window.__jJump && window.__hxRawOf) { const A = window.__hxRawOf(5430); if (raw > ZEND + 2 && raw < A - 2) { if (prev > A - 2) { l.scrollTo(A, { immediate: true, force: true }); raw = target = A; window.__jUp(); } else { l.scrollTo(ZEND, { immediate: true, force: true }); raw = target = ZEND; anchor = ZEND; window.__jStart && window.__jStart(); } return; } }   /* drifting past the reel goes into the journey, never straight to About */
+       if (!REEL.busy) {
+         if (raw <= 2 || Math.abs(raw - ZEND) <= 2) anchor = raw;
+         /* hero <-> reel is a move, not a scroll: once a swipe clearly heads across, it commits and plays at once (no crawl, no stall) */
+         if (anchor <= 2 && raw > 48 && raw < ZEND - 2 && lastDir > 0) { reelGo(ZEND); quietUntil = performance.now() + 380; return; }
+         /* coming up from the projects, momentum stops on the reel; a new swipe up takes you home */
+         if (prev > ZEND + 2 && raw < ZEND - 2) { l.scrollTo(ZEND, { immediate: true, force: true }); raw = target = ZEND; anchor = ZEND; quietUntil = performance.now() + 380; return; }
+         if (Math.abs(anchor - ZEND) <= 2 && raw < ZEND - 48 && raw > 2 && lastDir < 0) { reelGo(0); quietUntil = performance.now() + 380; return; }
+       }
+       clearTimeout(settleT); if (!REEL.busy && raw > 2 && raw < ZEND - 2) settleT = setTimeout(() => { if (!REEL.busy && raw > 2 && raw < ZEND - 2 && !l.isScrolling) reelGo(lastDir > 0 ? ZEND : 0); }, 160); });
+     const sync = () => { if (this.gone || window.__hxLS !== l) return; size(); if (!l.isScrolling && !REEL.busy && Math.abs(l.scroll - raw) > 1 && Math.abs(target - raw) < 1) l.scrollTo(raw, { immediate: true, force: true }); };
+     setInterval(sync, 250);
+     window.__hxLS = l; LSR = l;
+   };
+   initLS(); }
  document.addEventListener('click', (e) => { if (FLOW && FLOW.active() && e.target.closest && e.target.closest('[data-goto]')) FLOW.hideNow(); }, true);
     let ty = null; root.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
-    root.addEventListener('touchmove', (e) => { if (ty == null || loading()) return; const y = e.touches[0].clientY; move((ty - y) * 1.2); ty = y; }, { passive: true });
-    root.addEventListener('keydown', (e) => { const st = { ArrowDown: 90, ArrowUp: -90, PageDown: 600, PageUp: -600, ' ': 600 }[e.key]; if (st && !loading()) { e.preventDefault(); move(st); } });
-    const goTo = (y) => { if (y >= 800 && y < PX) { window.__hxToProjects && window.__hxToProjects(); return; } const t = clampT(toRaw(y)); if (REEL.busy) return; if (raw < ZEND - 1 && t >= ZEND) { reelGo(ZEND, t > ZEND ? t : null); return; } if (t <= 0 && raw > 0) { if (raw > ZEND + 1) { target = ZEND; setTimeout(() => reelGo(0), 650); } else reelGo(0); return; } target = t; };
-    this.scrollTo = (v) => { target = raw = clampT(v); };
+    root.addEventListener('touchmove', (e) => { if (LSR || ty == null || loading()) return; const y = e.touches[0].clientY; move((ty - y) * 1.2); ty = y; }, { passive: true });
+    root.addEventListener('keydown', (e) => { if (LSR && !loading() && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); goTo(e.key === 'Home' ? 0 : 1e6); return; } const st = { ArrowDown: 90, ArrowUp: -90, PageDown: 600, PageUp: -600, ' ': e.shiftKey ? -600 : 600 }[e.key]; if (st && LSR && !loading() && !REEL.busy && raw < ZEND - 2 && st > 0) { e.preventDefault(); reelGo(ZEND); return; } if (st && LSR && !loading() && !REEL.busy && raw <= ZEND + 2 && raw > 2 && st < 0) { e.preventDefault(); reelGo(0); return; } if (st && !loading()) { e.preventDefault(); if (LSR) LSR.scrollTo(clampT(LSR.targetScroll + st * 1.6), { duration: 0.9, easing: ioc }); else move(st); } });
+    const goTo = (y) => { if (y >= 800 && y < PX) { window.__hxToProjects && window.__hxToProjects(); return; } const t = clampT(toRaw(y)); if (REEL.busy) return;
+      /* the stretch between the reel and About belongs to the journey now: jumps across it cut cleanly instead of sliding past old sections */
+      if (LSR && window.__jSkip) { const A = window.__hxRawOf(5430); if ((raw <= ZEND + 2 && t >= A - 2) || (raw >= A - 2 && t <= ZEND + 2)) { window.__jSkip(t <= 0 ? ZEND : t, t <= 0 ? () => reelGo(0) : null); return; } }
+      if (LSR) { window.__hxProg = performance.now(); if (t <= 0) { if (raw > ZEND + 1) LSR.scrollTo(ZEND, { duration: 1.1, easing: ioc, force: true, onComplete: () => reelGo(0) }); else reelGo(0); return; } if (raw < ZEND - 1) { reelGo(ZEND, t > ZEND ? t : null); return; } LSR.scrollTo(t, { duration: 1.2, easing: ioc, force: true }); return; } if (raw < ZEND - 1 && t >= ZEND) { reelGo(ZEND, t > ZEND ? t : null); return; } if (t <= 0 && raw > 0) { if (raw > ZEND + 1) { target = ZEND; setTimeout(() => reelGo(0), 650); } else reelGo(0); return; } target = t; };
+    this.scrollTo = (v) => { target = raw = clampT(v); if (LSR) LSR.scrollTo(raw, { immediate: true, force: true }); };
     window.__hxJump = (y) => { this.scrollTo(toRaw(y)); };
     // ---- chapters: one project each; the cover is made of loose parts that fall away to open its story ----
     const qa2 = (s, r) => Array.from(r.querySelectorAll(s));
@@ -2930,7 +2986,7 @@ class RecapC {
       stags.forEach((e, i) => { const k = Math.max(0, Math.min(1, (oT - 0.45 - i * 0.07) / 0.4)), ee = 1 - Math.pow(1 - k, 3); e.style.opacity = ee.toFixed(3); e.style.transform = 'translateY(' + ((1 - ee) * 14).toFixed(1) + 'px)'; });
       // covers lean a touch with scroll speed and settle when you stop
       const lean = Math.max(-1.8, Math.min(1.8, vel * 0.0012));
-      CHS.forEach((ch) => { ch.querySelector('[data-cov]').style.transform = 'skewY(' + lean.toFixed(3) + 'deg)'; });
+      /* lean removed */
     };
     // into Play: the experiment cards lift off in turn, then the Play page opens
     const PLAYURL = root.getAttribute('data-play');
@@ -2979,6 +3035,8 @@ class RecapC {
           nameEl.querySelectorAll('[data-nl]').forEach((l) => { const r = l.getBoundingClientRect(), top = (r.top - sr.top) / sc - 500, h = r.height / sc; x.fillText(l.textContent, (r.left - sr.left) / sc, top + (h - (A + D)) / 2 + A); });
           return o; };
         const nc = (ZF.col0.match(/\d+/g) || [0, 0]).map(Number), redName = nc[0] - nc[1] > 80; ZF.nsrc = redName ? [mk('#A81F19'), mk('#F59A92'), mk(ZF.col0)] : [mk('#141414'), mk('#E0352C'), mk(ZF.col0)];
+        try { const t = ZF.nsrc[2].getContext('2d').getImageData(0, 0, ZF.nsrc[2].width, ZF.nsrc[2].height).data; let a = 0; for (let i = 3; i < t.length; i += 64) a += t[i]; ZF.nok = a > 2000; } catch (e) { ZF.nok = true; }   /* if the copy came out empty (font not ready), keep the real name and try again next time */
+        if (!ZF.nok) ZF.nc = undefined;
       }
       const cl = (x) => Math.max(0, Math.min(1, x)), eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
       const p = cl(rw / ZEND), on = p > 0.001;
@@ -2986,13 +3044,14 @@ class RecapC {
         ZF.on = on; nameEl.style.filter = on ? 'none' : 'url(#vdiff)';
         if (!on) { nameEl.style.transform = '';  ZF.row2.style.transform = ''; nameEl.style.opacity = '1'; }
       }
-      fadeEls.forEach((e) => { e.style.opacity = (1 - cl(p / 0.18)).toFixed(3); });
-      const enter = eio(p / 0.22);
+      fadeEls.forEach((e) => { e.style.opacity = (1 - cl((p - 0.04) / 0.2)).toFixed(3); });
+      hsN.style.setProperty('--hxfade', (1 - cl((p - 0.04) / 0.22)).toFixed(3)); document.documentElement.classList.toggle('hx-diving', p > 0.001);   /* the portrait's puzzle pieces leave with the rest of the hero (they used to stay behind as stray blocks under the name) */
+      const enter = eio((p - 0.62) / 0.24);   /* the reel's dark frame arrives last, after the name has risen with the red wave (it used to cover the name at once) */
       ZF.back.style.opacity = enter.toFixed(3); ZF.front.style.opacity = on ? '1' : '0';
       // the type: the name lifts to the middle, then both lines drift up together like a slow reel
-      const ty = -eio(p / 0.82) * 830;
-      nameEl.style.opacity = on ? '0' : '1'; ZF.ncv.style.opacity = on ? '1' : '0';
-      if (on) {   /* rows near the top edge are sampled closer and closer together, so the letters stretch up into the blur; orange and pink copies split away like a prism */
+      const tyRow = -eio(p / 0.82) * 830, ty = 0;   /* the name no longer scrolls off the top: it flies into the header (below) */
+      const useCv = on && ZF.nok !== false; nameEl.style.opacity = useCv ? '0' : '1'; ZF.ncv.style.opacity = useCv ? '1' : '0'; window.__hxDiveP = p;
+      if (useCv) {   /* rows near the top edge are sampled closer and closer together, so the letters stretch up into the blur; orange and pink copies split away like a prism */
         const g = ZF.nc, D2 = ZF.ncv.width / 1280, SS = ZF.nSS, Y0 = 500 + ty, Z = 250, S = 62, W2 = ZF.ncv.width;
         g.clearRect(0, 0, W2, ZF.ncv.height);
         const y1 = Math.max(Z, Y0), y2 = Math.min(800, Y0 + 320);
@@ -3001,7 +3060,7 @@ class RecapC {
           for (let k = 0; k < 3; k++) { const vv = v + (k === 0 ? off : k === 1 ? -off : 0); if (vv < 0 || vv >= 319) continue; g.drawImage(ZF.nsrc[k], 0, vv * SS, 1280 * SS, 1, 0, py, W2, 1.2); } }
       }
       void mixC; /* the name keeps its own colour */
-      ZF.row2.style.transform = 'translateY(' + ty.toFixed(1) + 'px)'; ZF.row2.style.opacity = eio((p - 0.05) / 0.25).toFixed(3);
+      ZF.row2.style.transform = 'translateY(' + tyRow.toFixed(1) + 'px)'; ZF.row2.style.opacity = eio((p - 0.05) / 0.25).toFixed(3);
       // the slabs: behind the type they roll a little slower than in front of it, which gives the drum its depth
       ZF.bs.forEach((s) => { s.e.style.transform = 'translateY(' + (s.o * 0.72 - p * 1730).toFixed(1) + 'px)'; });
       // A: the bands carry the recap's own footage, blurred and tinted, so the reel is your work coming into focus
@@ -3023,6 +3082,9 @@ class RecapC {
         });
       }
       ZF.fs.forEach((s) => { s.e.style.transform = 'translateY(' + (s.o * 0.72 - p * 1870).toFixed(1) + 'px)'; }); if (window.__hxPx) window.__hxPx(p);
+      /* the pixel name rises and shrinks into the wordmark's place beside the smiley; its pixels shrink with it, so it sharpens as it lands, then the real wordmark takes over */
+      if (useCv) { ZF.ncv.style.transform = ''; ZF.ncv.style.opacity = (1 - cl((p - 0.6) / 0.1)).toFixed(3); }
+      else if (ZF.ncv) { ZF.ncv.style.transform = ''; }
       const lit = enter * (1 - cl((p - 0.82) / 0.14));
       ZF.glow.forEach((g) => { g.style.opacity = lit.toFixed(3); });
       zc.style.opacity = '0'; void nameCol;
@@ -3032,7 +3094,7 @@ class RecapC {
       if (this.gone) return;
       if (document.body.classList.contains('in-play')) { lp = now; requestAnimationFrame(pageStep); return; }
       const dt = Math.min(0.05, (now - lp) / 1000); lp = now;
-      raw += (target - raw) * (1 - Math.exp(-dt * 6.32)); if (Math.abs(target - raw) < 0.05) raw = target;
+      if (window.__hxLS && !window.__hxLS.isStopped) raw = target; else raw += (target - raw) * (1 - Math.exp(-dt * 6.32)); if (Math.abs(target - raw) < 0.05) raw = target;
       cur = toPage(raw); window.__hxRawP = raw; zoom(raw); if (FLOW && FLOW.scrub) FLOW.scrub(bandQ(raw));
       content.style.transform = 'translate3d(0,' + (-(cur + bandEx(raw))).toFixed(2) + 'px,0)';
       // the reel arrives as the homepage leaves, plays pinned for a while, then glides down into Chapter 01's cover and becomes it
@@ -3301,10 +3363,9 @@ function hxPlayLayer(opts) {
     cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147483000;pointer-events:none';
     document.body.appendChild(cv); const g = cv.getContext('2d'); g.scale(dpr, dpr); g.fillStyle = col;
     const q4 = (x) => (x < 0.5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2), seed = Math.random() * 100;
-    const B = []; { let y = 0, id = 0; while (y < H) { const h = 24 + Math.floor(rnd(seed + id * 1.7) * 6) * 8; let x = -Math.floor(rnd(seed + id * 2.3) * 40);
-      while (x < W) { const w = 24 + Math.floor(rnd(seed + id * 3.9 + y) * 12) * 8, jag = rnd(seed + id * 5.1 + 2);
-        B.push({ x, y, w, h: rnd(seed + id * 6.7) < 0.18 ? h * 2 : h, t: (1 - (y + h / 2) / H) * 0.78 + jag * 0.22, u: ((y + h / 2) / H) * 0.78 + rnd(seed + id * 8.3) * 0.22 }); x += w; id++; }
-      y += h; } }
+    const B = []; { const PX = Math.max(18, W / 64); let id = 0;   // square pixels, the same size as the work section's pixel dissolve
+      for (let y = 0; y < H; y += PX) for (let x = 0; x < W; x += PX) { const jag = rnd(seed + id * 5.1 + 2);
+        B.push({ x, y, w: PX + .5, h: PX + .5, t: (1 - (y + PX / 2) / H) * 0.78 + jag * 0.22, u: ((y + PX / 2) / H) * 0.78 + rnd(seed + id * 8.3) * 0.22 }); id++; } }
     const IN = 480, HOLD = 40, OUT = 440, t0 = performance.now(); let swapped = false;
     const step = (now) => {
       const t = now - t0; g.clearRect(0, 0, W, H);
@@ -3659,14 +3720,14 @@ function hxFrame(comp) {
 
   // ---- light / dark, done like Play's About: the new hero is uncovered from top to bottom behind a ragged, blocky pixel front
   //      with a red burning edge. No cover in between: you watch one mode turn into the other ----
-  const sw = q('[data-hsweep]'), sx = sw.getContext('2d'), U = 8, COLS = 160, ROWS = 100;
-  const rag = (c) => { const b = Math.floor(c / 4); return ((Math.sin(b * 12.9898 + 4.1) * 43758.5453) % 1 + 1) % 1; };
+  const sw = q('[data-hsweep]'), sx = sw.getContext('2d'), U = 20, COLS = 64, ROWS = 40;   // 20px squares, the same size as the work section's pixel dissolve
+  const rag = (c) => { const b = Math.floor(c / 2); return ((Math.sin(b * 12.9898 + 4.1) * 43758.5453) % 1 + 1) % 1; };
   const frontAt = (p, c) => (p * 1.18 - 0.09 + (rag(c) - .5) * 0.09) * (800 + (window.__hxTallD ? window.__hxTallD() : 0));
   const clipFor = (p) => { const pts = ['0px 0px', '1280px 0px'];
     for (let c = COLS - 1; c >= 0; c--) { const y = Math.max(0, Math.min(800 + (window.__hxTallD ? window.__hxTallD() : 0), Math.round(frontAt(p, c) / U) * U)); pts.push((c * U + U) + 'px ' + y + 'px', (c * U) + 'px ' + y + 'px'); }
     return 'polygon(' + pts.join(',') + ')'; };
   const burn = (p) => { sx.clearRect(0, 0, 1280, 4000); if (p <= 0 || p >= 1) return; sx.fillStyle = '#E0352C';
-    for (let c = 0; c < COLS; c++) { const f = Math.round(frontAt(p, c) / U); for (let r = f - 2; r <= f; r++) if (r >= 0 && r < ROWS + 300 && ((c * 7 + r * 13) % 4)) sx.fillRect(c * U, r * U, U, U); } };
+    for (let c = 0; c < COLS; c++) { const f = Math.round(frontAt(p, c) / U); for (let r = f - 1; r <= f; r++) if (r >= 0 && r < ROWS + 300 && ((c * 7 + r * 13) % 4)) sx.fillRect(c * U, r * U, U, U); } };
   let swapping = false, pendingSwap = false, pageY = 0;
   const doSwap = () => {
     swapping = true; pendingSwap = false;
@@ -3712,49 +3773,91 @@ function hxFrame(comp) {
     if (next === HX_THEME) return;
     HX_THEME = next; try { localStorage.setItem('hx_theme', next); } catch (e) {} setLabel();
     sfx.glide(next === 'light' ? 180 : 520, next === 'light' ? 520 : 180);
-    if (pageY > 2) { root.classList.toggle('hlight', HX_THEME === 'light'); pendingSwap = true; return; }   // the page below changes now; the hero when you are back on it   // below the hero the page is the same in both modes: the hero changes when you are back on it
+    if (pageY > 2 || (window.__hxRawP || 0) > 2) { root.classList.toggle('hlight', HX_THEME === 'light'); pendingSwap = true; return; }   // the page below changes now; the hero when you are back on it   // below the hero the page is the same in both modes: the hero changes when you are back on it
     doSwap();
   };
   qa('[data-hswitch]').forEach((w) => hxSelSwitch(w, HX_THEME, (n) => swapTo(n)));   // two squares + the loader's selection frame switch the hero colour
-  // ---- home → work: a block wave from the bottom, in the site's pixel language (jagged front, red burning edge).
-  //      Uneven blocks that ignore the grid; red at the front, ink behind it, then the work page's grey. Driven by the reel's
-  //      own progress, so scrolling back plays it exactly in reverse. Version A first breaks the name into blocks ----
+  // ---- home -> reel: "Float". The name breaks into the site's 20px pixels where it stands; each pixel climbs straight up its own
+  //      column in grid steps (a small sideways hop at the end), growing 20 > 40 > 60 > 80px, and the tiles fill from the name upward,
+  //      row by row in a random order, until the red is covered by the light page. Then the reel fades in. Driven by the dive's own
+  //      progress p (0..1), so scrolling back plays it in reverse; a small loop keeps it alive while you pause. ----
   const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  const BLK = []; { let y = 0, id = 0; while (y < 800) { const h = 24 + Math.floor(rnd(id * 1.7) * 6) * 8; let x = -Math.floor(rnd(id * 2.3) * 40);
-      while (x < 1280) { const w = 24 + Math.floor(rnd(id * 3.9 + y) * 12) * 8;
-        const jag = rnd(id * 5.1 + 2), t = (1 - (y + h / 2) / 800) * 0.78 + jag * 0.22;   // bottom first, ragged front
-        BLK.push({ x, y, w, h: rnd(id * 6.7) < .18 ? h * 2 : h, t, s: rnd(id * 8.3) }); x += w; id++; }
-      y += h; } }
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
-  const ease = (x) => { x = clamp01(x); return x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; };   // quick middle, soft ends: not even
+  const ease = (x) => { x = clamp01(x); return x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; };
+  const sm = (a, b, x) => { x = clamp01((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const CREAM = '#F6F1E8', RED = '#E0352C', WARM = '#D8D4CD', GREY = '#ECECEC';
+  const FS = {};   // Float's state: landing tiles, speed, last progress
   let lastTickP = 0;
+  /* the visible screen in stage units (on narrow windows the page runs past the 1280x800 stage) */
+  const pxView = (cv) => { const cr = cv.getBoundingClientRect(), sc = cr.width / 1280; if (!sc) return null; const top = -cr.top / sc, H = innerHeight / sc, y0 = Math.floor(top / 20) * 20; return { sc, cr, top, H, bot: top + H, y0, R: Math.ceil((top + H - y0) / 20) + 1 }; };
+  /* the name's pixels, read from the name on the page itself (some browsers leave the hidden canvas copy empty) */
+  const pxCells = (st, cv) => { if (pxCells.c) return pxCells.c; const nm = st.querySelector('h1[data-rise]'), Vw = pxView(cv); if (!nm || !Vw) return [];
+    const { cr, sc, y0, R: RR } = Vw, cs = getComputedStyle(nm), fz = parseFloat(cs.fontSize) || 231.5, o = document.createElement('canvas'); o.width = 1280; o.height = RR * 20; const x = o.getContext('2d');
+    x.font = (cs.fontWeight || 400) + ' ' + fz + 'px ' + cs.fontFamily; x.fillStyle = '#000'; x.textBaseline = 'alphabetic';
+    const mt = x.measureText('by'), A = mt.fontBoundingBoxAscent || mt.actualBoundingBoxAscent || fz * 0.8, D = mt.fontBoundingBoxDescent || mt.actualBoundingBoxDescent || fz * 0.2;
+    const ls = nm.querySelectorAll('[data-nl]'); (ls.length ? [...ls] : [nm]).forEach((l) => { const r = l.getBoundingClientRect(), top = (r.top - cr.top) / sc - y0, h = r.height / sc;
+      x.fillText(l.textContent.trim(), (r.left - cr.left) / sc, top + (h - (A + D)) / 2 + A); });
+    const s2 = document.createElement('canvas'); s2.width = 64; s2.height = RR; const y = s2.getContext('2d'); y.imageSmoothingEnabled = true; y.drawImage(o, 0, 0, 64, RR);
+    const d = y.getImageData(0, 0, 64, RR).data, c = [];
+    for (let r = 0; r < RR; r++) for (let k = 0; k < 64; k++) if (d[(r * 64 + k) * 4 + 3] > 90) c.push({ k, r, x: k * 20, y: y0 + r * 20, s: rnd(r * 64 + k + .5), j: rnd((r * 64 + k) * 3.3 + 1) });
+    if (c.length > 20) pxCells.c = c;
+    return c; };
+  /* Float draws on its own layer over the whole visible screen, inside the stage, under the reel's frame */
+  const pxLayer = (st, cv, Vw) => { let L = st.querySelector('canvas[data-pxname]'); if (!L) { L = document.createElement('canvas'); L.setAttribute('data-pxname', ''); L.setAttribute('aria-hidden', 'true');
+      Object.assign(L.style, { position: 'absolute', left: '0', width: '1280px', zIndex: '2600', pointerEvents: 'none' }); cv.parentElement.insertBefore(L, cv.nextSibling); cv.parentElement.style.overflow = 'visible'; }
+    const H = Math.ceil(Vw.H) + 40, top = Math.floor(Vw.top) - 20, D = Math.min(2, (devicePixelRatio || 1) * Vw.sc) || 1;
+    if (L._h !== H || L._d !== D) { L.width = Math.round(1280 * D); L.height = Math.round(H * D); L.style.height = H + 'px'; L._h = H; L._d = D; }
+    L.style.top = top + 'px'; const g = L.getContext('2d'); g.setTransform(D, 0, 0, D, 0, -top * D); g.clearRect(0, top, 1280, H); g.imageSmoothingEnabled = false; return g; };
+  const floatTick = (p, st, cv, fr) => {
+    const Vw = pxView(cv); if (!Vw) return; const g = pxLayer(st, cv, Vw), C = pxCells(st, cv); if (!C.length || !pxCells.c) return;
+    const nc = st.querySelector('[data-namecv]'), nm = st.querySelector('h1[data-rise]'), TOP = Vw.top, hide = p > 0.003 ? 'hidden' : '';
+    if (nc) nc.style.visibility = hide; if (nm) nm.style.visibility = hide;   // the pixels are the name now
+    document.documentElement.style.setProperty('--hxgrain', (1 - sm(0.06, 0.34, p)).toFixed(3));   // the grain belongs to the home: it fades with the hero
+    const TM = performance.now() / 1000, dt = Math.max(0, Math.min(0.05, TM - (FS.lt || TM))); FS.lt = TM;
+    if (dt > 0.001) { const v = (p - (FS.lp == null ? p : FS.lp)) / dt; FS.v = (FS.v || 0) * 0.75 + v * 0.25; } FS.lp = p; FS.ctx = { p };
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sq = (x, y, col, a, w) => { if (a <= 0.01) return; g.globalAlpha = a == null ? 1 : Math.min(1, a); g.fillStyle = col; const z = w || 20, o = z < 20 ? (20 - z) / 2 : 0; g.fillRect(Math.round(x + o) - 0.3, Math.round(y + o) - 0.3, Math.max(1, Math.round(z)) + 0.6, Math.max(1, Math.round(z)) + 0.6); };   /* a hair of overlap: no seams when the stage is scaled down */
+    const kc = sm(0.56, 0.74, p); if (fr) { fr.style.opacity = kc.toFixed(3); fr.style.filter = kc < .999 ? 'blur(' + ((1 - kc) * 14).toFixed(1) + 'px)' : ''; }
+    const vel = RM ? 0 : Math.max(0, Math.min(3, (FS.v || 0) * 1.8)), BIG = 80, snap = (v) => Math.round(v / 20) * 20;
+    if (!FS.dest || FS.dest.n !== C.length || FS.dest.top !== Math.round(TOP)) {
+      const y0 = Math.floor(TOP / 20) * 20, nx = Math.ceil(1280 / BIG), ny = Math.ceil((Vw.H + 20) / BIG), byCol = [];
+      for (let xx = 0; xx < nx; xx++) byCol.push(C.map((c, i) => i).filter((i) => Math.floor((C[i].x + 10) / BIG) === xx).sort((a, b) => rnd(a * 2.1 + 1) - rnd(b * 2.1 + 1)));
+      const T = new Array(C.length).fill(null), used = new Array(nx).fill(0);
+      for (let xx = 0; xx < nx; xx++) for (let yy = ny - 1; yy >= 0; yy--) {   // every tile takes a pixel from its own column, or the nearest column that has one
+        let src = xx, k = 0; while (!byCol[src] || !byCol[src].length) { k++; src = xx + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (k > 2 * nx) break; if (src < 0 || src >= nx) continue; }
+        if (!byCol[src] || !byCol[src].length) continue; const list = byCol[src], ci = list[used[src] % list.length]; used[src]++;
+        const tile = { x: xx * BIG, y: y0 + yy * BIG, rb: ny - 1 - yy };
+        if (!T[ci]) T[ci] = tile; else (T[ci].more || (T[ci].more = [])).push(tile); }
+      FS.dest = { n: C.length, top: Math.round(TOP), T, y0, nx, ny }; }
+    const D = FS.dest, rows = D.ny;
+    if (p > 0.64) { g.globalAlpha = 1; g.fillStyle = GREY; g.fillRect(0, TOP - 20, 1280, Vw.H + 40); }   // every tile is in: one clean page
+    const fly = (c, t, k) => {   // one pixel's climb to its tile: straight up its column, a sideways hop near the end, on the grid
+      const d = t.rb / rows * 0.34 + rnd(t.x * .37 + t.y * .11 + k) * 0.09 + c.j * 0.02, u = Math.max(0, Math.min(1, (p - 0.04 - d) / 0.2));
+      const ey = 1 - Math.pow(1 - u, 2), ex = sm(0.6, 1, u), steps = Math.min(3, Math.floor(sm(0.1, 0.85, u) * 4)), w = 20 + steps * 20;
+      const x = snap(c.x + (t.x + (BIG - w) / 2 - c.x) * ex), y = snap(c.y + (t.y + (BIG - w) / 2 - c.y) * ey);
+      return { u, x, y, w }; };
+    for (let i = 0; i < C.length; i++) { const c = C[i], t = D.T[i]; if (!t) { const u0 = sm(0.04, 0.2, p); sq(c.x, c.y - snap(u0 * 120), u0 > 0.02 ? WARM : CREAM, 1 - u0, 20); continue; }
+      [t].concat(t.more || []).forEach((tt, k) => { const f = fly(c, tt, k); if (p > 0.64 && f.u >= 1) return;
+        const landed = f.u >= 1, pop = f.u > 0 && f.u < 0.06;
+        let colr = f.u === 0 ? CREAM : pop ? RED : landed ? GREY : (c.s < .12 ? RED : c.s < .26 ? WARM : CREAM);
+        if (f.u > 0.06 && !landed && vel > 0.15) for (let n = 1; n <= Math.ceil(vel); n++) sq(f.x, snap(f.y + n * f.w * 0.6), colr, 0.28 / n, f.w);   // a stepped trail when you scroll fast
+        if (k === 0 || f.u > 0) sq(f.x, f.y, colr, 1, f.w); }); }
+    g.globalAlpha = 1;
+  };
   const pxTick = (p) => {
     const st = q('[data-stage]'); if (!st) return; const cv = st.querySelector('[data-pxf]'); if (!cv) return;
-    const g = cv.getContext('2d'); g.clearRect(0, 0, 1280, 800);
-    const fr = q('[data-rframe]'); if (!(p > 0)) { if (fr && fr.style.opacity) { fr.style.opacity = ''; fr.style.filter = ''; } return; }
-    const A = (window.__HX_VARIANT || '').charAt(0) === 'A';
-    // A: the name breaks into blocks before the wave arrives
-    if (A) { const nc = st.querySelector('[data-namecv]'); if (nc && nc.width) { const k = ease(p / 0.22), pix = Math.max(1, Math.round(1 + k * 46 * nc.width / 1280));
-        if (pix > 1) { const tw = Math.max(1, Math.ceil(nc.width / pix)), th = Math.max(1, Math.ceil(nc.height / pix));
-          const o = pxTick._o || (pxTick._o = document.createElement('canvas')); o.width = tw; o.height = th; const ox = o.getContext('2d');
-          ox.imageSmoothingEnabled = true; ox.clearRect(0, 0, tw, th); ox.drawImage(nc, 0, 0, tw, th);
-          const d = ox.getImageData(0, 0, tw, th), pd = d.data; for (let i = 3; i < pd.length; i += 4) pd[i] = pd[i] > 90 ? 255 : 0; ox.putImageData(d, 0, 0);
-          const nx = nc.getContext('2d'); nx.clearRect(0, 0, nc.width, nc.height); nx.imageSmoothingEnabled = false; nx.drawImage(o, 0, 0, tw * pix, th * pix); } } }
-    const P = clamp01((p - (A ? 0.18 : 0.06)) / (A ? 0.66 : 0.74)) * 1.36;
-    // the recap card arrives with the wave: blurred and faint while the blocks pass, sharp once the grey has settled
-    if (fr) { const kc = clamp01((P - 0.75) / 0.6), ke = kc * kc * (3 - 2 * kc); fr.style.opacity = ke.toFixed(3); fr.style.filter = ke < 0.999 ? 'blur(' + ((1 - ke) * 16).toFixed(1) + 'px)' : ''; }   // the reel already eases in and out: the front moves with it, then holds on full grey
-    const F = 0.12, B2 = 0.26;   // red edge width, ink band width (in progress units)
-    const light = HX_THEME === 'light';
-    for (const b of BLK) {
-      const lp = P - b.t; if (lp <= 0) continue;
-      // light: red edge, ink, then the grey page. dark: the red hero needs a cream front (red on red disappears), with red sparks; then ink with a few cream bits left behind; then the dark page
-      if (light) g.fillStyle = lp < F ? (b.s < .7 ? '#E0352C' : '#141414') : lp < F + B2 ? (b.s < .12 ? '#E0352C' : '#141414') : '#ECECEC';
-      else g.fillStyle = lp < F ? (b.s < .72 ? '#F6F1E8' : '#141414') : lp < F + B2 ? (b.s < .1 ? '#E0352C' : b.s < .26 ? '#F6F1E8' : '#141414') : '#ECECEC';
-      g.fillRect(b.x, b.y, b.w, b.h);
-    }
-    if (sfx.isOn() && Math.abs(p - lastTickP) > 0.04 && P > 0 && P < 1.2) { lastTickP = p; sfx.tick(); }
+    cv.getContext('2d').clearRect(0, 0, 1280, 800);
+    const fr = q('[data-rframe]'), nc = st.querySelector('[data-namecv]');
+    if (!(p > 0)) {   // back on the home: the real name, no layer, the reel frame as it was
+      if (nc) nc.style.visibility = ''; const nm = st.querySelector('h1[data-rise]'); if (nm) nm.style.visibility = '';
+      const L = st.querySelector('canvas[data-pxname]'); if (L) L.width = L.width;
+      document.documentElement.style.removeProperty('--hxgrain'); if (fr && fr.style.opacity) { fr.style.opacity = ''; fr.style.filter = ''; }
+      FS.ctx = null; FS.lp = null; return; }
+    floatTick(p, st, cv, fr);
+    if (sfx.isOn() && Math.abs(p - lastTickP) > 0.04 && p < 0.7) { lastTickP = p; sfx.tick(); }
   };
   window.__hxPx = pxTick;
+  (function alive() { const c = FS.ctx; if (c && c.p > 0.003 && c.p < 0.8 && !document.hidden) pxTick(c.p); requestAnimationFrame(alive); })();   // keeps Float moving while you pause mid-scroll
 
   // Play's dotted line: it sits under the section you are in, and slides to whatever link you point at (no colour change)
   let activeName = '', hoverName = '';
@@ -3804,7 +3907,7 @@ function hxFrame(comp) {
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('in-play')) return;
     const a = document.activeElement; if (a && a !== document.body && a !== document.documentElement && root.contains(a)) return;   // root's own listener has it
-    if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(e.key) || e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key) || e.target.closest && e.target.closest('input, textarea, [contenteditable]' + (e.key === ' ' ? ', button, a, [role=button], select' : ''))) return;
     e.preventDefault(); root.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, bubbles: false, cancelable: true }));
   });
   try { hxPlayLayer({ col: () => (HX_THEME === 'light' ? '#F4F3F0' : '#E0352C'), back: (to) => {
@@ -3838,8 +3941,10 @@ function hxFrame(comp) {
     hx.style.color = negH ? '#ffffff' : base; hx.style.mixBlendMode = negH ? 'difference' : 'normal';
     rail.style.color = negR ? '#ffffff' : base; rail.style.mixBlendMode = negR ? 'difference' : 'normal';
     cur.style.color = past ? '#ffffff' : col; cur.style.mixBlendMode = past ? 'difference' : 'normal'; const showH = ready && (y < 2 || past); hx.style.opacity = showH ? '1' : '0'; hx.style.pointerEvents = showH ? '' : 'none';
-    word.style.opacity = past ? '1' : '0';
-    qa('[data-hxedge]').forEach((e) => e.classList.toggle('on', y > 40 && !document.body.classList.contains('in-play')));   // Play's edge blur, once you are off the hero   // the name is already big on the hero; the wordmark joins the smiley once you scroll
+    { const lsr = window.__hxLS, rv = lsr ? lsr.scroll : 0, land = (window.__hxDiveP || 0) > 0.62 || !!window.__jOn || y > 2; void rv; void past;   /* the name lands beside the smiley as it lifts off the hero into the reel */
+      word.style.opacity = land ? '1' : '0'; word.style.translate = land ? '0 0' : '0 14px'; }
+    { const ab = q('[data-about-grid]'), ar = ab && ab.getBoundingClientRect(), overAbout = !!(ar && ar.height && ar.top < 96 && ar.bottom > 0);   /* no top blur while About is under the header */
+      qa('[data-hxedge]').forEach((e) => e.classList.toggle('on', y > 40 && !overAbout && !document.body.classList.contains('in-play'))); }   // Play's edge blur, once you are off the hero   // the name is already big on the hero; the wordmark joins the smiley once you scroll
 
      ld = q('[data-ld]');
     const inPage = y > 600; rail.style.opacity = inPage ? '1' : '0'; rail.style.pointerEvents = inPage ? 'auto' : 'none'; if (inPage) rail.classList.add('hin');
@@ -3863,14 +3968,16 @@ function hxFrame(comp) {
     // from a cover (no mouse move) clears it too.
     { const hs = q('[data-stage][data-hxt]') || q('[data-stage]'), hr = hs ? hs.getBoundingClientRect() : null, overHero = hr && lastCY !== null && lastCY < hr.bottom && getComputedStyle(hs).visibility !== 'hidden';
       const under = inside && lastCX !== null ? document.elementFromPoint(lastCX, lastCY) : null, onCtl = !!(under && under.closest('a, button, input, [data-hx], [data-hrail], [data-shade], [data-sheet], [data-cue]'));   // over a link or button a click does that thing, not sound: no sound label there
-      const el = !overHero ? under : null, ctx = el ? (el.closest('[data-cov]') ? 'Open the story' : el.closest('[data-exp]:not([data-flow])') ? 'Play' : '') : '';
+      const el = !overHero ? under : null; let ctx = el ? (el.closest('[data-cov]') ? 'Open the story' : el.closest('[data-exp]:not([data-flow])') ? 'Play' : '') : '';
+      if (overHero && !onCtl && hr) { const sx = (lastCX - hr.left) / (hr.width / 1280), sy = (lastCY - hr.top) / (hr.height / 800); if (sx > 330 && sx < 950 && sy > 84 && sy < 600) ctx = 'Drag a piece'; }   /* the portrait is a puzzle: say so */
       if (ctx !== labCtx) { labCtx = ctx; lab.textContent = ctx || 'Click to enable sound'; }
+      const soundZone = overHero || (window.__hxPageY || 0) < 1000;
       let hitText = false;
       if (!ctx && lab.offsetParent) {   // the label never sits on other words (the reel cue, captions): it steps aside when it would overlap them
         const lr = lab.getBoundingClientRect();
         hitText = [...document.querySelectorAll('[data-cue], [data-slingcap], [data-herocopy]')].some((t) => { const r = t.getBoundingClientRect(); return r.width && lr.left < r.right + 12 && lr.right > r.left - 12 && lr.top < r.bottom + 10 && lr.bottom > r.top - 10; });
       }
-      lab.style.opacity = ctx && !onCtl ? '1' : (sfx.isOn() || onCtl || hitText ? '0' : ''); }   // the hero's own tag speaks: the sound label steps aside, like Play
+      lab.style.opacity = ctx && !onCtl ? '1' : (sfx.isOn() || onCtl || hitText || !soundZone ? '0' : ''); }   // the hero's own tag speaks: the sound label steps aside, like Play
     waveTick(dt);
     raf = requestAnimationFrame(loop);
   };
@@ -4203,7 +4310,7 @@ return Component;
   function pz(){ var k=Math.min(innerWidth/1280, innerHeight/800); de.style.setProperty('--pz', Math.max(.4, Math.min(1.6, k)).toFixed(3)); } pz(); addEventListener('resize', pz);
   var __rf=null; function reelRed(){ __rf=__rf||document.querySelector('[data-rframe]'); if(!__rf) return false; var r=__rf.getBoundingClientRect(), sc=parseFloat(getComputedStyle(de).getPropertyValue('--fs'))||1; if(!(r.top<58*sc && r.bottom>40*sc) || +getComputedStyle(__rf).opacity<.5) return false; var m=getComputedStyle(__rf).backgroundColor.match(/\d+/g); if(!m) return false; var R=+m[0],G=+m[1],B=+m[2]; return (R>150&&G<120&&B<120) || (.299*R+.587*G+.114*B)<150; }   /* red or dark reel under the header: all of it goes cream (the inverting copy left Sound off dark and turned red teal) */
   function bars(){ var y=window.__hxPageY||0, lt=false; try{lt=localStorage.getItem('hx_theme')==='light'}catch(e){}
-    var c = y<400 ? (lt?'#F4F3F0':'#E0352C') : (y>5900 ? '#ECECEC' : window.__hxAboutRed && y>4800 ? '#E0352C' : '#ECECEC'); var ld=document.querySelector('[data-ld]'), ldOn=false; if(ld && !window.__hxLdDone && ld.style.display!=='none' && ld.style.pointerEvents!=='none'){ var lb=getComputedStyle(ld).backgroundColor; if(lb && lb!=='rgba(0, 0, 0, 0)' && lb!=='transparent'){ window.__ldc=lb; } if(window.__ldc){ c=window.__ldc; ldOn=true; } } if(de.style.backgroundColor!==c) de.style.backgroundColor=c; var rp=window.__hxRawP||0, bi='none'; if(!ldOn && y<400 && rp>0 && rp<1100){ var k=Math.max(0,Math.min(1,(rp/1100-0.45)/0.5)); k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; var f=(k*100).toFixed(1); bi='linear-gradient(to top, #ECECEC '+f+'%, '+c+' '+f+'%)'; } if(de.style.backgroundImage!==bi) de.style.backgroundImage=bi; de.classList.toggle('hx-noedge', rp>2 && rp<1830 && !document.body.classList.contains('in-play'));   /* no edge blur over the pixel sweep or the resting reel: it smeared blocks into blobs and the reel's bottom into a gradient */ var hy=y+45, red=(!lt && y<400) || (window.__hxAboutRed && hy>=5430 && hy<6130) || reelRed(); de.classList.toggle('hx-red', !!red && y>=400); de.classList.toggle('hx-inv', y>=760 && !red);   /* header goes cream on every red ground: the hero, and About once it has turned red */ de.classList.toggle('hx-foot', false); var abL=document.querySelector('#hxhead nav a[data-goto=about]'); if(abL){ if(y>5900){ if(abL.getAttribute('aria-current')==='true'){ abL.setAttribute('aria-current','false'); abL.__off=1; } } else if(abL.__off&&y>=5030){ abL.setAttribute('aria-current','true'); abL.__off=0; } else if(y<5030) abL.__off=0; } de.style.setProperty('--grain', y<400 && !lt && !ldOn ? '0.16' : '0'); document.body.style.background='transparent'; }
+    var c = y<400 ? (lt?'#F4F3F0':'#E0352C') : (y>5900 ? '#ECECEC' : window.__hxAboutRed ? '#E0352C' : '#ECECEC'); var ld=document.querySelector('[data-ld]'), ldOn=false; if(ld && !window.__hxLdDone && !window.__hxLdBg && ld.style.display!=='none' && ld.style.pointerEvents!=='none'){ var lb=getComputedStyle(ld).backgroundColor; if(lb && lb!=='rgba(0, 0, 0, 0)' && lb!=='transparent'){ window.__ldc=lb; } if(window.__ldc){ c=window.__ldc; ldOn=true; } } if(de.style.backgroundColor!==c) de.style.backgroundColor=c; var rp=window.__hxRawP||0, bi='none'; if(!ldOn && y<400 && rp>0 && rp<1100){ var k=Math.max(0,Math.min(1,(rp/1100-0.45)/0.5)); k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; var f=(k*100).toFixed(1); bi='linear-gradient(to top, #ECECEC '+f+'%, '+c+' '+f+'%)'; } if(de.style.backgroundImage!==bi) de.style.backgroundImage=bi; de.classList.toggle('hx-noedge', rp>2 && rp<1830 && !document.body.classList.contains('in-play'));   /* no edge blur over the pixel sweep or the resting reel: it smeared blocks into blobs and the reel's bottom into a gradient */ var hy=y+45, red=(!lt && y<400) || (window.__hxAboutRed && hy>=5430 && hy<6130) || reelRed(); de.classList.toggle('hx-red', !!red && y>=400); de.classList.toggle('hx-inv', y>=760 && !red && !(hy>=5100 && hy<6230));   /* not over About: the inverting copy turned her red paint blocks teal */   /* header goes cream on every red ground: the hero, and About once it has turned red */ de.classList.toggle('hx-foot', false); var abL=document.querySelector('#hxhead nav a[data-goto=about]'); if(abL){ if(y>5900){ if(abL.getAttribute('aria-current')==='true'){ abL.setAttribute('aria-current','false'); abL.__off=1; } } else if(abL.__off&&y>=5030){ abL.setAttribute('aria-current','true'); abL.__off=0; } else if(y<5030) abL.__off=0; } de.style.setProperty('--grain', y<400 && !lt && !ldOn ? '0.16' : '0'); document.body.style.background='transparent'; }
   (function barLoop(){ try{ bars(); }catch(e){} requestAnimationFrame(barLoop); })();   /* every frame, so the side bars never lag behind the page */ window.__hxBars=bars;
   /* the reel's arrival: the original soft radial mask is swapped, frame by frame, for a block (pixel) mask driven by the same progress */
   (function pixReel(){ var rf=document.querySelector('[data-flow] > [data-rframe]'); if(!rf) return setTimeout(pixReel,300);
@@ -4244,11 +4351,12 @@ return Component;
           else { sc=Math.max(1,Z*0.6); X=m; Yy=Y; Y+=e.__H*sc+g*0.8; }
           e.style.transformOrigin='0 0'; e.style.scale=sc.toFixed(4); e.style.translate=(X-e.__L)+'px '+((P+Yy)-(e.__T-y))+'px'; }); })();
       if(!window.__hxCh){ var ch=document.createElement('div'); ch.setAttribute('aria-hidden','true'); ch.style.cssText='position:absolute;left:0;width:100%;background:#ECECEC;pointer-events:none'; var ref0=[].slice.call(ct.querySelectorAll(':scope > [data-reveal]')).filter(function(e){ return e.style.top==='4720px'; })[0]||ct.querySelector(':scope > [data-enterplay]'); ct.insertBefore(ch, ref0); window.__hxCh=ch; } __hxCh.style.top=y+'px'; __hxCh.style.height=(800+D)+'px'; __hxCh.style.display=(D>0&&y>=400&&y<4705)?'block':'none';
-      var fh=root.querySelector(':scope > [data-flowhost]'); if(fh){ fh.style.translate='0 '+(D/2)+'px'; var fm=/translate3d\(0(?:px)?,\s*(-?[\d.]+)%/.exec(fh.style.transform||''), fp=fm?parseFloat(fm[1]):0; fh.style.clipPath=D>0?(fp>=0?'inset(0 0 '+fp+'% 0)':'inset('+(-fp)+'% 0 0 0)'):''; }
+      var rw0=window.__hxRawP||0, kq=Math.max(0,Math.min(1,(rw0-1100)/450)), DF=D/2*(1-kq*kq*(3-2*kq));   /* tall windows: the reel sits centred, then the projects ease back onto the page grid before Experiments arrives, so the two layers never overlap */
+      var fh=root.querySelector(':scope > [data-flowhost]'); if(fh){ fh.style.translate='0 '+DF+'px'; var fm=/translate3d\(0(?:px)?,\s*(-?[\d.]+)%/.exec(fh.style.transform||''), fp=fm?parseFloat(fm[1]):0; fh.style.clipPath=D>0?(fp>=0?'inset(0 0 '+fp+'% 0)':'inset('+(-fp)+'% 0 0 0)'):''; }
       var swc=root.querySelector('[data-hsweep]'); if(swc&&swc.height!==800+D){ swc.height=800+D; swc.style.height=(800+D)+'px'; }
       var abS=ct.querySelector('section[data-about-grid]'); if(abS){ abS.style.translate=phone?('0 '+((5430-y)*(K-1))+'px'):''; }
       bottoms().forEach(function(e){ e.style.translate='0 '+D+'px'; });
-      mids().forEach(function(e){ e.style.translate='0 '+(D/2)+'px'; });   /* reel stays inside its frame, centred (the frame is the design) */
+      mids().forEach(function(e){ e.style.translate='0 '+DF+'px'; });   /* reel stays inside its frame, centred (the frame is the design) */
       var ft=ct.querySelector('section[data-footer]'); if(ft){ if(phone){ var MXp=(parseFloat(ct.style.height)||6930)-800; ft.style.height=(800*K)+'px'; ft.style.translate='0 '+(((MXp-y)*K)-(6230-y))+'px'; [].forEach.call(ft.children,function(e){ if(e.__t0===undefined&&e.tagName!=='STYLE'&&!de2.classList.contains('hx-phone')) e.__t0=e.offsetTop; e.style.marginTop=''; }); } else { ft.style.translate=''; ft.style.height=(700+D)+'px'; [].forEach.call(ft.children,function(e){ if(e.tagName==='STYLE') return; if(e.__t0===undefined) e.__t0=e.offsetTop; e.style.marginTop=(e.__t0>=580?D:(e.__t0>=140?D/2:0))+'px'; }); } }
       }catch(err){ if(!window.__hxTallErr){ window.__hxTallErr=String(err); } } requestAnimationFrame(tick); })(); },0);
   /* inverting header: a copy of the header in a top-level layer with mix-blend-mode: difference, aligned to the stage, so the
@@ -4298,7 +4406,7 @@ import { THREE, GLTFLoader } from './18792beee7c076b41eced71d9e2fd56c.js';
 const box = document.querySelector('[data-about-model]');
 const sec = document.querySelector('[data-about-grid]'), bgc = document.querySelector('[data-about-bg]');
 const PAINT = (() => {   // the page turns red in pixel blocks right behind her as she cartwheels; each block eases in (no popping), then one sweep fills the rest
-  if (!bgc) return null; const g = bgc.getContext('2d'), CW = 1280, CH = 800, S = 32, blocks = [];
+  if (!bgc) return null; const g = bgc.getContext('2d'), CW = 1280, CH = 800, S = 20, blocks = [];
   for (let y = 0; y < CH; y += S) for (let x = 0; x < CW; x += S) blocks.push({ x, y, j: Math.random(), on: 0 });
   let front = -1e9, fillT = -1, raf = 0, last = 0;
   const draw = (now) => { const dt = Math.min(50, now - (last || now)); last = now; let busy = false;
@@ -4324,6 +4432,10 @@ function boot() {
   box.appendChild(cv);
   const ren = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
   ren.outputColorSpace = THREE.SRGBColorSpace;
+  { /* a small copy of each frame (8 times a second) so the text on top can read what is behind it */
+    const r0 = ren.render.bind(ren); const snap = document.createElement('canvas'); snap.width = 160; snap.height = 62; const sg = snap.getContext('2d', { willReadFrequently: true }); let ls = 0;
+    window.__aboutSnap = { g: sg, w: 160, h: 62, t: 0 };
+    ren.render = (a, b) => { r0(a, b); const n = performance.now(); if (n - ls > 120) { ls = n; sg.clearRect(0, 0, 160, 62); sg.drawImage(cv, 0, 0, 160, 62); window.__aboutSnap.t = n; } }; }
   const fit = () => { const k = (box.getBoundingClientRect().width / W) || 1; ren.setPixelRatio(Math.min(1.5, (window.devicePixelRatio || 1) * k)); ren.setSize(W, H, false); };
   fit(); addEventListener('resize', fit);
   const scene = new THREE.Scene();
@@ -4346,7 +4458,7 @@ function boot() {
   }; };
   let model = null, mixer = null, acts = {}, hips = null, active = false, raf = 0, last = 0, phase = 'idle', seq = 0, root = new THREE.Group();
   scene.add(root);
-  new GLTFLoader().load('her.glb', (g) => {
+  new GLTFLoader().load('./assets/her.glb', (g) => {
     model = g.scene; root.add(model); root.visible = false;   // nothing on stage until she cartwheels in
     model.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; o.material = new THREE.MeshLambertMaterial({ map: o.material.map }); shade(o.material); } if (o.isBone && /Hips$/.test(o.name)) hips = o; });
     mixer = new THREE.AnimationMixer(model);
@@ -4399,6 +4511,7 @@ function boot() {
     if (on && !active) { active = true; last = 0; raf = requestAnimationFrame(frame); }
     if (!on && active) { active = false; cancelAnimationFrame(raf); }
     if (y >= 5180 && phase === 'idle' && !inPlay) enter();
+    if (y > 5700 && phase === 'cartwheel' && root.userData.landNow) root.userData.landNow();   // scrolled on mid-cartwheel: finish the red at once, never leave a half-painted block behind
     if (y < 4640 && phase !== 'idle') { phase = 'idle'; root.visible = false; if (PAINT) PAINT.reset(); setRed(false); clearTimeout(root.userData.t); clearTimeout(root.userData.rt); if (mixer) { for (const k in acts) acts[k].stop(); } }
   }, 200);
 }
@@ -4462,7 +4575,7 @@ function boot() {
       if (b.link) { const L = b.link; setTimeout(() => { if (L.href === '#') return; if (/^https?:/.test(L.href)) window.open(L.href, '_blank', 'noopener'); else location.href = L.href; }, 260); }
       setTimeout(() => { Body.setStatic(b, false); Body.setPosition(b, { x: b.home[0], y: b.home[1] }); Body.setVelocity(b, { x: 0, y: 0 }); b.sunk = false; el.style.transition = 'opacity .35s'; el.style.opacity = '1'; }, 1200); };
     const step = () => {
-      if (table.offsetParent !== null) Engine.update(eng, 1000 / 60);
+      if ((window.__hxPageY || 0) > 5500 || document.documentElement.classList.contains('hx-phone')) Engine.update(eng, 1000 / 60);
       for (const b of [...balls, cue]) { if (b.sunk) continue;
         for (const [x, y] of pockets) if (Math.hypot(b.position.x - x, b.position.y - y) < POCKET - 4) { sink(b); break; }
         const r = b === cue ? CR : R, el = b.el || cueEl; el.style.transform = `translate3d(${(b.position.x - r).toFixed(1)}px,${(b.position.y - r).toFixed(1)}px,0) rotate(${b === cue ? 0 : (b.angle * 0.3).toFixed(3)}rad)`; }
@@ -4483,5 +4596,203 @@ function boot() {
  var els=null,last=0; function tick(t){ var dt=Math.min(.05,(t-(last||t))/1000); last=t; var y=window.__hxPageY||0; if(!els||!els.length) els=[].slice.call(document.querySelectorAll("[data-lag]")).map(function(e){return {e:e,k:+e.getAttribute("data-lag")||.15,s:y};});
  for(var i=0;i<els.length;i++){ var o=els[i]; o.s += (y-o.s)*(1-Math.exp(-dt*(1/o.k)*1.2)); var off=Math.max(-90,Math.min(90,(y-o.s)*o.k*2.2)); o.e.style.translate="0 "+off.toFixed(1)+"px"; } requestAnimationFrame(tick); } requestAnimationFrame(tick); })();</script>
 <script>(function(){ /* the footer's grey cap grows in only over the last stretch of the scroll, so About keeps its whole bottom until you leave it */ var de=document.documentElement,last=-1; (function t(){ var y=window.__hxPageY||0, k=Math.max(0,Math.min(1,(y-5980)/150)), v=Math.round(k*100); if(v!==last){ last=v; de.style.setProperty('--fcap',v); } requestAnimationFrame(t); })(); })();</script>
+
+<script>
+/* phone and tablet portrait: the footer's links, marquee and pool sit in the middle of the space between the header and the
+   bottom line, instead of jammed under the header with an empty half screen below. Some parts are zoomed, so each part's own
+   scale is measured once and its shift divided by it. */
+(function(){ var de=document.documentElement, last='';
+  function fit(){ var f=document.querySelector('section[data-footer]'); if(!f) return; var on=de.classList.contains('hx-phone'), key=on+'|'+innerWidth+'x'+innerHeight; if(key===last) return;
+    de.style.setProperty('--fofs','0px'); if(!on){ last=key; return; }
+    var fr=f.getBoundingClientRect(), s=fr.height/(f.offsetHeight||1); if(!fr.height||!s) return;
+    var kids=[].slice.call(f.children).filter(function(k){ return k.tagName!=='STYLE' && !k.classList.contains('fb') && k.getBoundingClientRect().height>0; }), low=[].slice.call(f.querySelectorAll(':scope > .fb'));
+    if(!low.length||!kids.length) return;
+    var t0=kids.map(function(k){ k.style.setProperty('--fk','1'); return k.getBoundingClientRect().top; });
+    de.style.setProperty('--fofs','100px'); kids.forEach(function(k,n){ var d=k.getBoundingClientRect().top-t0[n]; k.style.setProperty('--fk', d>1 ? (d/(100*s)).toFixed(4) : '1'); }); de.style.setProperty('--fofs','0px');
+    var bTop=Math.min.apply(null,low.map(function(k){return k.getBoundingClientRect().top-fr.top;})), g0=Math.min.apply(null,kids.map(function(k){return k.getBoundingClientRect().top-fr.top;})), g1=Math.max.apply(null,kids.map(function(k){return k.getBoundingClientRect().bottom-fr.top;}));
+    var head=Math.max(g0, Math.min(110, innerHeight*0.11)), room=bTop-24-head-(g1-g0), off=Math.max(0, head+room*0.45-g0); last=key;
+    de.style.setProperty('--fofs', (off/s).toFixed(1)+'px'); }
+  addEventListener('resize', function(){ last=''; setTimeout(fit,60); }); setInterval(fit, 700); setTimeout(fit, 300);
+})();
+</script>
+<style>html.hx-phone [data-footer] > :not(style):not(.fb){transform:translateY(calc(var(--fofs,0px) / var(--fk,1)))!important}
+</style>
+
+<style>
+/* ---------- About: the year reads as part of the page, not a ghost ---------- */
+[data-about-grid] [data-hxyear=hi],[data-about-grid] [data-hxyear=lo]{color:#161616!important}
+[data-about-grid]:not(.about-red) > .abd[style*='#858585']{color:rgba(20,20,20,.62)!important}
+/* ---------- after the reel, the header steps out of the way while you scroll down and comes back the moment you scroll up ---------- */
+#hxhead,#hxinv{transition:translate .55s cubic-bezier(.16,1,.3,1)}
+html.hx-hidehead #hxhead,html.hx-hidehead #hxinv{translate:0 -220px}
+html.hx-hidehead #hxhead:focus-within{translate:none}
+/* the top blur stays on everywhere, exactly like Play's: one strip (the second top fade is off), at Play's real size and strength (the page frame scales by --hxk, so undo it) */
+[data-pedge]:not([data-pedgeb]){display:none!important}
+/* readable sizes: nav 14, the reel cue 14, cursor labels 12 (they were 10-13 in a 1280 frame) */
+[data-hlinks],[data-phlinks]{font-size:14px!important}
+/* during the move into the reel the portrait, its puzzle pieces and the beads leave with the hero copy, so only the name and the red wave are left */
+html.hx-diving [data-stage] [data-p],html.hx-diving [data-stage] canvas:not([data-namecv]):not([data-pxf]):not([data-pxname]),html.hx-diving [data-stage] [data-gline],html.hx-diving [data-stage] [data-gsq]{opacity:var(--hxfade,1)!important}
+/* the cursor: a 12px pixel you can actually see (it was 4px), centred where the 4px one was; its label sits just past it */
+[data-hdot]{width:12px!important;height:12px!important;margin:-4px 0 0 -4px!important}
+[data-hlab]{margin:6px 0 0 6px!important}
+/* over About's red the top strip turns gentle: same shape, much lighter blur, no colour lift (a strong blur over red reads milky) */
+html:has([data-about-grid].about-red) .hx-edge-top::after{display:none!important}
+html:has([data-about-grid].about-red) .hx-edge-top i:nth-child(1){--blur:calc(.5px / var(--hxk,1))}html:has([data-about-grid].about-red) .hx-edge-top i:nth-child(2){--blur:calc(1px / var(--hxk,1))}html:has([data-about-grid].about-red) .hx-edge-top i:nth-child(3){--blur:calc(2px / var(--hxk,1))}html:has([data-about-grid].about-red) .hx-edge-top i:nth-child(4){--blur:calc(4px / var(--hxk,1))}html:has([data-about-grid].about-red) .hx-edge-top i:nth-child(5){--blur:calc(6px / var(--hxk,1))}
+/* sound toggle: the same size and full ink as the nav beside it */
+[data-hsnd],[data-hsnd] [data-hsndl]{font-size:14px!important;opacity:1!important}
+[data-rctl] [data-r="scr"],[data-rctl] [data-r="ruler"],[data-rctl] div:has(> [data-r="skip"]) > :not([data-r="skip"]){display:none!important}
+a[data-cue]{font-size:14px!important;letter-spacing:.06em!important}
+[data-hcur]{font-size:12px!important;line-height:1!important;letter-spacing:.06em!important}
+[data-playroot] .six-nav,[data-playroot] .six-foot,[data-playroot] .six-filters,[data-playroot] .cursor-follow{font-family:MDUI,'Helvetica Neue',Arial,sans-serif!important;font-size:12px!important;line-height:1.1!important}
+[data-playroot],[data-playroot] #loader b{font-family:CultureReg,Culture,'Helvetica Neue',Arial,sans-serif!important}
+.hx-edge-top{height:calc(clamp(44px,6.5vh,76px) / var(--hxk,1))!important}
+.hx-edge-top i:nth-child(1){--blur:calc(2px / var(--hxk,1))}.hx-edge-top i:nth-child(2){--blur:calc(4px / var(--hxk,1))}.hx-edge-top i:nth-child(3){--blur:calc(8px / var(--hxk,1))}.hx-edge-top i:nth-child(4){--blur:calc(14px / var(--hxk,1))}.hx-edge-top i:nth-child(5){--blur:calc(20px / var(--hxk,1))}
+html .hx-hbar{position:fixed;left:0;right:0;top:0;height:var(--hbh,96px);z-index:2147480000;pointer-events:none;background:rgba(236,236,236,.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);opacity:0;translate:0 0;transition:opacity .35s ease,translate .55s cubic-bezier(.16,1,.3,1)}
+html.hx-midhead .hx-hbar{opacity:1}
+html.hx-hidehead .hx-hbar{translate:0 -220px}
+html.can-edge-rgb .hx-edge-bottom::after{display:none!important}
+/* ---------- text arrives line by line, each line rising out of its own mask ---------- */
+.lm{display:block;overflow:hidden;overflow:clip;padding:.1em 0 .26em;margin:-.1em 0 -.26em;text-decoration:inherit}
+.lm.il{display:inline-block;vertical-align:top}
+.li{display:inline-block;text-decoration:inherit;transform:translate3d(0,115%,0);transition:transform 1.05s cubic-bezier(.16,1,.3,1) var(--d,0s),color .45s ease!important;will-change:transform}
+.rv-on .li,.li.rv-on{transform:none}
+html.rv-reduce .li{transform:none!important;transition:none!important}
+/* ---------- theme toggle (skiper-ui theme toggle 1): one button, the half disc turns over ---------- */
+[data-hswitch] > :not([data-tgl]),[data-phswitch] > :not([data-tgl]){display:none!important}
+[data-tgl]{position:relative;display:grid;place-items:center;width:26px;height:26px;padding:0;margin:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-tgl]::after{content:"";position:absolute;inset:-9px}
+[data-tgl] svg{width:22px;height:22px;display:block;overflow:visible;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+[data-tgl]:active svg{transform:scale(.86)}
+[data-tgl] .tg-h{transform-origin:12px 12px;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+[data-tgl] .tg-d{transform-origin:12px 12px;transition:transform .7s cubic-bezier(.34,1.56,.64,1) .08s}
+[data-tgl][data-t=light] .tg-h{transform:rotate(180deg)}
+[data-tgl][data-t=light] .tg-d{transform:scale(.52)}
+</style>
+<script>
+(function(){
+  var de=document.documentElement;
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) de.classList.add('rv-reduce'); }catch(e){}
+  /* ---------- 1. line-mask reveals ---------- */
+  var SEL=['[data-about-grid] > .abd','[data-abm] p','[data-abm] h4','[data-abm] span','[data-abm] a','[data-reveal]','.rf-row > span:not(.rf-pv)','.rf-view[data-f=projects] > .rf-mono','a[data-exp] > div:not([data-eimg])','[data-footer] .fl1 > div','[data-footer] .fl2 > div','[data-footer] .fl3 > *','[data-footer] .flab'].join(',');
+  var esc=function(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+  var wrap=function(k){ var il=getComputedStyle(k).display==='inline'; k.innerHTML='<span class="lm'+(il?' il':'')+'"><span class="li">'+k.innerHTML+'</span></span>'; };
+  function split(el){
+    if(el.__rv) return false; el.__rv=1;
+    if(el.hasAttribute('data-reveal')){ el.style.clipPath=''; el.style.opacity=''; el.style.transform=''; el.style.transition=''; }
+    var kids=[].slice.call(el.childNodes), els=kids.filter(function(n){ return n.nodeType===1 && n.tagName!=='BR'; });
+    var onlyEls=kids.every(function(n){ return n.nodeType===1 || !n.textContent.trim(); });
+    if(els.length && onlyEls){ els.forEach(wrap); }
+    else if(el.querySelector('br') && !els.length){ el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map(function(p){ return '<span class="lm"><span class="li">'+p+'</span></span>'; }).join(''); }
+    else if(!els.length){
+      var words=el.textContent.trim().split(/\s+/); if(!words[0]) return false;
+      el.innerHTML=words.map(function(w){ return '<span class="rvw" style="display:inline-block">'+esc(w)+'</span>'; }).join(' ');
+      var lines=[], top=null; [].forEach.call(el.querySelectorAll('.rvw'),function(w){ var t=w.offsetTop; if(top===null||Math.abs(t-top)>4){ lines.push([]); top=t; } lines[lines.length-1].push(w.textContent); });
+      var il=getComputedStyle(el).display==='inline';
+      el.innerHTML=lines.map(function(l){ return '<span class="lm'+(il?' il':'')+'"><span class="li">'+esc(l.join(' '))+'</span></span>'; }).join(il?' ':'');
+    } else { wrap(el); }
+    [].forEach.call(el.querySelectorAll('.li'),function(li,i){ li.style.setProperty('--d',(i*0.075).toFixed(3)+'s'); });
+    return true;
+  }
+  var io=new IntersectionObserver(function(es){
+    var n=0; es.forEach(function(e){ var el=e.target;
+      if(e.isIntersecting){ if(!el.classList.contains('rv-on')){ var d=(n++)*0.06; [].forEach.call(el.querySelectorAll('.li'),function(li){ if(li.__d0===undefined) li.__d0=parseFloat(li.style.getPropertyValue('--d'))||0; li.style.setProperty('--d',(li.__d0+d).toFixed(3)+'s'); }); el.classList.add('rv-on'); } }
+      else if(e.boundingClientRect.top>innerHeight*0.6){ el.classList.remove('rv-on'); } });
+  },{threshold:0,rootMargin:'0px 0px -7% 0px'});
+  function scan(){ var a=document.querySelectorAll(SEL); for(var i=0;i<a.length;i++){ var el=a[i]; if(el.classList.contains('lm')||el.classList.contains('li')||el.closest('.lm')||el.closest('[data-info]')||el.hasAttribute('data-ctitle')||el.closest('[data-hx]')) continue; if(split(el)) io.observe(el); } }
+  var start=function(){ scan(); setInterval(scan,1200); };
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(start,200); }); else setTimeout(start,800);
+
+  /* ---------- 2. header band + motion that answers the scroll ---------- */
+  var band=null, lastY=null, lastT=0, v=0, rows=null, imgs=[];
+  function tick(t){
+    requestAnimationFrame(tick);
+    var y=window.__hxPageY||0, dt=Math.min(64,t-(lastT||t)); lastT=t;
+    if(lastY===null) lastY=y;
+    var inst=dt>0?(y-lastY)/dt*1000:0; lastY=y; if(window.__hxLS){ inst=(window.__hxLS.velocity||0)*60; } if(Math.abs(inst)>9000) inst=0; v+=(inst-v)*(1-Math.exp(-dt/90));
+    if(de.classList.contains('rv-reduce')) v=0;
+    var k=Math.max(-1,Math.min(1,v/2400));
+    var raw2=window.__hxRawP||0, hideOK=raw2>=1840 && !de.classList.contains('hx-phone') && !document.body.classList.contains('in-play') && de.getAttribute('data-hxview')!=='case' && !de.classList.contains('hx-mopen');
+    if(!window.__hbar){ var hb=document.createElement('div'); hb.className='hx-hbar'; hb.setAttribute('aria-hidden','true'); document.body.appendChild(hb); window.__hbar=hb; }
+    var fsr=document.getElementById('fitstage'); if(fsr){ var scl=fsr.getBoundingClientRect().width/1280; var hbh=Math.round(98*scl+Math.max(0,(innerHeight-800*scl)/2))+'px'; if(window.__hbar.__h!==hbh){ window.__hbar.__h=hbh; window.__hbar.style.setProperty('--hbh',hbh); } }
+    var abS=document.querySelector('[data-about-grid]'), abR=abS&&abS.getBoundingClientRect(), overAb=!!(abR&&abR.height&&abR.top<(parseFloat(window.__hbar.__h)||98)&&abR.bottom>0);   /* About (grey or turning red) is under the header: no grey band over it, ever */
+    var mid=hideOK && !de.classList.contains('hx-red') && !overAb && !window.__hxAboutRed; if(mid!==de.classList.contains('hx-midhead')) de.classList.toggle('hx-midhead',mid);
+    var hid=de.classList.contains('hx-hidehead');
+    if(!hideOK){ if(hid) de.classList.remove('hx-hidehead'); }
+    var userMoved=performance.now()-(window.__hxInput||0)<400;
+    if(hideOK && !hid && v>90 && userMoved) de.classList.add('hx-hidehead');
+    else if(hid && v<-60) de.classList.remove('hx-hidehead');
+    if(!window.__rpl||!window.__rpl.isConnected){ window.__rpl=[].filter.call(document.querySelectorAll('[data-flowhost] button, [data-flowhost] a'),function(b){ return /Replay reel/.test(b.textContent); })[0]||null; }
+    if(window.__rpl){ var rt=window.__rpl.getBoundingClientRect().top, ro=rt<130?Math.max(0,(rt-70)/60):1; ro=ro.toFixed(2); if(window.__rpl.__o!==ro){ window.__rpl.__o=ro; window.__rpl.style.opacity=ro==='1.00'?'':ro; } }
+    if(!rows||!rows.isConnected){ rows=document.querySelector('[data-f=rows]'); }
+    /* (the old lean / stretch that followed scroll speed is gone: the journey does the storytelling now) */
+  }
+  requestAnimationFrame(tick);
+
+  /* ---------- 3. theme toggle: one icon button drives the existing switch ---------- */
+  function cur(w){ var p=w.querySelector('[aria-pressed="true"]'); var v=p&&(p.getAttribute('data-hdt')||p.getAttribute('data-phdt')); if(v) return v; try{ return localStorage.getItem('hx_theme')==='light'?'light':'dark'; }catch(e){ return 'dark'; } }
+  function addToggle(w){
+    if(w.querySelector('[data-tgl]')) return;
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('data-tgl',''); b.setAttribute('aria-label','Switch hero colour');
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.5"/><g class="tg-d"><g class="tg-h"><path d="M12 4.8a7.2 7.2 0 0 0 0 14.4z" fill="currentColor"/><path d="M12 4.8a7.2 7.2 0 0 1 0 14.4" fill="none" stroke="currentColor" stroke-width="1.5"/></g></g></svg>';
+    var sync=function(){ var t=cur(w); b.setAttribute('data-t',t); b.setAttribute('aria-pressed',t==='light'?'true':'false'); b.setAttribute('aria-label',t==='light'?'Hero colour: light. Switch to red':'Hero colour: red. Switch to light'); };
+    b.addEventListener('click',function(e){ e.stopPropagation(); var next=cur(w)==='light'?'dark':'light'; var t=w.querySelector('[data-hdt="'+next+'"],[data-phdt="'+next+'"]'); b.setAttribute('data-t',next); if(t) t.click(); setTimeout(sync,80); });
+    w.appendChild(b); sync(); setInterval(sync,1000);
+  }
+  var tg=function(){ [].forEach.call(document.querySelectorAll('[data-hswitch],[data-phswitch]'),addToggle); };
+  tg(); setTimeout(tg,1500);
+})();
+</script>
+
+
+<script>
+(function(){ function fix(){ [].forEach.call(document.querySelectorAll('[data-ch] [data-cov],[data-ch] [data-open],[data-ch] [tabindex="0"]'),function(e){ if(e.getAttribute('tabindex')!=='-1') e.setAttribute('tabindex','-1'); }); } fix(); setTimeout(fix,1500); setTimeout(fix,5000);
+  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(document.documentElement.getAttribute('data-hxview')!=='case') return; var b=[].filter.call(document.querySelectorAll('[data-flowhost] button, [data-flowhost] a'),function(x){ return /All projects/i.test(x.textContent) && x.getBoundingClientRect().width>0; })[0]; if(b){ e.preventDefault(); b.click(); } });
+})();
+</script>
+
+<style>
+/* ---------- adaptive text: over an object the text inverts what is behind it (white + difference); where that would go
+   muddy (mid-tones) or over a flat colour, it switches to solid ink or paper for that background ---------- */
+html body [data-about-grid] .ad-blend,html body [data-about-grid] .ad-blend *{color:#fff!important}
+html body [data-about-grid] .ad-blend{mix-blend-mode:difference}
+html body [data-about-grid] .ad-ink,html body [data-about-grid] .ad-ink *{color:#141414!important}
+html body [data-about-grid] .ad-paper,html body [data-about-grid] .ad-paper *{color:#FFFFFF!important}
+html body [data-about-grid] > .abd,html body [data-about-grid] > .abd *,html body [data-about-grid] [data-hxyear]{transition:color .35s ease}
+</style>
+<script>
+(function(){
+  var sec=null, bgc=null, bg=null, els=[];
+  var lum=function(r,g,b){ var f=function(c){ c/=255; return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4); }; return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b); };
+  var CR=function(a,b){ var x=Math.max(a,b), y=Math.min(a,b); return (x+0.05)/(y+0.05); };
+  function measure(el){
+    var x=el.offsetLeft, y=el.offsetTop, w=Math.max(4,el.offsetWidth), h=Math.max(4,el.offsetHeight);
+    var red=0, n=0, objA=0, oR=0, oG=0, oB=0;
+    try{ var d=bg.getImageData(x,y,Math.min(w,1280-x),Math.min(h,800-y)).data, st=Math.max(4,Math.floor(d.length/4/120))*4; for(var i=3;i<d.length;i+=st){ n++; red+=d[i]/255; } }catch(e){}
+    var S=window.__aboutSnap;
+    if(S && performance.now()-S.t<900){ var sx=Math.max(0,Math.floor(x/8)), sy=Math.max(0,Math.floor((y-130)/8)), sw=Math.min(S.w-sx,Math.ceil(w/8)), sh=Math.min(S.h-sy,Math.ceil(h/8));
+      if(sw>0&&sh>0){ try{ var m=S.g.getImageData(sx,sy,sw,sh).data, c=0, A=0; for(var j=0;j<m.length;j+=4){ c++; if(m[j+3]>90){ A++; oR+=m[j]; oG+=m[j+1]; oB+=m[j+2]; } } objA=A/c; if(A){ oR/=A; oG/=A; oB/=A; } }catch(e){} } }
+    return { red: n?red/n:0, obj: objA, o:[oR,oG,oB] };
+  }
+  function decide(el){
+    var k=measure(el), mode='';
+    if(el.__fs===undefined) el.__fs=parseFloat(getComputedStyle(el).fontSize)||14;
+    var r=k.red, base=[236*(1-r)+224*r, 236*(1-r)+53*r, 236*(1-r)+44*r];          /* grey page under the red paint */
+    /* simple and calm: every line is black on the grey page, and turns white once the red has arrived behind it */
+    mode = r>=0.5 ? 'paper' : 'ink'; void base; void lum; void CR;
+    if(el.__ad!==mode){ el.__ad=mode; el.classList.toggle('ad-blend',mode==='blend'); el.classList.toggle('ad-ink',mode==='ink'); el.classList.toggle('ad-paper',mode==='paper'); }
+  }
+  function tick(){
+    if(!sec){ sec=document.querySelector('[data-about-grid]'); bgc=document.querySelector('[data-about-bg]'); if(bgc) bg=bgc.getContext('2d',{willReadFrequently:true}); if(sec) els=[].slice.call(sec.querySelectorAll(':scope > .abd, [data-hxyear]')); }
+    if(sec && bg && !document.documentElement.classList.contains('hx-phone')){ var r=sec.getBoundingClientRect(); if(r.bottom>0 && r.top<innerHeight) els.forEach(decide); }
+    setTimeout(tick,120);
+  }
+  setTimeout(tick,1500);
+})();
+</script>
+<script>/* the page frame's scale, so the top blur can stay at Play's real size */(function(){var f=function(){var e=document.getElementById('fitstage'),k=e?e.getBoundingClientRect().width/1280:1;if(k>0)document.documentElement.style.setProperty('--hxk',k.toFixed(4));};addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800);setTimeout(f,2500);})();</script><link rel="stylesheet" href="./journey.css"><script type="module" src="./journey.js"></script>
+
+<style>#fitstage .vgrain,#fitstage .riso{opacity:calc(var(--hxgrain,1) * 0.16)!important}</style>
+<style>html body [data-hword]{display:none!important}</style>
+<style>/* About red: the whole section goes red, the strip under the header too (it stayed grey and the header blur smeared it into a milky band) */[data-about-grid]{transition:background-color .45s ease}[data-about-grid].about-red{background-color:#E0352C!important}html.hx-red:has([data-about-grid].about-red):not(:has(#jr.on)) #hxhead::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(118px * var(--fs,1));background:linear-gradient(#E0352C 52%,rgba(224,53,44,0));pointer-events:none;z-index:-1}   /* over red About the header sits on a clean red fade, no blur, so nothing milky and no text under the smiley */</style>
 </body>
 </html>
